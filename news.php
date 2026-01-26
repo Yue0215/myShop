@@ -5,93 +5,106 @@
     <!-- Required meta tags -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Bootstrap CSS -->
-    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" /> -->
-    <link rel="stylesheet" href="CSS/style.css">
-    <link rel="stylesheet" href="bootstrap_self/bootstrap.css">
+    <!-- google字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;500;600;700&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@300;400;500;700&family=Zen+Old+Mincho&display=swap" rel="stylesheet">
+    <!--CSS-->
+    <link rel="stylesheet" href="assets/bootstrap5_css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <!--JS-->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
-
-
-    <title>快樂羊烘焙屋</title>
+    <title>News</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/shop/webIcon.jpg">
 </head>
+
+
 <body>
     <?php 
-        include("share/toTop.php");
-        include("share/header.php");
+        function e($str){
+            return nl2br(htmlspecialchars($str, ENT_QUOTES, 'UTF-8'));
+        }
+        include_once("share/header.php");
+        if(isset($_GET["index"]) && !empty($_GET["index"])){
+            $id= $_GET["index"];
+        }else{
+            $id= NULL;
+            echo "<div class='mx-5 my-3 pt-5'>
+                    <h1 class='fw-bold mx-3'>最新消息</h1>
+                    <div class='mx-3 animation'></div>
+                </div>";
+        }
     ?>
-    <!--最新消息區-->
-    <div class="container pad">
-        <div class="mb-5 titlefont fw-bold primaryText" style="margin-top:12rem;">
-            最新消息
-            <div class="secondaryBack span" style="width:0px;height:0.3em;"></div>
-        </div>
-        <div class="row row-cols-1 row-cols-lg-2 d-flex align-items-stretch">
+
+    <div class="container py-5">
+        <div class="row align-items-stretch">
         <?php
-            $link = mysqli_connect('localhost', 'root', 'root123456', 'group_23', '3306');
-
-            mysqli_query($link, 'SET CHARACTER SET utf8');
-            mysqli_query($link, "SET collation_connection = 'utf8_unicode_ci'");
-            if ($table = mysqli_query($link, "SELECT * FROM news ORDER BY date DESC limit 8;")) {
-                while ($row = mysqli_fetch_assoc($table)) {
-                    $title= $row["title"];
-                    $img= $row["img"];
-                    $date=$row['date'];
-                    echo "<div class=\"col mb-4\">
-                    <div class=\"h-100 border border-2\">
-                        <img src=\"$img\" class=\"card-img-top\" alt=\"...\" style=\"height:70%;\">
-                        <div class=\"card-body d-flex flex-column justify-content-between\" style=\"height:30%;\">
-                            <h5>$title</h5>
-                            <div class=\"d-flex justify-content-between mt-2\">
-                                <a href=\"news_detail.php?news=$title\" class=\"text-decoration-none\">read more</a>
-                                <p class=\"card-text text-end\"><small class=\"text-muted\">$date 發布</small></p>                            
+            $link= new mysqli('localhost','root','','shop_info',3306);
+            $link->set_charset('utf8mb4');
+            if($id!=NULL){
+                $stmt= $link->prepare("SELECT * FROM news WHERE id=?");
+                $stmt->bind_param('s',$id);
+                $stmt->execute();
+                $result= $stmt->get_result();
+                while($item= $result->fetch_assoc()){
+                    $title= e($item['title']);
+                    $hashtag= e($item['hashtag']);
+                    $content= e($item['content']);
+                    $img= e($item['img_path']);
+                    $time= mb_substr(e($item['updated_time']),0,10);
+                    echo <<<HTML
+                    <div class="col-12 col-lg-7 order-1 order-lg-0 mt-5 newsText">
+                        <div class="h-100 d-flex flex-column justify-content-between m-2"> 
+                            <div>
+                                <h3 class="fw-bold mb-3">$title</h3>
+                                <span class="p-1 fw-bold hashtag">$hashtag</span>
                             </div>
+                            <p class="fs-5 border-start border-4 px-2 py-1 my-2">$content</p>
+                            <p class="text-end initialism text-muted">$time 發布</p>                            
                         </div>
-                     </div>
-                    </div>";
-
+                    </div>
+                    <div class="col-12 col-lg-5 order-0 order-lg-1 mt-5">
+                        <img src="$img" alt="{$title}圖片" class="img-fluid w-100 h-100">
+                    </div>
+HTML;
+                }
+            }else{
+                $result= $link->query("SELECT * FROM `news` WHERE state='專頁顯示' OR state='首頁與專頁顯示'");
+                while($item= $result->fetch_assoc()){
+                    $id= $item['id'];
+                    $title= e($item['title']);
+                    $hashtag= e($item['hashtag']);
+                    $content= mb_substr(e($item['content']),0,18);
+                    $img= e($item['img_path']);
+                    $time= mb_substr(e($item['updated_time']),0,10);
+                    echo <<<HTML
+                    <div class="col-12 col-lg-6 d-flex align-items-stretch mb-4">
+                        <a href="news.php?index=$id" class="card d-inline-block mb-3 h-100 w-100 item news" style="color:black">
+                            <div class="row h-100">
+                                <div class="col-5 h-100">
+                                    <img src="$img" alt="最新消息" class="img-fluid w-100 h-100 p-1" style="object-fit: cover;">
+                                </div>
+                                <div class="col-7 h-100">
+                                    <div class="card-body h-100 d-flex flex-column justify-content-around"> 
+                                        <h4 class="card-title fw-bold">$title<br></h4>
+                                        <p class="card-text">$content ...</p>
+                                        <p class="card-text text-end"><small class="text-muted">$time 發布</small></p>                            
+                                    </div>
+                                </div>
+                            </div>
+                        </a> 
+                    </div>
+HTML;
                 }
             }
         ?>
-            <!-- <div class="col">
-                <div class="card mb-4">
-                    <img src="image/carousel/1.jpg" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h3 class="card-title"><b>泡芙實作挑戰課｜</b><br></h3>
-                        <h5>想做出外酥內餡滑順、完美膨脹的泡芙？<br>
-                            這堂課，曾老師將手把手教你征服烘焙界的“膨膨王者”——法式泡芙！<br></h5>
-                        <div class="d-flex justify-content-between mt-2">
-                            <a href="news_detail.html" class="text-decoration-none">read more</a>
-                            <p class="card-text text-end"><small class="text-muted">兩天前發布</small></p>                            
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col pad">
-                <div class="card mb-4">
-                    <img src="image/carousel/1.jpg" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title"><b>酥脆泡芙實作課｜</b><br>跟著曾老師征服經典法式甜點！</h4>
-                        <p class="card-text text-end"><small class="text-muted">兩天前發布</small></p>                            
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card mb-4">
-                    <img src="image/carousel/1.jpg" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title"><b>酥脆泡芙實作課｜</b><br>跟著曾老師征服經典法式甜點！</h4>
-                        <p class="card-text text-end"><small class="text-muted">兩天前發布</small></p>                            
-                    </div>
-                </div>
-            </div> -->
-            
         </div>
     </div>
-    <?php include("share/footer.php"); ?>
-    <script src="bootstrap_self/bootstrap.js"></script>
-    <script src="javascript.js"></script>
+    
+    
+    <script src="assets/bootstrap5_js/bootstrap.min.js"></script>
+    <script src="assets/bootstrap5_js/popper.min.js"></script>
+    <script src="assets/javascript.js"></script>
 </body>
 </html>

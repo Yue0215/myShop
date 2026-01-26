@@ -27,7 +27,7 @@
                     <!--圖片+介紹-->
                     <div class="row g-0 justify-content-center">
                         <div class="col-lg-4 mb-md-3 position-relative">
-                            <img src="image/all_items/水手牌_超級蛋糕粉低筋麵粉.jpg" alt="..." class="img-fluid border border-3 rounded-2">
+                            <img src="assets/image/all_items/水手牌_超級蛋糕粉低筋麵粉.jpg" alt="..." class="img-fluid border border-3 rounded-2">
                             <button href="#" class="align-middle heart d-lg-none position-absolute pt-1" style="right:-10px;bottom:-8px;"><svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" fill="#ccc" class="bi bi-heart-fill" viewBox="0,0,16,16" preserveAspectRatio="xMidYMid meet">
                                 <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/>
                             </svg>
@@ -217,7 +217,7 @@
                             <div class="border border-2 rounded-2 item h-100 d-flex flex-column justify-content-between"
                                 style="color:black">
                                 <a href="product.html" class="text-decoration-none">
-                                    <img src="image/all_items/水手牌_特級粉心粉中筋麵粉.jpg" class="card-img-top" alt="商品圖">
+                                    <img src="assets/image/all_items/水手牌_特級粉心粉中筋麵粉.jpg" class="card-img-top" alt="商品圖">
                                 </a>
                                 <div class="card-body">
                                     <h5 class="card-title fw-bold">水手牌 特級粉心粉中筋麵粉1kg</h5>
@@ -235,7 +235,7 @@
                                                         <!--內容-->
                                                         <div class="row gx-3 pt-3 pe-2 border-2 mx-auto">
                                                             <div class=" col-12 col-lg-4 py-lg-2 position-relative p-1">
-                                                                <img src="image/all_items/水手牌_特級粉心粉中筋麵粉.jpg" alt="..."
+                                                                <img src="assets/image/all_items/水手牌_特級粉心粉中筋麵粉.jpg" alt="..."
                                                                     class="img-fluid border border-2 rounded-2 me-5">
         
                                                                 <button href="#"
@@ -335,7 +335,7 @@
                             <div class="border border-2 rounded-2 item h-100 d-flex flex-column justify-content-between"
                                 style="color:black">
                                 <a href="product.html" class="text-decoration-none">
-                                    <img src="image/all_items/水手牌_特級強力粉高筋麵粉.jpg" class="card-img-top" alt="商品圖">
+                                    <img src="assets/image/all_items/水手牌_特級強力粉高筋麵粉.jpg" class="card-img-top" alt="商品圖">
                                 </a>
                                 <div class="card-body">
                                     <h5 class="card-title fw-bold">水手牌 特級強力粉高筋麵粉1kg</h5>
@@ -353,7 +353,7 @@
                                                         <!--內容-->
                                                         <div class="row gx-3 pt-3 pe-2 border-2 mx-auto">
                                                             <div class=" col-12 col-lg-4 py-lg-2 position-relative p-1">
-                                                                <img src="image/all_items/水手牌_特級強力粉高筋麵粉.jpg" alt="..."
+                                                                <img src="assets/image/all_items/水手牌_特級強力粉高筋麵粉.jpg" alt="..."
                                                                     class="img-fluid border border-2 rounded-2 me-5">
         
                                                                 <button href="#"
@@ -471,7 +471,7 @@
                                                         <!--內容-->
                                                         <div class="row gx-3 pt-3 pe-2 border-2 mx-auto">
                                                             <div class=" col-12 col-lg-4 py-lg-2 position-relative p-1">
-                                                                <img src="image/all_items/法芙娜_瓜納拉黑巧克力鈕扣200g.jpg" alt="..."
+                                                                <img src="assets/image/all_items/法芙娜_瓜納拉黑巧克力鈕扣200g.jpg" alt="..."
                                                                     class="img-fluid border border-2 rounded-2 me-5">
         
                                                                 <button href="#"
@@ -589,7 +589,7 @@
                                                         <!--內容-->
                                                         <div class="row gx-3 pt-3 pe-2 border-2 mx-auto">
                                                             <div class=" col-12 col-lg-4 py-lg-2 position-relative p-1">
-                                                                <img src="image/all_items/水手牌_法國麵包粉.jpg" alt="..."
+                                                                <img src="assets/image/all_items/水手牌_法國麵包粉.jpg" alt="..."
                                                                     class="img-fluid border border-2 rounded-2 me-5">
         
                                                                 <button href="#"
@@ -703,7 +703,7 @@
         <div class="coverFooter position-absolute bottom-0 start-0 vw-100" style="background-color: #fff;z-index: 1080;"></div>
         <div class="footer secondaryText">
             <div class="position-relative d-flex flex-column justify-content-center">
-                <img src="image/web_design/footer.jpg" class="img-fluid" alt="...">
+                <img src="assets/image/web_design/footer.jpg" class="img-fluid" alt="...">
                 
                 <span class="position-absolute top-50 start-50 translate-middle">用心選材 用愛烘焙</span>
                 
