@@ -1,3 +1,6 @@
+<?php
+    include_once("state.php");
+?>
 <!--回到頂端-->
 <!-- <div class="position-relative">
     <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="#543c26" class="bi bi-cloud-fill position-fixed toTop" viewBox="0 0 16 16">

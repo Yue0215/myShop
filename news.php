@@ -22,10 +22,8 @@
 
 <body>
     <?php 
-        function e($str){
-            return nl2br(htmlspecialchars($str, ENT_QUOTES, 'UTF-8'));
-        }
         include_once("share/header.php");
+        include_once("share/func.php");
         if(isset($_GET["index"]) && !empty($_GET["index"])){
             $id= $_GET["index"];
         }else{
@@ -37,72 +35,74 @@
         }
     ?>
 
-    <div class="container py-5">
-        <div class="row align-items-stretch">
-        <?php
-            $link= new mysqli('localhost','root','','shop_info',3306);
-            $link->set_charset('utf8mb4');
-            if($id!=NULL){
-                $stmt= $link->prepare("SELECT * FROM news WHERE id=?");
-                $stmt->bind_param('s',$id);
-                $stmt->execute();
-                $result= $stmt->get_result();
-                while($item= $result->fetch_assoc()){
-                    $title= e($item['title']);
-                    $hashtag= e($item['hashtag']);
-                    $content= e($item['content']);
-                    $img= e($item['img_path']);
-                    $time= mb_substr(e($item['updated_time']),0,10);
-                    echo <<<HTML
-                    <div class="col-12 col-lg-7 order-1 order-lg-0 mt-5 newsText">
-                        <div class="h-100 d-flex flex-column justify-content-between m-2"> 
-                            <div>
-                                <h3 class="fw-bold mb-3">$title</h3>
-                                <span class="p-1 fw-bold hashtag">$hashtag</span>
-                            </div>
-                            <p class="fs-5 border-start border-4 px-2 py-1 my-2">$content</p>
-                            <p class="text-end initialism text-muted">$time 發布</p>                            
+    <?php
+        $link= new mysqli('localhost','root','','shop_info',3306);
+        $link->set_charset('utf8mb4');
+        if($id!=NULL){
+            $stmt= $link->prepare("SELECT * FROM news WHERE id=?");
+            $stmt->bind_param('s',$id);
+            $stmt->execute();
+            $result= $stmt->get_result();
+            echo "<div class='container'>
+                    <div class='row align-items-stretch'>";
+            while($item= $result->fetch_assoc()){
+                $title= e($item['title']);
+                $hashtag= e($item['hashtag']);
+                $content= e($item['content']);
+                $img= e($item['img_path']);
+                $time= mb_substr(e($item['updated_time']),0,10);
+                echo <<<HTML
+                <div class="col-12 col-lg-7 order-1 order-lg-0 newsText">
+                    <div class="h-100 d-flex flex-column justify-content-between m-2"> 
+                        <div>
+                            <h3 class="fw-bold mb-3">$title</h3>
+                            <span class="p-1 fw-bold hashtag">$hashtag</span>
                         </div>
+                        <p class="fs-5 border-start border-4 px-2 py-1 my-2">$content</p>
+                        <p class="text-end initialism text-muted">$time 發布</p>                            
                     </div>
-                    <div class="col-12 col-lg-5 order-0 order-lg-1 mt-5">
-                        <img src="$img" alt="{$title}圖片" class="img-fluid w-100 h-100">
-                    </div>
+                </div>
+                <div class="col-12 col-lg-5 order-0 order-lg-1">
+                    <img src="$img" alt="{$title}圖片" class="img-fluid w-100 h-100">
+                </div>
 HTML;
-                }
-            }else{
-                $result= $link->query("SELECT * FROM `news` WHERE state='專頁顯示' OR state='首頁與專頁顯示'");
-                while($item= $result->fetch_assoc()){
-                    $id= $item['id'];
-                    $title= e($item['title']);
-                    $hashtag= e($item['hashtag']);
-                    $content= mb_substr(e($item['content']),0,18);
-                    $img= e($item['img_path']);
-                    $time= mb_substr(e($item['updated_time']),0,10);
-                    echo <<<HTML
-                    <div class="col-12 col-lg-6 d-flex align-items-stretch mb-4">
-                        <a href="news.php?index=$id" class="card d-inline-block mb-3 h-100 w-100 item news" style="color:black">
-                            <div class="row h-100">
-                                <div class="col-5 h-100">
-                                    <img src="$img" alt="最新消息" class="img-fluid w-100 h-100 p-1" style="object-fit: cover;">
-                                </div>
-                                <div class="col-7 h-100">
-                                    <div class="card-body h-100 d-flex flex-column justify-content-around"> 
-                                        <h4 class="card-title fw-bold">$title<br></h4>
-                                        <p class="card-text">$content ...</p>
-                                        <p class="card-text text-end"><small class="text-muted">$time 發布</small></p>                            
-                                    </div>
+            }
+        }else{
+            $result= $link->query("SELECT * FROM `news` WHERE state='專頁顯示' OR state='首頁與專頁顯示'");
+            echo "<div class='container py-5'>
+                    <div class='row align-items-stretch'>";
+            while($item= $result->fetch_assoc()){
+                $id= $item['id'];
+                $title= e($item['title']);
+                $hashtag= e($item['hashtag']);
+                $content= mb_substr(e($item['content']),0,18);
+                $img= e($item['img_path']);
+                $time= mb_substr(e($item['updated_time']),0,10);
+                echo <<<HTML
+                <div class="col-12 col-lg-6 d-flex align-items-stretch mb-4">
+                    <a href="news.php?index=$id" class="card d-inline-block mb-3 h-100 w-100 news" style="color:black">
+                        <div class="row h-100">
+                            <div class="col-5 h-100">
+                                <img src="$img" alt="最新消息" class="img-fluid w-100 h-100 p-1" style="object-fit: cover;">
+                            </div>
+                            <div class="col-7 h-100">
+                                <div class="card-body h-100 d-flex flex-column justify-content-around"> 
+                                    <h4 class="card-title fw-bold">$title<br></h4>
+                                    <p class="card-text">$content ...</p>
+                                    <p class="card-text text-end"><small class="text-muted">$time 發布</small></p>                            
                                 </div>
                             </div>
-                        </a> 
-                    </div>
+                        </div>
+                    </a> 
+                </div>
 HTML;
-                }
             }
-        ?>
+        }
+    ?>
         </div>
     </div>
     
-    
+    <!--JS-->
     <script src="assets/bootstrap5_js/bootstrap.min.js"></script>
     <script src="assets/bootstrap5_js/popper.min.js"></script>
     <script src="assets/javascript.js"></script>
