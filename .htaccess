@@ -1,0 +1,18 @@
+RewriteEngine On
+RewriteBase /myShop/
+
+#檢查檔案/資料夾是否真實存在
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_FILENAME} -d
+
+#若網址為空或index
+RewriteRule ^$ index.php?page=index [L,QSA]
+RewriteRule ^index$ index.php?page=index [L,QSA]
+
+#若網址為分頁
+RewriteRule ^(\w+)$ index.php?page=$1 [L,QSA]
+
+#最新消息索引處理
+RewriteRule ^news/(\d+)$ index.php?page=news&index=$1 [L,QSA]
+#商品索引處理
+RewriteRule ^single_product/(\d+)$ index.php?page=single_product&index=$1 [L,QSA]

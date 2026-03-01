@@ -1,0 +1,82 @@
+2026-02-18 03:54:02 AM
+Unknown column 'Array' in 'where clause'
+2026-02-18 03:54:36 AM
+Unknown column 'Array' in 'where clause'
+2026-02-18 03:54:40 AM
+Unknown column 'Array' in 'where clause'
+2026-02-18 03:55:17 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '??????????? ORDER BY sort_order' at line 1
+2026-02-18 03:56:24 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '??????????? ORDER BY sort_order' at line 1
+2026-02-18 03:58:37 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '??????????? ORDER BY sort_order' at line 1
+2026-02-18 03:59:23 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '??????????? ORDER BY sort_order' at line 1
+2026-02-18 04:45:26 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '?,? ORDER BY updated_time' at line 1
+2026-02-18 04:46:52 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '?,? ORDER BY updated_time' at line 1
+2026-02-18 04:47:29 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '?,? ORDER BY updated_time' at line 1
+2026-02-21 03:04:44 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_img WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) ORDER BY sort_...' at line 1
+2026-02-21 03:04:44 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_option WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) AND state I...' at line 1
+2026-02-21 03:05:14 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_img WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) ORDER BY sort_...' at line 1
+2026-02-21 03:05:14 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_option WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) AND state I...' at line 1
+2026-02-21 03:06:19 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_img WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) ORDER BY sort_...' at line 1
+2026-02-21 03:06:19 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_option WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) AND state I...' at line 1
+2026-02-21 03:10:47 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_img WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) ORDER BY sort_...' at line 1
+2026-02-21 03:10:47 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_option WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) AND state I...' at line 1
+2026-02-21 03:12:13 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_img WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) ORDER BY sort_...' at line 1
+2026-02-21 03:12:13 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_option WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) AND state I...' at line 1
+2026-02-21 03:14:15 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_img WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) ORDER BY sort_...' at line 1
+2026-02-21 03:14:15 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM product_option WHERE product_id IN (?,?,?,?,?,?,?,?,?,?,?,?) AND state I...' at line 1
+2026-02-22 11:58:37 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DESC LIMIT 0,?' at line 1
+2026-02-22 11:58:39 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DESC LIMIT 0,?' at line 1
+2026-02-22 11:58:48 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DESC LIMIT 0,?' at line 1
+2026-02-22 11:59:37 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DESC LIMIT 0,?' at line 1
+2026-02-22 12:10:32 PM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DESC LIMIT 0,?' at line 1
+2026-02-23 02:41:33 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DESC LIMIT 0,?' at line 1
+2026-02-24 07:39:25 AM
+Unknown column 'name' in 'field list'
+2026-02-24 07:39:25 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''name','password','phone','mail','birthday','save_item','cart_item','cart_pri...' at line 1
+2026-02-24 07:44:58 AM
+Unknown column 'name' in 'field list'
+2026-02-24 07:44:58 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''name','password','phone','mail','birthday','save_item','cart_item','cart_pri...' at line 1
+2026-02-24 07:45:08 AM
+Unknown column 'name' in 'field list'
+2026-02-24 07:45:08 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''name','password','phone','mail','birthday','save_item','cart_item','cart_pri...' at line 1
+2026-02-24 07:57:21 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''account','password','phone','mail','birthday','save_item','cart_item','cart_...' at line 1
+2026-02-24 07:58:22 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''account','password','phone','mail','birthday','save_item','cart_item','cart_...' at line 1
+2026-02-24 08:01:56 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''account','password','phone','mail','birthday','save_item','cart_item','cart_...' at line 1
+2026-02-24 08:03:54 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''account','password','phone','mail','birthday','save_item','cart_item','cart_...' at line 1
+2026-02-24 08:49:36 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 1
+2026-02-24 08:49:36 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ') AND state IN ('上架中','缺貨下架')' at line 1
+2026-02-24 08:49:36 AM
+You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ') AND sort_order=0 ORDER BY sort_order' at line 1

@@ -1,5 +1,11 @@
 <?php
-    include_once("state.php");
+    use Src\Http\Session;
+    // include_once("state.php");
+    // if(!isset($_COOKIE['savedItems'])){
+    //     setcookie('savedItems','[]', time()+60*60*24*30, path:'/', httponly:true);
+    //     setcookie('savedExpires',time()+60*60*24*30, time()+60*60*24*30, path:'/', httponly:true);
+    //     setcookie('from','navbar');
+    // }
 ?>
 <!--回到頂端-->
 <!-- <div class="position-relative">
@@ -17,8 +23,8 @@
 <!--導覽列-->
 <nav class="navbar navbar-expand-lg position-fixed navbar-light w-100 top-0">
     <div class="container-fluid d-flex">
-        <a class="navbar-brand" href="index.php">
-            <img src="assets/img/shop/logo.jpg" class="d-inline-block logoImg" alt="logo">
+        <a class="navbar-brand" href="<?=BASE_URL?>index">
+            <img src="<?=BASE_URL?>assets/img/shop/logo.jpg" class="d-inline-block logoImg" alt="logo">
             <span class="h3 my-auto secText">快樂羊烘焙屋</span>
         </a>
         <button type="button" class="btn-primary rounded-3 navbar-toggler" data-bs-toggle="collapse" data-bs-target="#chooseList" aria-expanded="false">
@@ -34,7 +40,7 @@
                 <ul class="nav nav-pills d-flex justify-content-around justify-content-lg-end m-2 pt-lg-0">
                     <!--搜尋鍵-->
                     <li class="nav-item nav-link-search mt-1 hoverIcon">
-                        <button type="button" class="nav-link d-flex" id=searchBtn data-bs-toggle="modal" data-bs-target="#popSearch">
+                        <button type="button" class="nav-link d-flex" id=searchBtn data-bs-toggle="modal" data-bs-target="#popSearch" data-action="navSearch">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ebe1d6" class="bi bi-search" viewBox="0 0 16 16">
                                 <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
                             </svg>
@@ -44,30 +50,31 @@
                     </li>
                     <!--購物車-->
                     <li class="nav-item position-relative mx-1 hoverIcon">
-                        <?php 
-                            // if(){
-
-                            // }else{
-                            //     echo "<a href='login.php' class='nav-link'>";
-                            // }
-                        ?>
-                        <a href='#' class='nav-link'>
+                        <button type="button" id="cartBtn" class="nav-link" data-action="navCart">
+                            <div id="cartNum" class="text-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#ebe1d6" class="bi bi-circle-fill position-absolute" viewBox="0 0 16 16">
+                                <circle cx="8" cy="8" r="8"/>
+                                </svg>
+                                <?php 
+                                    $cn= ((Session::get('cartItems')!==null)? count(Session::get('cartItems')) : 0);
+                                    echo "<data class='priText position-absolute' value='$cn'>$cn</data>";
+                                ?> 
+                            </div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ebe1d6" class="bi bi-cart" viewBox="0 0 16 16">
                                 <path
                                     d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
                             </svg>
-                        </a>
+                        </button>
                     </li>
                     <!--會員專區/登入-->
                     <li class="nav-item hoverIcon">
                         <?php 
-                            // if(){
-
-                            // }else{
-                            //     echo "<a href='login.php' class='nav-link'>";
-                            // }
+                            if(Session::get('state')===true){
+                                echo "<a href='".BASE_URL."member' class='nav-link'>";
+                            }else{
+                                echo "<a href='".BASE_URL."auth' class='nav-link'>";
+                            }
                         ?>
-                        <a href='#' class='nav-link'>
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ebe1d6" class="bi bi-person" viewBox="0 0 16 16">
                                 <path
                                     d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
@@ -77,8 +84,9 @@
                 </ul>
                 <ul id="service" class="nav d-flex flex-column flex-lg-row justify-content-end align-items-center text-center">
                     <li class="nav-item text-center d-flex flex-column justify-content-end align-items-center my-3 my-lg-0 me-lg-3 hoverRect">
-                        <a href="news.php" class="text-decoration-none w-bold"><h4 class="secText mb-2 m-lg-3">最新消息</h4></a>
+                        <a href="<?=BASE_URL?>news" class="text-decoration-none w-bold"><h4 class="secText mb-2 m-lg-3">最新消息</h4></a>
                     </li>
+                    <!--商品類別-->
                     <li class="nav-item text-center d-flex flex-column justify-content-end align-items-center my-3 my-lg-0 me-lg-3">
                         <div class="dropdown">
                             <button class="btn secText m-0 p-0" type="button" id="menuBtn" data-bs-toggle="dropdown" aria-expanded="false">
@@ -92,21 +100,19 @@
                             <?php 
                                 $class= ['全部商品', '烘焙用粉', '烘焙用糖', '乳製品', '巧克力', '其他烘焙原料', '食品添加劑','烘焙工具','烘焙模具','包裝材料'];
                                 foreach($class as $c){
-                                    echo <<<HTML
-                                    <li class="m-1">
-                                        <a class="dropdown-item fw-bold" href="products.php?class=$c">$c</a>
-                                    </li>
-HTML;                       
+                                    echo "<li class='m-1'>
+                                        <a class='dropdown-item fw-bold' href='".BASE_URL."products/$c'>$c</a>
+                                    </li>";                       
                                 }
                             ?>
                             </ul>
                         </div>
                     </li>                       
                     <li class="nav-item text-center d-flex flex-column justify-content-end align-items-center my-3 my-lg-0 me-lg-3 hoverRect">
-                        <a href="note.php" class="text-decoration-none fw-bold"><h4 class="secText mb-2 m-lg-3">購物須知</h4></a>
+                        <a href="<?=BASE_URL?>note.php" class="text-decoration-none fw-bold"><h4 class="secText mb-2 m-lg-3">購物須知</h4></a>
                     </li>
                     <li class="nav-item text-center d-flex flex-column justify-content-end align-items-center mt-3 mb-4 my-lg-0 mb-lg-0 me-lg-3 hoverRect">
-                        <a href="shop_info.php" class="text-decoration-none fw-bold"><h4 class="secText mb-2 m-lg-3">本店資訊</h4></a>
+                        <a href="<?=BASE_URL?>shop_info.php" class="text-decoration-none fw-bold"><h4 class="secText mb-2 m-lg-3">關於我們</h4></a>
                     </li>
                 </ul>
             </div>
