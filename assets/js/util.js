@@ -25,3 +25,14 @@ export function currency(amount){
     amount= Number(amount);
     return formatter.format(amount);
 }
+
+//錯誤提示
+export function error(){
+    Swal.fire({
+        title: "Error",
+        text: "Operation failed. Please try again later.",
+        icon: "error",
+        showConfirmButton: false,
+        timer: 2500
+    });
+}

@@ -6,6 +6,7 @@
 
     //商品格式
     function items(Product $product,$data){
+        if(count($data)<1) return 0;
         $savedItems= Cookie::get('savedItems')??[];
 
         $ids= []; //id值陣列
@@ -26,14 +27,14 @@
             $optionPrice= array_column($optionInfo,'price');
             $priceRange= (min($optionPrice)===max($optionPrice))?
                 "<p>TWD ". min($optionPrice) ."</p>" : 
-                "<p>TWD ". min($optionPrice).' - TWD '.max($optionPrice) ."</p>";
+                "<p>TWD ". min($optionPrice).' - '.max($optionPrice) ."</p>";
             //商品是否收藏
             $saved= in_array($pid,$savedItems);
             $state= ($saved? ' saved' : '');
             $color= ($saved? '#e26b7b' : '#bababa');
+            echo "<article class='col' data-id='${pid}'>
+                <a href='".BASE_URL."/single_product/$pid' class='card item d-flex flex-column justify-content-between h-100'>";
             echo <<<HTML
-            <article class="col-6 col-lg-3" data-id="${pid}">
-                <a href="single_product/$pid" class="card item d-flex flex-column justify-content-between h-100">
                     <div id="itemCarousel{$pid}_1" class="w-100 carousel carousel-dark slide card-img-top" data-bs-ride="carousel" data-bs-interval="false">
                         <div class="carousel-inner h-100">
 HTML;
@@ -41,7 +42,7 @@ HTML;
             $isFirst= true;
             foreach($imgs as $img){
                 echo "<figure class='carousel-item p-1 h-100". ($isFirst?' active':'') ."'>
-                        <img src='".BASE_URL."{$img['path']}' class='d-block w-100 h-100' alt='{$name}商品照'>
+                        <img src='".BASE_URL."{$img['path']}' class='d-block w-100' alt='{$name}商品照'>
                     </figure>";
                 $isFirst= false;
             }
@@ -63,7 +64,7 @@ HTML;
                 </div>
                     <div class="card-body d-flex flex-column justify-content-between">
                         <div>
-                            <h4 class="card-title fw-bold">$name</h4>
+                            <h3 class="card-title fw-bold fs-4">$name</h3>
                             $priceRange      
                         </div>
                         <!--加入購物車、收藏商品-->
@@ -121,7 +122,7 @@ HTML;
                                         </div>
                                     </div>
                                     <div class="col-12 col-lg-8 d-flex flex-column justify-content-between ps-lg-3">
-                                        <h3 class="modal-title fw-bold my-1">$name</h3>
+                                        <h4 class="modal-title fw-bold my-1">$name</h4>
                                         <div class="itemOption my-1">
 HTML;
             //商品選項切換鍵
@@ -184,6 +185,7 @@ HTML;
     //購物車商品格式
     //[item=> 'pid,oid', quantity=>數值];
     function carts(Product $product,$data){
+        if(count($data)<1) return 0;
         $items= []; //目前購物車商品(選項ID=>商品ID)
         foreach($data as $i){
             [$p,$o]= explode(',',$i['item']);
@@ -199,7 +201,7 @@ HTML;
             $optGroup[$o['product_id']][$o['id']]= $o;
             $oids[]= $o['id'];
         }
-        //商品照
+        //取得資料庫商品照資訊
         $imgInDB= array_column($product->getImgByPids(['product_option_id','path'],$ids,true),null,'product_option_id');
         $optImgs= [];
         $imgId= array_keys($imgInDB)[0];
@@ -210,16 +212,16 @@ HTML;
         }
         $testImg= BASE_URL.'assets/img/test.jpg';
         foreach($items as $oid=>['pid'=>$pid,'quantity'=>$quantity]){
+            echo "<div class='col cartItem position-relative' data-id='{$pid}'>
+                <button type='button' class='btn-close' data-action='delItem'></button>
+                    <a href='".BASE_URL."single_product/$pid' class='card mb-3 h-100'>";
             echo <<<HTML
-            <div class="col-12 cartItem position-relative" data-id="{$pid}">
-                <button type="button" class="btn-close" data-action="delItem"></button>
-                    <a href="single_product.php/$pid" class="card mb-3 h-100">
                         <article class="row g-0 h-100">
                             <div class="col-3 col-lg-2 h-100 p-1">
 HTML;
+            //商品照
             foreach($optGroup[$pid] as $id=>$info){
                 echo "<img src='".BASE_URL."{$imgInDB[$optImgs[$id]]['path']}' class='img-fluid w-100 h-100". (($id==$oid)?'':' hide') ."' alt='{$info['option_name']}圖片' data-id='$id'>";
-                // echo "<img src='$testImg' class='img-fluid h-100 w-100". (($id==$oid)?'':' hide') ."' alt='{$info['option_name']}圖片' data-id='$id'>";
             }
             echo <<<HTML
                             </div>
@@ -227,7 +229,7 @@ HTML;
                                 <div class="card-body h-100 p-4">
                                     <div class="row g-0 h-100 priceAndQuantity">
                                         <div class="col-12 d-flex">
-                                            <h4 class="fw-bold my-auto">{$name["$pid"]}</h4>
+                                            <h2 class="fw-bold my-auto fs-4">{$name["$pid"]}</h2>
                                         </div>
                                         <div class="col-12 col-md-8 pe-3 pb-3 d-flex flex-column justify-content-between">
 HTML;
@@ -258,7 +260,7 @@ HTML;
                 }
                 echo "</div>
                     </div>
-                <div class='col-5 d-flex d-md-none justify-content-start ps-1'>";
+                <div class='col-12 col-sm-5 d-flex d-md-none justify-content-start ps-1'>";
                 foreach($optGroup[$pid] as $id=>$info){
                     $price= (($id==$oid)? (int)$info['price']*$quantity : (int)$info['price']);
                     echo "<data class='price fs-5 mt-auto". (($id==$oid)?'':' hide'). "' data-id='$id' data-max='{$info['stock']}' value='$price'>TWD $price</data>";
@@ -279,7 +281,7 @@ HTML;
             
                 echo "</div>
                     </div>
-                <div class='col-5 d-flex d-md-none justify-content-start ps-1'>";
+                <div class='col-12 col-sm-5 d-flex d-md-none justify-content-start ps-1'>";
                 foreach($optGroup[$pid] as $id=>$info){
                     $price= (($id==$oid)? (int)$info['price']*$quantity : (int)$info['price']);
                     echo "<data class='price fs-5 mt-auto". (($id==$oid)?'':' hide'). "' data-id='$id' data-max='{$info['stock']}' value='$price'>TWD $price</data>";
@@ -287,7 +289,7 @@ HTML;
             }
             echo <<<HTML
                                         </div>
-                                        <div class="col-7 col-md-4 d-flex justify-content-center itemQuantity" data-action="stopDefault">
+                                        <div class="col-12 col-sm-7 col-md-4 d-flex justify-content-end justify-content-sm-center itemQuantity" data-action="stopDefault">
                                             <button class="btn btn-primary my-auto fs-5" data-action="minus">-</button>
                                             <input type="text" class="my-auto quantity my-auto fs-5 text-center border-0 flex-glow-1" size="1" value="{$quantity}">
                                             <button class="btn btn-primary my-auto fs-5" data-action="plus">+</button>

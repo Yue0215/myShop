@@ -29,6 +29,9 @@ img {
 .priBack {
   background-color: var(--primaryColor);
 }
+.secBack {
+  background-color: var(--secondaryColor);
+}
 .hide {
   display: none;
 }
@@ -94,17 +97,20 @@ a:hover {
 }
 .btn-close {
   position: absolute;
+  top: 0.5em;
   background-color: #fff;
   opacity: 0.9;
   filter: brightness(1.1);
 }
 .modal-dialog .btn-close {
-  top: 0.5em;
   right: 0.5em;
   z-index: 1080;
 }
+#savedItem .btn-close {
+  right: 0.5em;
+  z-index: 1;
+}
 .cartItem .btn-close {
-  top: 0.5em;
   right: 1em;
   z-index: 1;
 }
@@ -133,6 +139,21 @@ a:hover {
 .itemOption .dropdown-toggle::after{
   content: none;
 }
+/*頁籤*/
+.nav-link {
+  color: var(--primaryColor);
+}
+.nav-link:hover, .nav-link:focus {
+  color: var(--primaryColor);
+}
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link {
+  color: var(--primaryColor);
+}
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  background-color: var(--primaryColor);
+}
 /*表單按鈕*/
 .form-check-input:focus {
   border-color: var(--primaryColor);
@@ -146,6 +167,27 @@ a:hover {
   background-color: var(--primaryColor);
   border-color: var(--primaryColor);
 }
+/*頁籤*/
+.page-link {
+  color: var(--primaryColor);
+}
+.page-link:hover {
+  color: var(--secondaryColor);
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+}
+.page-link:focus {
+  color: var(--secondaryColor);
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+  box-shadow: none;
+}
+.page-item.active .page-link {
+  color: var(--primaryColor);
+  background-color: var(--secondaryColor);
+  border-color: var(--secondaryColor);
+}
+
 
 /*回到頂端*/
 /* .toTop{
@@ -259,9 +301,7 @@ a:hover {
   box-shadow: 0.1em 0.1em 0.5em 0.5em #eee;
   transition: transform 0.5s;
 }
-.news .card-text {
-  color: black;
-}
+
 /*最新消息*/
 .showError {
   font-size: 24px;
@@ -269,6 +309,12 @@ a:hover {
 }
 .news img{
   aspect-ratio: 10/7;
+}
+.news .card-text {
+  color: black;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow:hidden;
 }
 .titleAnimation.newsTitle.active {
   transform: scaleX(110);
@@ -286,10 +332,19 @@ time{
   font-size: small;
 }
 
+
 /*商品*/
-.item [id^='#itemCarousel'][id$='_1'] img{
+
+/*限制視窗商品照大小*/
+@media screen and (max-width: 992px) {
+  .itemInfo .col-12.col-lg-4 {
+    max-height: 50%;
+  }
+}
+.item [id^='itemCarousel'][id$='_1'] img{
   aspect-ratio: 8/9;
 }
+
 @keyframes saveItem{
   0%,100%{
     transform: scale(1);
@@ -298,15 +353,15 @@ time{
     transform: scale(1.5);
   }
 }
-[data-action=saveItem] {
+#index [data-action=saveItem],#products [data-action=saveItem] {
   cursor: pointer;
   transition: transform 0.5s;
 }
-[data-action=saveItem]:hover {
+#index [data-action=saveItem]:hover,#products [data-action=saveItem]:hover {
   filter: brightness(0.9);
   transform: scale(1.2);
 }
-[data-action=saveItem].active{
+#index [data-action=saveItem].active,#products [data-action=saveItem].active {
   animation: saveItem 0.6s ease-in-out;
 }
 .window.itemInfo {
@@ -321,16 +376,11 @@ time{
   border: 0.2rem solid transparent;
 }
 /*加入購物車視窗*/
-/*根據螢幕限制加入購物車視窗/商品照大小*/
+/*根據螢幕限制加入購物車視窗*/
 @media screen and (min-width: 992px) {
   .itemInfo .modal-dialog {
     min-width: 70vh;
     max-width: 100vh;
-  }
-}
-@media screen and (max-width: 992px) {
-  .itemInfo .col-12.col-lg-4 {
-    max-height: 50%;
   }
 }
 [data-action=plus]:focus,[data-action=minus]:focus {
@@ -367,12 +417,7 @@ time{
   aspect-ratio: 1/1;
 }
 .cartItem .itemQuantity{
-  column-gap: 1rem;
-}
-@media screen and (max-width: 576px) {
-  .cartItem .itemQuantity{
-    column-gap: 0.2rem;
-  }
+  column-gap: clamp(0.2rem,2vw,1rem);
 }
 #checkOut {
   bottom: 3rem;
@@ -409,27 +454,64 @@ option:hover {
   opacity: 0.5;
 }
 
+/*商品組頁*/
+#title::before,#title::after {
+  content: " ꕤ ";
+}
+.classSet a:hover {
+  color: var(--secondaryColor);
+  background-color: rgba(84, 60, 38, 0.7);
+}
+.products .dropdown-toggle::after {
+  border: none;
+}
+.products .dropdown-toggle:focus {
+  box-shadow: none;
+}
+[data-action=filterProducts]:focus,[data-action=filterProducts]:active {
+  background-color: var(--secondaryColor);
+}
+/*商品介紹頁*/
+[data-bs-target="#productsSearchCollapse"]:focus,[data-bs-target="#productsSearchCollapse"]:active {
+  box-shadow: none;
+}
+.detailImg {
+  aspect-ratio: 15/16;
+}
+.thumbnail button:focus,.thumbnail button:active {
+  box-shadow: none;
+}
+.thumbnail button.active {
+  outline:#ddd solid 0.2rem;
+}
+.thumbnail img {
+  width: 5rem;
+  aspect-ratio: 1/1;
+}
+/*加入購物車按鈕大小*/
+@media screen and (max-width: 576px) {
+  #single_product [data-action=addCart]{
+    width: 100%;
+  }
+}
+.infoDesc {
+  display: grid;
+  grid-template-rows: repeat(auto-fill,fit-content(1.5em));
+  grid-template-columns: 1fr 3fr;
+  row-gap: 0.7em;
+  column-gap: 0;
+}
+.desTitle {
+  grid-column: 1;
+}
+.desContent {
+  grid-column: 2;
+}
+
 /*註冊/登入頁面*/
 .navImg {
   width: 5rem;
 }
-/* .loginOption {
-  color: var(--primaryColor);
-  background-color: var(--secondaryColor);
-  font-weight: 600;
-  opacity: 0.7;
-  filter: brightness(0.8);
-  
-}
-.loginOption.active {
-  color: var(--secondaryColor);
-  background-color: var(--primaryColor);
-  opacity: 1;
-  filter: brightness(1);
-}
-.loginOption:focus, .loginOption.active:focus {
-  box-shadow: none;
-} */
 .nav-link.inputType {
   color: var(--primaryColor);
   background-color: var(--secondaryColor);
@@ -453,35 +535,61 @@ option:hover {
 .showPwd:focus,.hidePwd:focus {
   box-shadow: none;
 }
-#registerForm label:has(+input:required)::after,#registerForm label:has(+div input:required)::after{
+#registerForm label:has(+input:required)::after,#registerForm label:has(+div input:required)::after {
   color:red;
   content: " *";
   font-size: 18px;
 }
-.wrong{
+.wrong {
   border: 0.15em solid tomato;
 }
-.prompt{
+.prompt {
   color: tomato;
 }
 
-/*商品介紹頁*/
-.detailImg{
-  aspect-ratio: 15/16;
+/*會員頁*/
+#memberImg {
+  aspect-ratio: 1/1;
+  width: 100%;
 }
-
-
-
-.gridContainer {
-  display: grid;
-  /* 這裡定義了自動排列的邏輯 */
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 15px; /* 格子間的間距 */
+@media screen and (max-width: 992px){
+  #memberImg {
+    width: min(50%,20rem);
+  }
 }
-.gridItem {
-  padding: 20px;
-  /* 確保高度一致 */
-  display: flex;
-  align-items: center; 
-  justify-content: center;
+#member input:read-only:focus,#member textarea:read-only:focus {
+  outline: 0;
+}
+#info label {
+  text-wrap: balance;
+  margin: 0;
+}
+#info p {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+#info ol {
+  list-style-position: inside;
+}
+#savedItem img {
+  aspect-ratio: 1/1;
+}
+.addAddress {
+  border: 2px dashed #ced4da;
+}
+.addressItem {
+  clip-path: inset(0% 0% 0% 0%);
+  transition: clip-path 1s ease 0.2s, opacity 1s ease 0.2s;
+}
+.addressItem.del {
+  clip-path: inset(0% 100% 0% 0%);
+}
+textarea[name='address[]'] {
+  padding-right: 2em;
+}
+.savedItem {
+  transition: opacity 1s ease 0.2s;
+}
+.savedItem.del {
+  opacity: 0.1;
 }

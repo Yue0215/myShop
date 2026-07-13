@@ -5,9 +5,9 @@
 ?>
 <header>
     <div class="w-100 d-flex justify-content-center align-items-center priBack py-2">
-        <h2 class="secText">快樂羊</h2>
+        <h1 class="secText fs-2">快樂羊</h1>
         <a href="<?=BASE_URL?>index" class="text-decoration-none"><img src="<?=BASE_URL?>assets/img/shop/logo.jpg" class="img-fluid d-inline-block navImg" alt="logo"></a>
-        <h2 class="secText">烘焙屋</h2>            
+        <h1 class="secText fs-2">烘焙屋</h1>            
     </div>
 </header>
 <main class="container-fluid">
@@ -24,8 +24,7 @@
         <div class="tab-pane fade show active" id="loginTab">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-8 col-xl-6">
-                    <form action="share/state.php?type=login" id="loginForm" class="border border-2 rounded-3 p-3" method="POST" novalidate>
-                        <input type="hidden" name="type" value="login">
+                    <form id="loginForm" class="border border-2 rounded-3 p-3" method="POST" novalidate>
                         <div class="row g-3">
                             <!--帳號-->
                             <div class="col-12 inputField">
@@ -73,8 +72,7 @@
             <div class="row justify-content-center">
                 <div class="col-12 col-md-8">
                     <!--註冊-->
-                    <form action="share/state.php?type=register" id="registerForm" class="border border-2 rounded-3 p-3" method="POST">
-                        <input type="hidden" name="type" value="register">
+                    <form id="registerForm" class="border border-2 rounded-3 p-3" method="POST">
                         <div class="row g-3">
                             <!--帳號名稱-->
                             <div class="col-12 col-md-6 inputField">
@@ -161,7 +159,7 @@
                                         <div class="modal-dialog">
                                             <div class="modal-content">
                                             <div class="modal-header">
-                                                <h5 class="modal-title fw-bold m-auto">服務條款 & 隱私權政策</h5>
+                                                <h2 class="modal-title fw-bold m-auto fs-5">服務條款 & 隱私權政策</h2>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">

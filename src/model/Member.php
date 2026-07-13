@@ -4,7 +4,7 @@
     use Src\Core\Database;
     class Member{
         private $dblink;
-        private $column= ['id','account','password','img_path','phone','mail','mail_verify','birthday','address','save_item','cart_item','cart_price','pick_info'];
+        private $column= ['id','account','password','img_path','phone','mail','mail_verify','birthday','address','saved_item','cart_item','cart_price','pick_info'];
         public function __construct(Database $db){
             $this->dblink= $db;
         }

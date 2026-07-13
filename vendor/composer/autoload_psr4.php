@@ -10,4 +10,5 @@ return array(
     'Src\\Http\\' => array($baseDir . '/src/http'),
     'Src\\Core\\' => array($baseDir . '/src/core'),
     'Src\\Controller\\' => array($baseDir . '/src/controller'),
+    'Fukuball\\Jieba\\' => array($vendorDir . '/fukuball/jieba-php/src/class'),
 );

@@ -53,3 +53,76 @@ export function cartAnimation(cartIcon){
         requestAnimationFrame(cartShift);
     });
 }
+
+//商品項頁面切換
+export async function pageChange(target){
+    const btn= target.closest("[data-action]");
+    const now= Number(document.querySelector(".page-item.active .page-link").textContent);
+    if(now==null) return;
+    const productSetTitle= document.getElementById("title").textContent;
+    let typeName= '',value= '';
+    if(productSetTitle==='搜尋商品'){
+        typeName= 'search';
+        value= document.getElementById("search").value;
+    }else{
+        typeName= 'class';
+        value= productSetTitle;
+    }
+    const container= document.querySelector("main .container");
+    const max= document.querySelector(".products nav").dataset.max;
+    let request;
+    let goal;
+    if(btn.hasAttribute("aria-label")){
+        if(btn.getAttribute("aria-label")=="Previous"){
+            if(now<2) return;
+            goal= now-1;
+            request= await fetch(`/myShop/index?request=productFilter&filter=page&now=${now}&action=previous&max=${max}`,{
+                method: "POST",
+                headers:{
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    type:typeName,
+                    value:value
+                })
+            });
+        }else if(btn.getAttribute("aria-label")=="Next"){
+            if(document.querySelector(".page-item.active .page-link").classList.contains("last")) return;
+            goal= now+1;
+            request= await fetch(`/myShop/index?request=productFilter&filter=page&now=${now}&action=next&max=${max}`,{
+                method: "POST",
+                headers:{
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    type:typeName,
+                    value:value
+                })
+            });
+        }
+    }else{
+        const specify= btn.textContent.replace(/\./g,"").trim();
+        if(now==specify) return;
+        goal= specify;
+        request= await fetch(`/myShop/index?request=productFilter&filter=page&now=${now}&action=specify&specify=${specify}&max=${max}`,{
+            method: "POST",
+            headers:{
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                type:typeName,
+                value:value
+            })
+        });
+    }
+    if(request.ok){
+        const url= (window.location.href).replace(/^http:\/\/localhost\/([a-zA-Z/]*)\/(.*?)\/\d+$/,(m,g1,g2)=>{
+            return "/"+g1+"/"+decodeURIComponent(g2);
+        });
+        history.pushState(null,"",`${url}/${goal}`);
+        const response= await request.text();
+        container.innerHTML= response;
+        window.scrollTo(0,0);
+        // container.innerHTML= 'response';
+    }
+}

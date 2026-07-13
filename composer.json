@@ -8,5 +8,8 @@
             "Src\\Model\\": "src/model/",
             "Src\\Controller\\": "src/controller/"
         }
+    },
+    "require": {
+        "fukuball/jieba-php": "^0.42.2"
     }
 }

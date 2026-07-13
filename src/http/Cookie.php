@@ -9,7 +9,9 @@
             }
         }
         public static function set($name,$value,$time,$path='/',$domain='',$httponly=false){
-            $value= json_encode($value);
+            if(is_array($value) || is_object($value)){
+                $value= json_encode($value);
+            }
             setcookie($name, $value, $time, path:$path, httponly:$httponly);
         }
     }

@@ -32,11 +32,12 @@ async function syncCart(type,willRedirect,clearStorage){
         // const response= await request.text();
         // console.log(response);
         if(response.state===true){
+            syncnowCart();
             if(clearStorage){
                 localStorage.removeItem("cartItems");
             }
             if(willRedirect){
-                window.location.href= "cart";
+                window.location.href= "/myShop/cart";
             }
             return true;
         }else{
@@ -44,8 +45,24 @@ async function syncCart(type,willRedirect,clearStorage){
         }
     }catch(e){
         console.log(e.stack);
+        Util.error();
     }
 }
+//同步nowCart
+function syncnowCart(){
+    //更新目前購物車商品數
+    const cartItems= ((!localStorage.getItem("cartItems"))? [] : JSON.parse(localStorage.getItem("cartItems")));
+    const nowCart= ((!localStorage.getItem("nowCart"))? [] : JSON.parse(localStorage.getItem("nowCart")));
+    cartItems.forEach((info)=>{
+        if(nowCart.indexOf(info.item)==-1){
+        nowCart.push(info.item);
+    }
+    })
+    cartNum.textContent= nowCart.length;
+    cartNum.value= nowCart.length;
+    localStorage.setItem("nowCart",JSON.stringify(nowCart)); 
+}
+
 //更新購物車內容
 function updateCart(oldItem,newItem){
     if(!localStorage.getItem("cartItems")) return;
@@ -65,7 +82,7 @@ function updateCart(oldItem,newItem){
 /*點擊購物車圖示*/
 export function clickCart(){
     if(document.body.id=="cart"){
-        debounceUpdateCart("saveCartW",false,true);
+        debounceUpdateCart("saveCartW",false,false);
         UI.closeNavbar();
     }else{
         debounceUpdateCart("saveCartA",true,true);
@@ -189,13 +206,9 @@ export async function delItem(target){
     if(index!=-1){
         nowCart.splice(index,1);
     }
-    cartNum.textContent= nowCart.length;
-    cartNum.value= nowCart.length;
-    localStorage.setItem("nowCart",JSON.stringify(nowCart));
+    syncnowCart();
     const tp= Number(totalPrice.value) - price;
     editTotalPrice(tp);
-
-    
 }
 
 

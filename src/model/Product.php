@@ -2,6 +2,11 @@
     namespace Src\Model;
     use Src\Core\Util;
     use Src\Core\Database;
+    use Fukuball\Jieba\Jieba;
+    use Fukuball\Jieba\Finalseg;
+    Jieba::init();
+    Finalseg::init();
+    
     class Product{
         private $dblink;
         private $column= ['id','name','class','deliver','origin','manufacturer','description','created_time','updated_time'];
@@ -11,19 +16,21 @@
         //取得商品組資訊
         public function getAll($col=[],$sort='',$stb=true,$limit=0){            
             $sql= '';
+            $param= [];
+            $col= array_filter($col, fn($c)=>in_array($c,$this->column) );
             if(count($col)>0){
-                $col= implode(',',array_filter($col, fn($c)=>in_array($c,$this->column) ));
-                
+                $col= implode(',',$col);
                 $sql= "SELECT $col FROM product_main";
             }else{
                 $sql= 'SELECT * FROM product_main';
             }
-            $param= [];
             if(!empty($sort) && in_array($sort,$this->column)){
                 $sql.= " ORDER BY $sort";
                 if(!$stb){
                     $sql.= ' DESC';
                 }
+            }else{
+                $sql.= " ORDER BY id";
             }
             if(!empty($limit)){
                 $sql.= ' LIMIT 0,?';
@@ -40,25 +47,33 @@
 
         public function getItemsByIds($col=[],$id){
             $sql= '';
+            $param= [];
             $placeholder= implode(',',array_fill(0,count($id),'?'));
+            $col= array_filter($col, fn($c)=>in_array($c,$this->column) );
             if(count($col)>0){
-                $col= implode(',',array_filter($col, fn($c)=>in_array($c,$this->column) ));
+                $col= implode(',',$col);
                 $sql= "SELECT $col FROM product_main WHERE id IN ($placeholder)";
             }else{
                 $sql= "SELECT * FROM product_main WHERE id IN ($placeholder)";
             }
+            $param= $id;
+            $sql.= " ORDER BY FIELD(id, $placeholder)";
+            $param= array_merge($param,$id);
+            
             try{
-                return $this->dblink->select($sql, str_repeat('s',count($id)) ,$id);
+                return $this->dblink->select($sql, str_repeat('s',count($param)) ,$param);
             }catch(Exception $e){
                 Util::record('database',$e->getMessage());
                 return [];
             }
         }
 
-        public function getItemsByName($col=[],$name,$limit=false,$sort='',$stb=true){
+        public function getItemsByName($col=[],$name,$sort='',$stb=true,$limit=false){
             $sql= '';
+            $param= [];
+            $col= array_filter($col, fn($c)=>in_array($c,$this->column) );
             if(count($col)>0){
-                $col= implode(',',array_filter($col, fn($c)=>in_array($c,$this->column) ));
+                $col= implode(',',$col);
                 $sql= "SELECT $col FROM product_main WHERE name LIKE %?%";
             }else{
                 $sql= 'SELECT * FROM product_main WHERE name LIKE %?%';
@@ -83,23 +98,28 @@
             
         }
 
-        public function getItemsByClass($col=[],$class=[],$sort='',$stb=true,$limit=false){
+        public function getItemsByNameSearch($col=[],$name,$sort='',$stb=true,$offset=false,$limit=false){
             $sql= '';
-            $placeholder= implode(',',array_fill(0,count($class),'?'));
-            if(count($col)>0){
-                $col= implode(',',array_filter($col, fn($c)=>in_array($c,$this->column) ));
-                $sql= "SELECT $col FROM product_main WHERE class IN ($placeholder)";
+            $param= [];
+            $col= array_filter($col, fn($c)=>in_array($c,$this->column) );
+            if(mb_strlen($name,'UTF-8')<3){
+                if(count($col)>0){
+                    $col= implode(',',$col);
+                    $sql= "SELECT $col FROM product_main WHERE search_words LIKE ?";
+                }else{
+                    $sql= 'SELECT * FROM product_main WHERE search_words LIKE ?';
+                }
+                $param[]= "%$name%";
             }else{
-                $sql= "SELECT * FROM product_main WHERE class IN ($placeholder)";
+                $searchWords= implode(' ',Jieba::cutForSearch($name));
+                if(count($col)>0){
+                    $col= implode(',',$col);
+                    $sql= "SELECT $col FROM product_main WHERE MATCH(search_words) AGAINST(?)";
+                }else{
+                    $sql= 'SELECT * FROM product_main WHERE MATCH(search_words) AGAINST(?)';
+                }
+                $param[]= $searchWords;
             }
-            $class= '';
-            $classSet= ['烘焙用粉', '烘焙用糖', '乳製品', '巧克力', '其他烘焙原料', '食品添加劑','烘焙工具','烘焙模具','包裝材料'];
-            if(count($class)>0){
-                $class= implode(',', array_filter($class, fn($c)=>in_array($c,$classSet) ) );
-            }else{
-                $class= '全部商品';
-            }
-            $param[]= $class;
             if(!empty($sort) && in_array($sort,$this->column)){
                 $sql.= " ORDER BY $sort";
             }
@@ -107,8 +127,65 @@
                 $sql.= ' DESC';
             }
             if(!empty($limit)){
-                $sql.= ' LIMIT 0,?';
-                $param[]= $limit;
+                if(!empty($offset)){
+                    $sql.= ' LIMIT ?,?';
+                    $param[]= $offset;
+                    $param[]= $limit;
+                }else{
+                    $sql.= ' LIMIT 0,?';
+                    $param[]= $limit;
+                }
+            }
+            // echo "sql= $sql<br>param= ";
+            // print_r($param);
+            try{
+                return $this->dblink->select($sql, str_repeat('s',count($param)) ,$param);
+            }catch(Exception $e){
+                Util::record('database',$e->getMessage());
+                return [];
+            }
+            
+        }
+
+        public function getItemsByClass($col=[],$class=[],$sort='',$stb=true,$offset=false,$limit=false){
+            $sql= '';
+            $param= [];
+            $col= array_filter($col, fn($c)=>in_array($c,$this->column) );
+            $classSet= ['烘焙用粉', '烘焙用糖', '乳製品', '巧克力', '其他烘焙原料', '食品添加劑','烘焙工具','烘焙模具','包裝材料'];
+            if(in_array('全部商品',$class)){
+                if(count($col)>0){
+                    $col= implode(',',$col);
+                    $sql= "SELECT $col FROM product_main";
+                }else{
+                    $sql= "SELECT * FROM product_main";
+                }
+            }else{
+                $class= array_filter($class, fn($c)=>in_array($c,$classSet)); 
+                if(count($class)<1) return [];
+                $placeholder= implode(',',array_fill(0,count($class),'?'));
+                if(count($col)>0){
+                    $col= implode(',',$col);
+                    $sql= "SELECT $col FROM product_main WHERE class IN ($placeholder)";
+                }else{
+                    $sql= "SELECT * FROM product_main WHERE class IN ($placeholder)";
+                }
+                $param= array_merge($param,$class);
+            }
+            if(!empty($sort) && in_array($sort,$this->column)){
+                $sql.= " ORDER BY $sort";
+            }
+            if(!$stb){
+                $sql.= ' DESC';
+            }
+            if(!empty($limit)){
+                if(!empty($offset)){
+                    $sql.= ' LIMIT ?,?';
+                    $param[]= $offset;
+                    $param[]= $limit;
+                }else{
+                    $sql.= ' LIMIT 0,?';
+                    $param[]= $limit;
+                }
             }
             try{
                 return $this->dblink->select($sql, str_repeat('s',count($param)),$param);
@@ -121,10 +198,11 @@
         //取得商品照資訊
         public function getImgByPids($col=[],$pids,$getOne=false){
             $column= ['id','product_id','product_option_id','path','sort_order','created_time','updated_time'];
+            $col= array_filter($col, fn($c)=>in_array($c,$column) );
             $sql= '';
             $placeholder= implode(',',array_fill(0,count($pids),'?'));
             if(count($col)>0){
-                $col= implode(',',array_filter($col, fn($c)=>in_array($c,$column) ));
+                $col= implode(',',$col);
                 $sql= ($getOne)? 
                 "SELECT $col FROM product_img WHERE product_id IN ($placeholder) AND sort_order=0 ORDER BY sort_order"
                 : "SELECT $col FROM product_img WHERE product_id IN ($placeholder) ORDER BY id,sort_order" ;
@@ -143,10 +221,11 @@
         //取得商品選項資訊
         public function getOptByIds($col=[],$ids,$showOnPage=false){
             $column= ['id','product_id','option_name','state','size','ingredient','price','stock','launch_time','remove_time','created_time','updated_time'];
+            $col= array_filter($col, fn($c)=>in_array($c,$column) );
             $sql= '';
             $placeholder= implode(',',array_fill(0,count($ids),'?'));
             if(count($col)>0){
-                $col= implode(',',array_filter($col, fn($c)=>in_array($c,$column) ));
+                $col= implode(',',$col);
                 $sql= ($showOnPage)? 
                 "SELECT $col FROM product_option WHERE id IN ($placeholder) AND state IN ('上架中','缺貨下架')"
                 : "SELECT $col FROM product_option WHERE id IN ($placeholder)";
@@ -163,22 +242,41 @@
             }
         }
 
-        public function getOptByPids($col=[],$pids,$showOnPage=false){
+        public function getOptByPids($col=[],$pids,$distinct=false,$group='',$sort='',$stb=true,$showOnPage=false,$limit=false){
             $column= ['id','product_id','option_name','state','size','ingredient','price','stock','launch_time','remove_time','created_time','updated_time'];
+            $col= array_filter($col, fn($c)=>in_array($c,$column) );
             $sql= '';
             $placeholder= implode(',',array_fill(0,count($pids),'?'));
             if(count($col)>0){
-                $col= implode(',',array_filter($col, fn($c)=>in_array($c,$column) ));
+                $col= implode(',',$col);
+                $d= (($distinct)?' DISTINCT':'');
                 $sql= ($showOnPage)? 
-                "SELECT $col FROM product_option WHERE product_id IN ($placeholder) AND state IN ('上架中','缺貨下架')"
-                : "SELECT $col FROM product_option WHERE product_id IN ($placeholder)";
+                "SELECT$d $col FROM product_option WHERE product_id IN ($placeholder) AND state IN ('上架中','缺貨下架')"
+                : "SELECT$d $col FROM product_option WHERE product_id IN ($placeholder)";
             }else{
+                $d= (($distinct)?' DISTINCT':'');
                 $sql= ($showOnPage)? 
-                "SELECT * FROM product_option WHERE product_id IN ($placeholder) AND state IN ('上架中','缺貨下架')"
-                : "SELECT * FROM product_option WHERE product_id IN ($placeholder)";
+                "SELECT$d * FROM product_option WHERE product_id IN ($placeholder) AND state IN ('上架中','缺貨下架')"
+                : "SELECT$d * FROM product_option WHERE product_id IN ($placeholder)";
+            }
+            $param= $pids;
+            if(!empty($group) && in_array($group,$column)){
+                $sql.= " GROUP BY $group";
+            }
+            if(!empty($sort) && (in_array($sort,$column))){
+                $sql.= " ORDER BY $sort";
+            }else if (preg_match('/^(MAX|MIN)\((\w+)\)$/', $sort, $match)) {
+                $sql.= ((in_array($match[2], $column))?" ORDER BY $sort":'');
+            }
+            if(!$stb){
+                $sql.= ' DESC';
+            }
+            if(!empty($limit)){
+                $sql.= ' LIMIT 0,?';
+                $param[]= $limit;
             }
             try{
-                return $this->dblink->select($sql, str_repeat('s',count($pids)),$pids);
+                return $this->dblink->select($sql, str_repeat('s',count($param)),$param);
             }catch(Exception $e){
                 Util::record('database',$e->getMessage());
                 return [];

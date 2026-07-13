@@ -2,7 +2,6 @@ import * as Util from "./util.js";
 import * as UI from "./ui.js";
 import * as Cart from "./cart.js";
 
-const cartNum= document.getElementById("cartNum")?.querySelector("data");
 
 
 // 監聽modal隱藏後事件(關閉購物車視窗後重置內容)
@@ -30,21 +29,24 @@ export function saveItem(target){
     const heart= target.closest(".heart"); 
     if(!heart.matches(".saved")){
         heart.classList.add("active");
-        setTimeout(()=>{
+        if(document.body.id==="single_product"){
             heart.querySelector("svg").setAttribute("fill","#e26b7b");
             heart.classList.replace("active","saved");
-        },600);
-        const id= heart.closest("article").dataset.id;
+        }else{
+            setTimeout(()=>{
+                heart.querySelector("svg").setAttribute("fill","#e26b7b");
+                heart.classList.replace("active","saved");
+            },600);
+        }
         debounceSyncHeart( heart.closest("article").dataset.id ,"push");
     }else{
         heart.classList.remove("saved");
         heart.querySelector("svg").setAttribute("fill","#bababa");
-        let saved= (!localStorage.getItem("savedItems")? [] : JSON.parse(localStorage.getItem("savedItems")));
         debounceSyncHeart( heart.closest("article").dataset.id ,"remove");
     }
 }
 //將收藏商品發送至後端並同步到COOKIE
-const debounceSyncHeart= Util.debounce(syncHeart,300); //300ms內最多更新一次
+export const debounceSyncHeart= Util.debounce(syncHeart,300); //300ms內最多更新一次
 async function syncHeart(id,type){
     try{
         const request= await fetch("/myShop/index?request=save",{
@@ -62,13 +64,13 @@ async function syncHeart(id,type){
         // console.log(response);
         const response= await request.json();
         if(response.state==true){       
-            localStorage.removeItem("savedItems");     
             return true;
         }else{
             throw new Error();
         }
     }catch(e){
         console.log(e.stack);
+        Util.error();
     }
 }
 
@@ -128,15 +130,27 @@ export async function addCart(target){
     await Util.delay(300);
     cartText.classList.toggle("hide",false);
     cartAnimation.classList.toggle("hide",true);
+}
 
-    //更新目前購物車商品數
-    const nowCart= ((!localStorage.getItem("nowCart"))? [] : JSON.parse(localStorage.getItem("nowCart")));
-    if(nowCart.indexOf(itemId)==-1){
-        nowCart.push(itemId);
-    }
-    cartNum.textContent= nowCart.length;
-    cartNum.value= nowCart.length;
-    localStorage.setItem("nowCart",JSON.stringify(nowCart)); 
+//點擊商品照
+export function imgChange(target){
+    const btn= target.closest("button");
+    //若點擊選項已被選
+    if(btn.matches(".active"))return;
+    //商品照切換
+    btn.closest(".thumbnail").querySelector("[data-bs-target^='#itemCarousel'][data-bs-target$='_2'].active").classList.toggle("active",false);
+    btn.classList.toggle("active",true);
+    //選項名稱切換
+    const targetSlide= btn.getAttribute("data-bs-slide-to");
+    let activeItem= false;
+    ( target.closest(".itemInfo").querySelectorAll(".itemOption [data-action='itemChange']") ).forEach((item)=>{
+        if(item.getAttribute("data-bs-slide-to")==targetSlide && !activeItem){
+            item.classList.toggle("active",true);
+            activeItem= true;
+        }else{
+            item.classList.toggle("active",false);
+        }
+    });
 }
 
 //點擊商品切換鍵
@@ -146,6 +160,15 @@ export function itemChange(target){
     //商品照切換
     target.closest(".itemOption").querySelector("[data-bs-target^='#itemCarousel'][data-bs-target$='_2'].active").classList.toggle("active",false);
     target.classList.toggle("active",true);
+    const targetSlide= target.getAttribute("data-bs-slide-to");
+    //商品縮圖照切換
+    ( target.closest(".itemInfo").querySelectorAll(".thumbnail button") ).forEach((item)=>{
+        if(item.getAttribute("data-bs-slide-to")==targetSlide){
+            item.classList.toggle("active",true);
+        }else{
+            item.classList.toggle("active",false);
+        }
+    })
     //價格/數量切換
     const newOption= target.dataset.id;
     const priceAndQuantity= target.closest(".itemInfo").querySelector(".priceAndQuantity");
@@ -184,5 +207,36 @@ export function inputItemNum(target){
                 i.textContent= Util.currency(unitPrice*qNew);
             });
         }
+    }
+}
+
+
+/*商品篩選鍵*/
+export async function filterProducts(target){
+    const type= target.dataset.filter;
+    const productSetTitle= document.getElementById("title").textContent;
+    let typeName= '',value= '';
+    if(productSetTitle==='搜尋商品'){
+        typeName= 'search';
+        value= document.getElementById("search").value;
+    }else{
+        typeName= 'class';
+        value= productSetTitle;
+    }
+    const container= document.querySelector(".products .container .row");
+    if(!["time","priceLth","priceHtl"].includes(type)) return;
+    const request= await fetch(`/myShop/index?request=productFilter&filter=${type}`,{
+        method: "POST",
+        headers:{
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            type:typeName,
+            value:value
+        })
+    });
+    if(request.ok){
+        const response= await request.text();
+        container.innerHTML= response;
     }
 }

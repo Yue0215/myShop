@@ -6,6 +6,11 @@ namespace Composer\Autoload;
 
 class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
 {
+    public static $files = array (
+        '6ca3f08a814c4fd9d5830fc6808a9488' => __DIR__ . '/..' . '/fukuball/jieba-php/src/vendor/multi-array/MultiArray.php',
+        '4d5ee3c1cc66ee941937c247fe6b7d6e' => __DIR__ . '/..' . '/fukuball/jieba-php/src/vendor/multi-array/Factory/MultiArrayFactory.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
         'S' =>
         array (
@@ -13,6 +18,10 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
             'Src\\Http\\' => 9,
             'Src\\Core\\' => 9,
             'Src\\Controller\\' => 15,
+        ),
+        'F' =>
+        array (
+            'Fukuball\\Jieba\\' => 15,
         ),
     );
 
@@ -32,6 +41,10 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
         'Src\\Controller\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src/controller',
+        ),
+        'Fukuball\\Jieba\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/fukuball/jieba-php/src/class',
         ),
     );
 
