@@ -109,27 +109,43 @@ export function minusQuantity(target){
 //加入購物車鍵
 export async function addCart(target){  
     //localStorage暫存並更新後端
-    const modal= target.closest(".itemInfo");
+    const itemInfo= target.closest('.itemInfo');
     const c= (!localStorage.getItem("cartItems"))? [] : JSON.parse(localStorage.getItem("cartItems"));
-    const itemId= modal.id.match("itemCart(\\d+)")[1] + "," + modal.querySelector("[data-action='itemChange'].active").dataset.id;
-    const quantity= modal.querySelector(".quantity").value;
-    c.push({item:itemId, quantity:quantity});
+    if(document.body.id==='index'){
+        const itemId= itemInfo.id.match("itemCart(\\d+)")[1] + "," + itemInfo.querySelector("[data-action='itemChange'].active").dataset.id;
+        const quantity= itemInfo.querySelector(".quantity").value;
+        c.push({item:itemId, quantity:quantity});
+    }else if(document.body.id==='single_product'){
+        const itemId= itemInfo.dataset.id + "," + itemInfo.querySelector('.itemOption>button.active').dataset.id;
+        const quantity= itemInfo.querySelector(".priceAndQuantity>.itemQuantity>input").value;
+        c.push({item:itemId, quantity:quantity});
+    }
+    
     localStorage.setItem("cartItems",JSON.stringify(c));
     Cart.debounceUpdateCart("saveCartA",false,true);
-
-    //進行購物車動畫
+    
+    // 進行購物車動畫
     const cartText= target.closest("[data-action='addCart']").querySelector(".cartText");
     const cartAnimation= target.closest("[data-action='addCart']").querySelector(".cartAnimation");
 
+    if(document.body.id==='single_product') cartText.classList.toggle("d-flex",false);
     cartText.classList.toggle("hide",true);
     cartAnimation.classList.toggle("hide",false);
     await Util.delay(300);
     await UI.cartAnimation(cartAnimation);
     await Util.delay(500);
-    bootstrap.Modal.getOrCreateInstance(modal).hide();
+    if(document.body.id==='index') bootstrap.Modal.getOrCreateInstance(itemInfo).hide();
     await Util.delay(300);
-    cartText.classList.toggle("hide",false);
     cartAnimation.classList.toggle("hide",true);
+    cartText.classList.toggle("hide",false);
+    if(document.body.id==='single_product') cartText.classList.toggle("d-flex",true);
+
+    Swal.fire({
+        title: "商品加入購物車!",
+        icon: "success",
+        showConfirmButton: false,
+        timer: 1500
+    });
 }
 
 //點擊商品照

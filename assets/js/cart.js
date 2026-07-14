@@ -32,7 +32,11 @@ async function syncCart(type,willRedirect,clearStorage){
         // const response= await request.text();
         // console.log(response);
         if(response.state===true){
-            syncnowCart();
+            if(type==='saveCartA'){
+                syncnowCart('a');
+            }else if(type==='saveCartW'){
+                syncnowCart('w');
+            }
             if(clearStorage){
                 localStorage.removeItem("cartItems");
             }
@@ -49,24 +53,29 @@ async function syncCart(type,willRedirect,clearStorage){
     }
 }
 //同步nowCart
-function syncnowCart(){
+function syncnowCart(type='a'){
     //更新目前購物車商品數
     const cartItems= ((!localStorage.getItem("cartItems"))? [] : JSON.parse(localStorage.getItem("cartItems")));
-    const nowCart= ((!localStorage.getItem("nowCart"))? [] : JSON.parse(localStorage.getItem("nowCart")));
-    cartItems.forEach((info)=>{
-        if(nowCart.indexOf(info.item)==-1){
-        nowCart.push(info.item);
+    let nowCart= ((!localStorage.getItem("nowCart"))? [] : JSON.parse(localStorage.getItem("nowCart")));
+    if(type==='a'){
+        cartItems.forEach((info)=>{
+            if(nowCart.indexOf(info.item)===-1){
+                nowCart.push(info.item);
+            }
+        });
+    }else if(type==='w'){
+        nowCart= cartItems.map((info)=>{return info.item});
     }
-    })
     cartNum.textContent= nowCart.length;
     cartNum.value= nowCart.length;
     localStorage.setItem("nowCart",JSON.stringify(nowCart)); 
 }
 
-//更新購物車內容
+//更新購物車指定商品資料
 function updateCart(oldItem,newItem){
-    if(!localStorage.getItem("cartItems")) return;
+    if(!(localStorage.getItem("cartItems").trim())) return;
     let cartItems= JSON.parse(localStorage.getItem("cartItems"));
+    
     const index= cartItems.findIndex(i=> i.item==oldItem.item && i.quantity==oldItem.quantity);
     if(index==-1) return;
     if(newItem.quantity==0){
@@ -201,12 +210,6 @@ export async function delItem(target){
         }
     },1150);
     updateCart({item:item,quantity:`${quantity}`},{item:item,quantity:"0"});
-    const nowCart= ((!localStorage.getItem("nowCart"))? [] : JSON.parse(localStorage.getItem("nowCart")));
-    const index= nowCart.indexOf(item);
-    if(index!=-1){
-        nowCart.splice(index,1);
-    }
-    syncnowCart();
     const tp= Number(totalPrice.value) - price;
     editTotalPrice(tp);
 }

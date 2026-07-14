@@ -103,7 +103,7 @@ HTML;
                 </div>
                 <div class="col-12 col-lg-10 mx-auto d-flex justify-content-between mt-3 flex-wrap flex-sm-nowrap">
 HTML;
-                            echo "<button type='button' class='btn btn-primary flex-grow-1 me-1 me-sm-2 py-1 px-2 d-flex justify-content-center align-items-center fs-5". ((Session::get('state')===true)?' member':'') ."' data-action=''>";
+                            echo "<button type='button' class='btn btn-primary flex-grow-1 me-1 me-sm-2 py-1 px-2 d-flex justify-content-center align-items-center fs-5' data-action=''>";
                             echo <<<HTML
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#f94" class="bi bi-bag-fill me-1" viewBox="0 0 16 16" preserveAspectRatio="xMidYMid meet">
                             <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4z"/>
@@ -111,7 +111,7 @@ HTML;
                         <span class="text-nowrap fs-5">直接購買</span>
                     </button>
 HTML;
-                            echo "<button type='button' class='btn btn-primary order-1 order-sm-0 flex-grow-1 py-1 px-2 mt-1 mt-sm-0 fs-5". ((Session::get('state')===true)?' member':'') ."' data-action='addCart'>";
+                            echo "<button type='button' class='btn btn-primary order-1 order-sm-0 flex-grow-1 py-1 px-2 mt-1 mt-sm-0 fs-5' data-action='addCart'>";
                             echo <<<HTML
                         <span class="hide cartAnimation">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#ebe1d6" class="bi bi-text-right" viewBox="0 0 16 12">

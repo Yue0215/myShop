@@ -37,13 +37,13 @@ export function cartAnimation(cartIcon){
                 requestAnimationFrame(cartShift);
                 return;
             }
-            if(!distance)distance= -5.5;
+            if(!distance)distance= -7;
             distance+= (time-lastTime)*0.02; //移動速率:20rem/秒
             lastTime= time;
             cartIcon.style.transform= `translateX(${distance}rem)`;
-            if(distance>5){
+            if(distance>5.5){
                 lastTime= 0;
-                distance= -5.5;
+                distance= -7;
                 cartIcon.style.transform= `translateX(${distance}rem)`;
                 resolve();
             }else{

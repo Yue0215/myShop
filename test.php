@@ -28,6 +28,8 @@
   Cookie::set(session_name(),'',time()-60,$sp['path'],$sp['domain'],$sp['secure'],$sp['httponly']);
   Cookie::set('savedItems','', time()-60, path:'/', httponly:true);
   Session::clear();
+
+  // echo (empty(' ')?'true':'false');
 ?>
 <!--JS-->
     <script src="<?=BASE_URL?>assets/js/bootstrap.bundle.min.js"></script>

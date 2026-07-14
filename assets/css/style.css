@@ -391,7 +391,7 @@ time{
   width: 8rem;
 }
 .cartAnimation {
-  transform: translateX(-5.5rem);
+  transform: translateX(-7rem);
 }
 .cartAnimation:not(.hide) {
   display: block;
