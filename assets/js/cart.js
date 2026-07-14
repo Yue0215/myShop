@@ -32,11 +32,16 @@ async function syncCart(type,willRedirect,clearStorage){
         // const response= await request.text();
         // console.log(response);
         if(response.state===true){
+            if(type==='saveCartA'){
+                syncnowCart('a');
+            }else if(type==='saveCartW'){
+                syncnowCart('w');
+            }
             if(clearStorage){
                 localStorage.removeItem("cartItems");
             }
             if(willRedirect){
-                window.location.href= "cart";
+                window.location.href= "/myShop/cart";
             }
             return true;
         }else{
@@ -44,12 +49,33 @@ async function syncCart(type,willRedirect,clearStorage){
         }
     }catch(e){
         console.log(e.stack);
+        Util.error();
     }
 }
-//更新購物車內容
+//同步nowCart
+function syncnowCart(type='a'){
+    //更新目前購物車商品數
+    const cartItems= ((!localStorage.getItem("cartItems"))? [] : JSON.parse(localStorage.getItem("cartItems")));
+    let nowCart= ((!localStorage.getItem("nowCart"))? [] : JSON.parse(localStorage.getItem("nowCart")));
+    if(type==='a'){
+        cartItems.forEach((info)=>{
+            if(nowCart.indexOf(info.item)===-1){
+                nowCart.push(info.item);
+            }
+        });
+    }else if(type==='w'){
+        nowCart= cartItems.map((info)=>{return info.item});
+    }
+    cartNum.textContent= nowCart.length;
+    cartNum.value= nowCart.length;
+    localStorage.setItem("nowCart",JSON.stringify(nowCart)); 
+}
+
+//更新購物車指定商品資料
 function updateCart(oldItem,newItem){
-    if(!localStorage.getItem("cartItems")) return;
+    if(!(localStorage.getItem("cartItems").trim())) return;
     let cartItems= JSON.parse(localStorage.getItem("cartItems"));
+    
     const index= cartItems.findIndex(i=> i.item==oldItem.item && i.quantity==oldItem.quantity);
     if(index==-1) return;
     if(newItem.quantity==0){
@@ -65,7 +91,7 @@ function updateCart(oldItem,newItem){
 /*點擊購物車圖示*/
 export function clickCart(){
     if(document.body.id=="cart"){
-        debounceUpdateCart("saveCartW",false,true);
+        debounceUpdateCart("saveCartW",false,false);
         UI.closeNavbar();
     }else{
         debounceUpdateCart("saveCartA",true,true);
@@ -184,18 +210,8 @@ export async function delItem(target){
         }
     },1150);
     updateCart({item:item,quantity:`${quantity}`},{item:item,quantity:"0"});
-    const nowCart= ((!localStorage.getItem("nowCart"))? [] : JSON.parse(localStorage.getItem("nowCart")));
-    const index= nowCart.indexOf(item);
-    if(index!=-1){
-        nowCart.splice(index,1);
-    }
-    cartNum.textContent= nowCart.length;
-    cartNum.value= nowCart.length;
-    localStorage.setItem("nowCart",JSON.stringify(nowCart));
     const tp= Number(totalPrice.value) - price;
     editTotalPrice(tp);
-
-    
 }
 
 

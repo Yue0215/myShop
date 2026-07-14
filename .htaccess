@@ -9,10 +9,12 @@ RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^$ index.php?page=index [L,QSA]
 RewriteRule ^index$ index.php?page=index [L,QSA]
 
-#若網址為分頁
-RewriteRule ^(\w+)$ index.php?page=$1 [L,QSA]
-
 #最新消息索引處理
 RewriteRule ^news/(\d+)$ index.php?page=news&index=$1 [L,QSA]
 #商品索引處理
 RewriteRule ^single_product/(\d+)$ index.php?page=single_product&index=$1 [L,QSA]
+#商品類別處理
+RewriteRule ^products/(\w+?)/([^/]+?)/?(\d*)$ index.php?page=products&param=$1:$2&num=$3 [L,QSA]
+
+#若網址為分頁
+RewriteRule ^(\w+)$ index.php?page=$1 [L,QSA]

@@ -1,5 +1,6 @@
 import * as Util from "./util.js";
 
+//切換時清空表單內容
 export function reset(){
     document.getElementById("loginForm").reset();
     document.getElementById("registerForm").reset();
@@ -9,6 +10,30 @@ export function reset(){
     document.querySelectorAll(".prompt").forEach((i)=>{
         i.textContent= "";
     })
+}
+
+//檢查登入時效
+export async function checkState(des=""){
+    try{
+        const request= await fetch('/myShop/index?request=auth',{
+            method: "POST",
+            headers: {
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify({type:"check"})
+        });
+        if(request.ok){
+            const response= await request.json();
+            if(response.state===true){
+                // console.log(response.action);
+                if(des!=="") window.location.href= `/myShop/${des}`;
+            }else{
+                window.location.href= "/myShop/auth";
+            }
+        } 
+    }catch(e){
+        Util.error();
+    }
 }
 
 //切換密碼欄位呈現
@@ -38,7 +63,8 @@ function prompt(target,content){
     
 }
 //輸入欄位檢查
-function inputCheck(inputs){
+export function inputCheck(inputs){
+    console.log(563435);
     let pwd= "", validity= false;
     inputs.forEach((i)=>{
         if(i.validity.valueMissing){
@@ -56,7 +82,6 @@ function inputCheck(inputs){
         }
         if(i.name=="password") pwd= i.value;
     });
-    console.log(`pwd= ${pwd}`);
     return validity;
 }
 
@@ -65,6 +90,7 @@ export async function loginSubmit(loginForm){
     const validity= inputCheck( loginForm.querySelectorAll("input:not([type=hidden])") );
     if(!validity) return;
     const form= new FormData(loginForm);
+    form.append("type","login");
     const account= loginForm.querySelector("#accountL");
     const password= loginForm.querySelector("#pwdL");
     try{
@@ -87,7 +113,7 @@ export async function loginSubmit(loginForm){
                     showConfirmButton: false,
                     timer: 1500
                 });
-                window.setTimeout(()=>{ window.location.href= "member"; },1500);
+                window.setTimeout(()=>{ window.location.href= "/myShop/member"; },1500);
             }else{
                 switch(response.type){
                     //不存在此帳號
@@ -106,13 +132,15 @@ export async function loginSubmit(loginForm){
                 
             }
         } 
-    }catch(e){}
+    }catch(e){
+        Util.error();
+    }
 }
 export async function registerSubmit(registerForm){
     const validity= inputCheck( registerForm.querySelectorAll("input:not([type=hidden])") );
     if(!validity) return;
     const form= new FormData(registerForm);
-    
+    form.append("type","register");
     const account= registerForm.querySelector("#accountR");
 
     try{
@@ -128,7 +156,7 @@ export async function registerSubmit(registerForm){
             // const response= await request.text();
             // console.log(response);
             if(response.state===true){
-                window.location.href= "member";
+                window.location.href= "/myShop/member";
             }else{
                 switch(response.type){
                     //存在此帳號
@@ -143,5 +171,7 @@ export async function registerSubmit(registerForm){
                 
             }
         } 
-    }catch(e){}
+    }catch(e){
+        Util.error();
+    }
 }

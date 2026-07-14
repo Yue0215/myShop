@@ -21,7 +21,7 @@
 </div> -->
 
 <!--導覽列-->
-<nav class="navbar navbar-expand-lg position-fixed navbar-light w-100 top-0">
+<nav id="navbar" class="navbar navbar-expand-lg position-fixed navbar-light w-100 top-0">
     <div class="container-fluid d-flex">
         <a class="navbar-brand" href="<?=BASE_URL?>index">
             <img src="<?=BASE_URL?>assets/img/shop/logo.jpg" class="d-inline-block logoImg" alt="logo">
@@ -68,51 +68,56 @@
                     </li>
                     <!--會員專區/登入-->
                     <li class="nav-item hoverIcon">
+                        <button type="button" class="nav-link" data-action="navMember">
                         <?php 
-                            if(Session::get('state')===true){
-                                echo "<a href='".BASE_URL."member' class='nav-link'>";
-                            }else{
-                                echo "<a href='".BASE_URL."auth' class='nav-link'>";
-                            }
+                            // if(Session::get('state')===true){
+                            //     echo "<a href='".BASE_URL."member' class='nav-link'>";
+                            // }else{
+                            //     echo "<a href='".BASE_URL."auth' class='nav-link'>";
+                            // }
                         ?>
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ebe1d6" class="bi bi-person" viewBox="0 0 16 16">
                                 <path
                                     d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
                             </svg>
-                        </a>
+                        </button>
                     </li>
                 </ul>
                 <ul id="service" class="nav d-flex flex-column flex-lg-row justify-content-end align-items-center text-center">
                     <li class="nav-item text-center d-flex flex-column justify-content-end align-items-center my-3 my-lg-0 me-lg-3 hoverRect">
-                        <a href="<?=BASE_URL?>news" class="text-decoration-none w-bold"><h4 class="secText mb-2 m-lg-3">最新消息</h4></a>
+                        <a href="<?=BASE_URL?>news" class="text-decoration-none"><p class="secText mb-2 m-lg-3 fs-4">最新消息</p></a>
                     </li>
                     <!--商品類別-->
                     <li class="nav-item text-center d-flex flex-column justify-content-end align-items-center my-3 my-lg-0 me-lg-3">
                         <div class="dropdown">
                             <button class="btn secText m-0 p-0" type="button" id="menuBtn" data-bs-toggle="dropdown" aria-expanded="false">
-                                <h4 class="mb-2 m-lg-3">商品類別
+                                <p class="mb-2 m-lg-3 fs-4">商品類別
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#ebe1d6" class="bi bi-caret-down-fill" viewBox="0 0 16 16">
                                     <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
                                     </svg>
-                                </h4>
+                                </p>
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="menuBtn">
                             <?php 
                                 $class= ['全部商品', '烘焙用粉', '烘焙用糖', '乳製品', '巧克力', '其他烘焙原料', '食品添加劑','烘焙工具','烘焙模具','包裝材料'];
                                 foreach($class as $c){
                                     echo "<li class='m-1'>
-                                        <a class='dropdown-item fw-bold' href='".BASE_URL."products/$c'>$c</a>
+                                        <a class='dropdown-item' href='".BASE_URL."products/class/$c/1'>$c</a>
                                     </li>";                       
                                 }
                             ?>
                             </ul>
                         </div>
-                    </li>                       
+                    </li>        
                     <li class="nav-item text-center d-flex flex-column justify-content-end align-items-center my-3 my-lg-0 me-lg-3 hoverRect">
-                        <a href="<?=BASE_URL?>note.php" class="text-decoration-none fw-bold"><h4 class="secText mb-2 m-lg-3">購物須知</h4></a>
+                        <a href="<?=BASE_URL?>note" class="text-decoration-none"><p class="secText mb-2 m-lg-3 fs-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-stars align-baseline" viewBox="0 0 16 18">
+                            <path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"></path>
+                            </svg>購物須知
+                        </p></a>
                     </li>
                     <li class="nav-item text-center d-flex flex-column justify-content-end align-items-center mt-3 mb-4 my-lg-0 mb-lg-0 me-lg-3 hoverRect">
-                        <a href="<?=BASE_URL?>shop_info.php" class="text-decoration-none fw-bold"><h4 class="secText mb-2 m-lg-3">關於我們</h4></a>
+                        <a href="<?=BASE_URL?>shop_info" class="text-decoration-none"><p class="secText mb-2 m-lg-3 fs-4">關於我們</p></a>
                     </li>
                 </ul>
             </div>
@@ -123,10 +128,12 @@
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="text-center h3 mb-2">哈囉，今天想找點什麼呢 ?</div> 
-                        <form action="products.php" class="d-flex justify-content-center align-items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#ebe1d6" class="bi bi-search me-2" viewBox="0 0 16 16">
-                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-                            </svg>
+                        <form action="products/search" id="productsSearchPop" class="d-flex justify-content-center align-items-center">
+                            <button type="submit" class="btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#ebe1d6" class="bi bi-search me-2" viewBox="0 0 16 16">
+                                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                                </svg>
+                            </button>
                             <div class="m-1 position-relative">
                                 <input autofocus name="search" type="text" class="form-control" autocomplete="on">
                                 <button type="reset" id="resetBtn" class="btn position-absolute top-50 translate-middle">

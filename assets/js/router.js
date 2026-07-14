@@ -15,6 +15,8 @@ export function clickInNav(target){
         case "navCart":
             Cart.clickCart();
             break;
+        case "navMember":
+            Auth.checkState("member");
         default:
     }
 }
@@ -38,7 +40,7 @@ function clickInCart(action, target){
             Cart.delItem(target);
             break;
         case "checkOut":
-
+            Auth.checkState("bill_list");
             break;
         default:
     }
@@ -61,6 +63,15 @@ async function clickInProduct(action, target){
             break;
         case "itemChange":
             Product.itemChange(target);
+            break;
+        case "imgChange":
+            Product.imgChange(target);
+            break;
+        case "filterProducts":
+            Product.filterProducts(target);
+            break;
+        case "pageChange":
+            UI.pageChange(target);
             break;
         default:
 
@@ -87,9 +98,29 @@ async function clickInAuth(action, target){
 }
 
 async function clickInMember(action, target){
+    Auth.checkState(); //檢查登入時效
     switch(action){
         case "logout":
+            localStorage.clear();
             Member.logout();
+            break;
+        case "editInfo":
+            Member.editInfo(target);
+            break;
+        case "submitEdit":
+            Member.submitEdit(target);
+            break;
+        case "cancelEdit":
+            Member.cancelEdit(target);
+            break;
+        case "addAddress":
+            Member.addAddress(target);
+            break;
+        case "delAddress":
+            Member.delAddress(target);
+            break;
+        case "delSavedItem":
+            Member.delSavedItem(target);
             break;
         default:
 
