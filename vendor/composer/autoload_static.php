@@ -14,37 +14,56 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
     public static $prefixLengthsPsr4 = array (
         'S' =>
         array (
-            'Src\\Model\\' => 10,
-            'Src\\Http\\' => 9,
-            'Src\\Core\\' => 9,
-            'Src\\Controller\\' => 15,
+            'Support\\' => 8,
+        ),
+        'M' =>
+        array (
+            'Model\\' => 6,
+        ),
+        'H' =>
+        array (
+            'Http\\' => 5,
         ),
         'F' =>
         array (
             'Fukuball\\Jieba\\' => 15,
         ),
+        'C' =>
+        array (
+            'Core\\' => 5,
+            'Controller\\PageController\\' => 26,
+            'Controller\\LogicController\\' => 27,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Src\\Model\\' =>
+        'Support\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/src/model',
+            0 => __DIR__ . '/../..' . '/app/support',
         ),
-        'Src\\Http\\' =>
+        'Model\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/src/http',
+            0 => __DIR__ . '/../..' . '/app/model',
         ),
-        'Src\\Core\\' =>
+        'Http\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/src/core',
-        ),
-        'Src\\Controller\\' =>
-        array (
-            0 => __DIR__ . '/../..' . '/src/controller',
+            0 => __DIR__ . '/../..' . '/app/http',
         ),
         'Fukuball\\Jieba\\' =>
         array (
             0 => __DIR__ . '/..' . '/fukuball/jieba-php/src/class',
+        ),
+        'Core\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/core',
+        ),
+        'Controller\\PageController\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/controller/page_controller',
+        ),
+        'Controller\\LogicController\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/controller/logic_controller',
         ),
     );
 

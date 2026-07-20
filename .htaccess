@@ -1,9 +1,9 @@
 RewriteEngine On
-RewriteBase /myShop/
+RewriteBase /myShop/public/
 
 #檢查檔案/資料夾是否真實存在
-RewriteCond %{REQUEST_FILENAME} -f
-RewriteCond %{REQUEST_FILENAME} -d
+#RewriteCond %{REQUEST_FILENAME} -f
+#RewriteCond %{REQUEST_FILENAME} -d
 
 #若網址為空或index
 RewriteRule ^$ index.php?page=index [L,QSA]

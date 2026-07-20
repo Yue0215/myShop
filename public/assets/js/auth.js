@@ -1,0 +1,180 @@
+import * as Util from "./util.js";
+
+//切換時清空表單內容
+export function reset(){
+    document.getElementById("loginForm").reset();
+    document.getElementById("registerForm").reset();
+    document.querySelectorAll(".wrong").forEach((i)=>{
+        i.classList.remove("wrong");
+    });
+    document.querySelectorAll(".prompt").forEach((i)=>{
+        i.textContent= "";
+    })
+}
+
+//檢查登入時效
+export async function checkState(des=""){
+    try{
+        const request= await fetch('/myShop/index?request=auth',{
+            method: "POST",
+            headers: {
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify({type:"check"})
+        });
+        if(request.ok){
+            const response= await request.json();
+            // const response= await request.text();
+            // console.log(response);
+            if(response.state===true){
+                // console.log(response.action);
+                if(des!=="") window.location.href= `/myShop/${des}`;
+            }else{
+                window.location.href= "/myShop/auth";
+            }
+        } 
+    }catch(e){
+        console.log(e.message);
+        Util.error();
+    }
+}
+
+//切換密碼欄位呈現
+export function togglePwdState(target){
+    const btn= target.closest("button");
+    if(!btn.matches(".showPwd") && !btn.matches(".hidePwd")) return;
+    const input= target.closest(".inputField"); 
+    if(btn.matches(".hidePwd")){
+        input.querySelector("input[type='password']").type= "text";
+        input.querySelector(".showPwd").classList.toggle("hide",false);
+        input.querySelector(".hidePwd").classList.toggle("hide",true);
+    }else if(btn.matches(".showPwd")){
+        input.querySelector("input[type='text']").type= "password";
+        input.querySelector(".showPwd").classList.toggle("hide",true);
+        input.querySelector(".hidePwd").classList.toggle("hide",false);
+    }
+}
+
+//資訊錯誤提示
+function prompt(target,content){
+    if(content===""){
+        target.classList.remove("wrong");
+    }else{
+        target.classList.add("wrong");
+    }
+    target.closest(".inputField").querySelector(".prompt").textContent= content;
+    
+}
+//輸入欄位檢查
+export function inputCheck(inputs){
+    console.log(563435);
+    let pwd= "", validity= false;
+    inputs.forEach((i)=>{
+        if(i.validity.valueMissing){
+            prompt(i,"此為必填項");
+            validity= false;
+        }else if(i.validity.typeMismatch || i.validity.patternMismatch || i.validity.tooShort){
+            prompt(i,"請輸入正確格式資料");
+            validity= false;
+        }else if(i.name=="passwordCheck" && i.value!==pwd){
+            prompt(i,"與密碼不相同");
+            validity= false;
+        }else{
+            prompt(i,"");
+            validity= true;
+        }
+        if(i.name=="password") pwd= i.value;
+    });
+    return validity;
+}
+
+//監聽登入/註冊表單送出
+export async function loginSubmit(loginForm){
+    const validity= inputCheck( loginForm.querySelectorAll("input:not([type=hidden])") );
+    if(!validity) return;
+    const form= new FormData(loginForm);
+    form.append("type","login");
+    const account= loginForm.querySelector("#accountL");
+    const password= loginForm.querySelector("#pwdL");
+    try{
+        const request= await fetch('/myShop/index?request=auth',{
+            method: "POST",
+            headers: {
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify(Object.fromEntries(form.entries()))
+        });
+        if(request.ok){
+            const response= await request.json();
+            // const response= await request.text();
+            // console.log(response);
+            if(response.state===true){
+                await Util.delay(200);
+                Swal.fire({
+                    title: "Login Successful!",
+                    icon: "success",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                window.setTimeout(()=>{ window.location.href= "/myShop/member"; },1500);
+            }else{
+                switch(response.type){
+                    //不存在此帳號
+                    case "notExists":
+                        prompt(account,"帳號不存在");
+                        break;
+                    //密碼錯誤
+                    case "wrongPwd":
+                        prompt(password,"密碼錯誤");
+                        break;
+                    case "exception":
+                        prompt(account,"帳號狀態異常，請聯繫客服處理");
+                        break;
+                    default:
+                }
+                
+            }
+        } 
+    }catch(e){
+        Util.error();
+    }
+}
+export async function registerSubmit(registerForm){
+    const validity= inputCheck( registerForm.querySelectorAll("input:not([type=hidden])") );
+    if(!validity) return;
+    const form= new FormData(registerForm);
+    form.append("type","register");
+    const account= registerForm.querySelector("#accountR");
+
+    try{
+        const request= await fetch('/myShop/index?request=auth',{
+            method: "POST",
+            headers: {
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify(Object.fromEntries(form.entries()))
+        });
+        if(request.ok){
+            const response= await request.json();
+            // const response= await request.text();
+            // console.log(response);
+            if(response.state===true){
+                window.location.href= "/myShop/member";
+            }else{
+                switch(response.type){
+                    //存在此帳號
+                    case "exists":
+                        prompt(account,"此帳號已存在");
+                        break;
+                    case "fail":
+                        prompt(account,"註冊失敗，請稍後再試");
+                        break;
+                    default:
+                }
+                
+            }
+        } 
+    }catch(e){
+        Util.error();
+    }
+}
