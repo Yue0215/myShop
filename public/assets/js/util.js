@@ -8,7 +8,7 @@ export function delay(ms){
 //通用防抖函式
 export function debounce(func,delay){
     let timer;
-    return (...args)=>{
+    return function(...args){
         clearTimeout(timer);
         timer= setTimeout(()=>{func.apply(this,args)},delay);
     }

@@ -1,26 +1,14 @@
-<header>
-    <?php 
-        use Src\Core\Database;
-        use Src\Core\Util;
-        use Src\Http\Cookie;
-        use Src\Http\Session;
-        use Src\Model\Product;
-        require_once(BASE_PATH.'/view/partial/navbar.php');
-
-        $pid= ($_GET['index']??0);
-        $product= new Product(new Database());
-        $info= ($product->getItemsByIds(['name','class','deliver','origin','manufacturer','description'], [$pid]))[0];
-        if(empty($info)) die();
-        echo "<nav aria-label='breadcrumb'>
-                <ol class='breadcrumb mx-2 fs-5'>
-                    <li class='breadcrumb-item'><a href='".BASE_URL."index'>Home</a></li>
-                    <li class='breadcrumb-item'><a href='".BASE_URL."products/class/全部商品'>Products</a></li>
-                    <li class='breadcrumb-item active' aria-current='page'>{$info['name']}</li>
-                </ol>
-            </nav>";
-        
-    ?>
-</header>
+<?php 
+    use Support\Util;
+    require_once BASE_PATH.'/resource/view/partial/template.php';
+?>
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb mx-2 fs-5">
+        <li class="breadcrumb-item"><a href="<?=BASE_URL?>/home">Home</a></li>
+        <li class="breadcrumb-item"><a href="<?=BASE_URL?>/products/class/全部商品">Products</a></li>
+        <li class="breadcrumb-item active" aria-current="page"><?=$info["name"]?></li>
+    </ol>
+</nav>
 <!--商品細項-->
 <div class="container">
     <div class="row">
@@ -32,14 +20,11 @@
                         <div class="carousel-inner h-100">
                         <!--圖片-->
                         <?php
-                            $savedItems= Cookie::get('savedItems')??[];
                             $saved= in_array($pid,$savedItems);
                             $state= ($saved? ' saved' : '');
                             $color= ($saved? '#e26b7b' : '#bababa');
-                            $optionInfo= ($product->getOptByPids(['id','option_name','state','size','ingredient','price','stock'],[$pid]));
                             $optNum= count($optionInfo);
                             
-                            $imgs= $product->getImgByPids(['product_option_id','path'],[$pid]);
                             $imgOpt= array_column($imgs,'product_option_id');
                             $imgNum= count($imgs);
 
@@ -197,21 +182,12 @@ HTML;
             <h3 class="text-center fw-bold primaryText">相關商品</h3>
             <div class="container">
                 <?php
-                    $relevant= [];
-                    if(str_contains($info['class'],',')){
-                        $class= explode(',',$info['class']);
-                        $relevant= $product->getItemsByClass(['id','name'],$class, limit:9);
-                    }else{
-                        $relevant= $product->getItemsByClass(['id','name'],[$info['class']], limit:9);
-                    }
-                    $relevant= array_filter($relevant,fn($i)=>$i['id']!=$pid);
-                    if(count($relevant)>8) $relevant= array_slice($relevant,0,8);
                     if(count($relevant)<4){
                         echo "<div class='row g-2'>";
                     }else{
                         echo "<div class='row row-cols-2 row-cols-lg-4 g-2'>";
                     }
-                    items($product,$relevant);
+                    items($data);
                 ?>
                 </div>
                 <div class="text-end p-2">

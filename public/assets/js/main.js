@@ -7,7 +7,7 @@ import * as Product from "./product.js";
 
 const titleAnimation= document.querySelector(".titleAnimation");
 const cartNum= document.getElementById("cartNum")?.querySelector("data");
-
+const footer= document.querySelector("footer");
 
 //頁面載入事件
 document.addEventListener("DOMContentLoaded",()=>{
@@ -19,7 +19,6 @@ document.addEventListener("DOMContentLoaded",()=>{
 
     //標題載入動畫
     if(titleAnimation!=null) UI.titleAnimation(titleAnimation);
-    
     //若為購物車頁面則在前端建立購物車商品資料
     if(document.body.id=="cart") Cart.buildCart();
 

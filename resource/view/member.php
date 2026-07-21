@@ -1,6 +1,6 @@
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb mx-2 fs-5">
-        <li class="breadcrumb-item"><a href="<?=BASE_URL?>index">Home</a></li>
+        <li class="breadcrumb-item"><a href="<?=BASE_URL?>/home">Home</a></li>
         <li class="breadcrumb-item active" aria-current="page">Member</li>
     </ol>
 </nav>
@@ -10,14 +10,14 @@
     <div class="container-md">
         <div class="row justify-content-center">
             <?php
-                $account= $info[0]['account'];
-                $imgPath= ASSETS_BASE_PATH.$info[0]['img_path'];
-                $phone= $info[0]['phone'];
-                $mail= $info[0]['mail'];
-                $mailVerify= $info[0]['mail_verify'];
-                $birthday= $info[0]['birthday'];
-                $address= json_decode( $info[0]['address']??'null' ,true);
-                $pickInfo= $info[0]['pick_info']??'no information';
+                $account= $info['account'];
+                $imgPath= ASSETS_BASE_PATH.$info['img_path'];
+                $phone= $info['phone'];
+                $mail= $info['mail'];
+                $mailVerify= $info['mail_verify'];
+                $birthday= $info['birthday'];
+                $address= json_decode( $info['address']??'null' ,true);
+                $pickInfo= $info['pick_info']??'no information';
             ?>
             <!--頭貼-->
             <div class="col-12 col-lg-3 text-center">

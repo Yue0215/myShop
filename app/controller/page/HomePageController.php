@@ -1,12 +1,12 @@
 <?php
-    namespace Controller\PageController;
+    namespace Controller\Page;
 
     use Core\Database;
     use Support\Util;
     use Model\News;
     use Model\Product;
     use Model\ViewData;
-    class HomeController{
+    class HomePageController{
         private News $news;
         private Product $products;
         public function __construct(News $news, Product $products){
@@ -14,8 +14,8 @@
             $this->products= $products;
         }
         public function index(){
-            $page= 'index';
-            $data= ViewData::index($this->news,$this->products);
+            $page= 'home';
+            $data= ViewData::home($this->news,$this->products);
             Util::view($page,$data);
         }
     }

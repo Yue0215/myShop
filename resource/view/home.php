@@ -39,7 +39,7 @@
                             $time= Util::escape(mb_substr($item['updated_time'],0,10));
     
                             echo "<div class='col d-flex align-items-stretch mb-4'>
-                                <a href='".BASE_URL."news/$id' class='card d-inline-block h-100 w-100 news'>";
+                                <a href='".BASE_URL."/news/$id' class='card d-inline-block h-100 w-100 news'>";
                             echo <<<HTML
                                     <article class="row h-100">
                                         <div class="col-12 col-sm-5 col-lg-6 col-xl-5 d-flex align-items-center">
@@ -58,7 +58,7 @@
 HTML;
                         }
                         echo "<div class='col-12 text-end p-2'>
-                            <a href='".BASE_URL."news' class='btn btn-primary'>看更多
+                            <a href='".BASE_URL."/news' class='btn btn-primary'>看更多
                                 <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor'
                                     class='bi bi-caret-right-fill' viewBox='0 0 16 16' preserveAspectRatio='xMidYMid meet'>
                                     <path
@@ -81,9 +81,9 @@ HTML;
             <div class="row row-cols-2 row-cols-lg-4 g-3">
                 <?php
                     if(!empty($pItems)){
-                        items(['pItems'=>$pItems,'infoInDB'=>$infoInDB,'imgInDB'=>$imgInDB]);
+                        items($data);
                         echo "<div class='col-12 text-end p-2'>
-                            <a href='".BASE_URL."products/date' class='btn btn-primary'>看更多
+                            <a href='".BASE_URL."/products/date' class='btn btn-primary'>看更多
                                 <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor'
                                     class='bi bi-caret-right-fill' viewBox='0 0 16 16' preserveAspectRatio='xMidYMid meet'>
                                     <path

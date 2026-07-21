@@ -1,8 +1,3 @@
-<?php
-    use Http\Session;
-    //若已登入則重新導向
-    if(Session::get('state')===true) header('Location: '.BASE_URL.'member'); 
-?>
 <main class="container-fluid">
     <ul class="nav nav-pills my-5 d-flex justify-content-center" role="tablist">
         <li class="nav-item" role="presentation">

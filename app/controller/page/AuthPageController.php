@@ -1,5 +1,5 @@
 <?php
-    namespace Controller\PageController;
+    namespace Controller\Page;
 
     use Core\Database;
     use Http\Session;
@@ -9,7 +9,7 @@
     use Model\Member;
     use Model\ViewData;
 
-    class AuthController{
+    class AuthPageController{
         private Member $member;
         private Product $products;
         public function __construct(Member $member, Product $products){

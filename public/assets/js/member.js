@@ -26,7 +26,7 @@ export async function logout(){
                     if(response.state===true){
                         window.location.href= "/myShop/auth";
                     }else{
-                        console.log('fail');
+                        throw new Error();
                     }
                 } 
             }catch(e){

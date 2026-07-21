@@ -27,7 +27,6 @@ export async function checkState(des=""){
             // const response= await request.text();
             // console.log(response);
             if(response.state===true){
-                // console.log(response.action);
                 if(des!=="") window.location.href= `/myShop/${des}`;
             }else{
                 window.location.href= "/myShop/auth";
@@ -67,7 +66,6 @@ function prompt(target,content){
 }
 //輸入欄位檢查
 export function inputCheck(inputs){
-    console.log(563435);
     let pwd= "", validity= false;
     inputs.forEach((i)=>{
         if(i.validity.valueMissing){
@@ -136,6 +134,7 @@ export async function loginSubmit(loginForm){
             }
         } 
     }catch(e){
+        console.log(e.message);
         Util.error();
     }
 }

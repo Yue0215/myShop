@@ -24,6 +24,7 @@ export function closeItem(item){
     item.querySelector(".quantity").value= 1;
 }
 
+let saving= false;
 //商品收藏鍵
 export function saveItem(target){
     const heart= target.closest(".heart"); 
@@ -48,6 +49,8 @@ export function saveItem(target){
 //將收藏商品發送至後端並同步到COOKIE
 export const debounceSyncHeart= Util.debounce(syncHeart,300); //300ms內最多更新一次
 async function syncHeart(id,type){
+    if(saving) return;
+    saving= true;
     try{
         const request= await fetch("/myShop/index?request=save",{
             method: "POST",
@@ -63,7 +66,8 @@ async function syncHeart(id,type){
         // const response= await request.text();
         // console.log(response);
         const response= await request.json();
-        if(response.state==true){       
+        if(response.state==true){      
+            saving= false; 
             return true;
         }else{
             throw new Error();
@@ -71,6 +75,7 @@ async function syncHeart(id,type){
     }catch(e){
         console.log(e.stack);
         Util.error();
+        saving= false;
     }
 }
 

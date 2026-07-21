@@ -1,13 +1,9 @@
 <?php
     use Support\Util;
-    use Http\Cookie;
-    use Http\Session;
-    use Model\Product;
 
     //商品格式
     function items($data){
         if(empty($data)) return;
-        $savedItems= Cookie::get('savedItems')??[];
         extract($data);
         foreach($pItems as $p){
             $pid= Util::escape($p['id']);
@@ -26,7 +22,7 @@
             $state= ($saved? ' saved' : '');
             $color= ($saved? '#e26b7b' : '#bababa');
             echo "<article class='col' data-id='${pid}'>
-                <a href='".BASE_URL."/single_product/$pid' class='card item d-flex flex-column justify-content-between h-100'>";
+                <a href='".BASE_URL."/products/$pid' class='card item d-flex flex-column justify-content-between h-100'>";
             echo <<<HTML
                     <div id="itemCarousel{$pid}_1" class="w-100 carousel carousel-dark slide card-img-top" data-bs-ride="carousel" data-bs-interval="false">
                         <div class="carousel-inner h-100">
@@ -177,28 +173,16 @@ HTML;
 
     //購物車商品格式
     //[item=> 'pid,oid', quantity=>數值];
-    function carts(Product $product,$data){
-        if(count($data)<1) return 0;
-        $items= []; //目前購物車商品(選項ID=>商品ID)
-        foreach($data as $i){
-            [$p,$o]= explode(',',$i['item']);
-            $items[$o]= ['pid'=>$p,'quantity'=>$i['quantity']];
-        }
-        $ids= array_column(array_values($items),'pid');
-        //購物車商品名稱
-        $name= array_column($product->getItemsByIds(['id','name'],$ids),'name','id');
-        //與購物車商品選項屬於同一商品的資訊
-        $option= $product->getOptByPids(['id','product_id','option_name','state','price','stock'],$ids,true);
+    function carts($data){
+        extract($data);
         $oids= $optGroup= [];
         foreach($option as $o){
             $optGroup[$o['product_id']][$o['id']]= $o;
             $oids[]= $o['id'];
         }
-        //取得資料庫商品照資訊
-        $imgInDB= array_column($product->getImgByPids(['product_option_id','path'],$ids,true),null,'product_option_id');
+        //商品選項對應的商品照
         $optImgs= [];
         $imgId= array_keys($imgInDB)[0];
-        //商品選項對應的商品照
         foreach($oids as $i){
             $imgId= (isset($imgInDB[$i])? $i:$imgId);
             $optImgs[$i]= $imgId;
@@ -207,7 +191,7 @@ HTML;
         foreach($items as $oid=>['pid'=>$pid,'quantity'=>$quantity]){
             echo "<div class='col cartItem position-relative' data-id='{$pid}'>
                 <button type='button' class='btn-close' data-action='delItem'></button>
-                    <a href='".BASE_URL."single_product/$pid' class='card mb-3 h-100'>";
+                    <a href='".BASE_URL."/single_product/$pid' class='card mb-3 h-100'>";
             echo <<<HTML
                         <article class="row g-0 h-100">
                             <div class="col-3 col-lg-2 h-100 p-1">
@@ -226,6 +210,7 @@ HTML;
                                         </div>
                                         <div class="col-12 col-md-8 pe-3 pb-3 d-flex flex-column justify-content-between">
 HTML;
+            // 若商品多規格
             if(count($optGroup[$pid])>1){
                 echo <<<HTML
                                             <div class="dropdown itemOption border border-2 rounded px-1">

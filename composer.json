@@ -3,8 +3,8 @@
     "description": "Shopping system",
     "autoload": {
         "psr-4": {
-            "Controller\\LogicController\\": "app/controller/logic_controller",
-            "Controller\\PageController\\": "app/controller/page_controller",
+            "Controller\\Action\\": "app/controller/action/",
+            "Controller\\Page\\": "app/controller/page/",
             "Http\\": "app/http/",
             "Core\\": "app/core/",
             "Model\\": "app/model/",

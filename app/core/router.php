@@ -1,35 +1,60 @@
 <?php
-    
     use Core\Container;
-    use Controller\PageController\HomeController;
-    use Controller\PageController\AuthController;
+    use Support\Util;
+    use Controller\Action\AuthActionController;
+    use Controller\Action\CartActionController;
+    use Controller\Action\SaveActionController;
 
-    $request= str_replace('/myShop','',$_SERVER['REQUEST_URI']);
+    use Controller\Page\HomePageController;
+    use Controller\Page\AuthPageController;
+    use Controller\Page\ProductPageController;
+    use Controller\Page\NewsPageController;
+
+    preg_match("/\/myShop(\/\w+?)((\/|\?).+?)?$/",$_SERVER['REQUEST_URI'],$matches);
     // echo $_SERVER['REQUEST_URI'];
-    $routes = [
-        '/index' => ['controller'=>HomeController::class, 'method'=>'index'],
-        '/products' => ['controller'=>ProductController::class, 'method'=>'set'],
-        '/auth' => ['controller'=>AuthController::class, 'method'=>'auth'],
-        '/member' => ['controller'=>AuthController::class, 'method'=>'member']
+    $request= $matches[1];
+    // $request= str_replace('/myShop','',$_SERVER['REQUEST_URI']);
+    // echo $request;
+    // echo $_GET['index']??'null';
+    $page = [
+        '/home' => ['controller'=>HomePageController::class, 'method'=>'index'],
+        '/products' => ['controller'=>ProductPageController::class, 'method'=>'index'],
+        '/auth' => ['controller'=>AuthPageController::class, 'method'=>'auth'],
+        '/member' => ['controller'=>AuthPageController::class, 'method'=>'member'],
+        '/cart' => ['controller'=>ProductPageController::class, 'method'=>'cart'],
+        '/news' => ['controller'=>NewsPageController::class, 'method'=>'index']
         // '/cart' => CartController::class,
         // '/login' => AuthController::class
 
     ];
-    if(isset($_GET['request'])){
-        require_once BASE_PATH.'/app/controller/logic_controller/'.$_GET['request'].'.php';
+    // $dynamicPage = [
+    //     '/news/{id}' => ['controller'=>NewsPageController::class, 'method'=>'single'],
+    // ]
+    $action=[
+        'auth' => AuthActionController::class,
+        'cart' => CartActionController::class,
+        'save' => SaveActionController::class
+    ];
+
+    $container= new Container();
+    $requestParam= $_GET['request']??null;
+    if(isset($requestParam) && isset($action[$requestParam])){
+        // $route= $action[$requestParam];
+        // echo "controller: {$action[$requestParam]}";
+        $controller= $container->get($action[$requestParam]);
+        $param= json_decode(file_get_contents('php://input'), true);
+        $method= $param['type'];
+        $controller->$method($param);
+        // require_once BASE_PATH.'/app/controller/action/'.$_GET['request'].'ActionController.php';
+    }else if(isset($page[$request])){
+        $route= $page[$request];
+        $controller= $container->get($route['controller']);
+        $controller->{$route['method']}();
     }else{
-        $container= new Container();
-        if(isset($routes[$request])){
-            $route= $routes[$request];
-            $controller= $container->get($route['controller']);
-            $controller->{$route['method']}();
-        }else{
-            echo '頁面不存在';
-            http_response_code(404);
-            
-            // 5秒後重導向首頁
-        }
+        http_response_code(404);
+        Util::view('page_not_found',lite_navbar:true);
     }
+    
     
     
 

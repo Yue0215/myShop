@@ -200,18 +200,20 @@ export async function delItem(target){
     const item= `${cartItem.dataset.id},${cartItem.querySelector(".price:not(.hide)").dataset.id}`;
     const price= cartItem.querySelector(".price:not(.hide)").value;
     const quantity= cartItem.querySelector(".quantity").value;
+    updateCart({item:item,quantity:`${quantity}`},{item:item,quantity:"0"});
+    const tp= Number(totalPrice.value) - price;
+    editTotalPrice(tp);
     setTimeout(()=>{
         cartItem.classList.add("hide");
         cartItem.remove();
-        if(cartNum.value==0){
+        if(document.querySelectorAll('.cartItem').length==0){
+            document.getElementById('checkOut').remove();
             const noCart= document.getElementById("noCart").content.cloneNode(true);
             document.querySelector(".content").innerHTML="";
             document.querySelector(".content").appendChild(noCart);
         }
     },1150);
-    updateCart({item:item,quantity:`${quantity}`},{item:item,quantity:"0"});
-    const tp= Number(totalPrice.value) - price;
-    editTotalPrice(tp);
+    
 }
 
 

@@ -60,7 +60,6 @@
             $param= $id;
             $sql.= " ORDER BY FIELD(id, $placeholder)";
             $param= array_merge($param,$id);
-            
             try{
                 return $this->dblink->select($sql, str_repeat('s',count($param)) ,$param);
             }catch(Exception $e){

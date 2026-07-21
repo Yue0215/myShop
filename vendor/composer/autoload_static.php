@@ -31,8 +31,8 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
         'C' =>
         array (
             'Core\\' => 5,
-            'Controller\\PageController\\' => 26,
-            'Controller\\LogicController\\' => 27,
+            'Controller\\Page\\' => 16,
+            'Controller\\Action\\' => 18,
         ),
     );
 
@@ -57,13 +57,13 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
         array (
             0 => __DIR__ . '/../..' . '/app/core',
         ),
-        'Controller\\PageController\\' =>
+        'Controller\\Page\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/app/controller/page_controller',
+            0 => __DIR__ . '/../..' . '/app/controller/page',
         ),
-        'Controller\\LogicController\\' =>
+        'Controller\\Action\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/app/controller/logic_controller',
+            0 => __DIR__ . '/../..' . '/app/controller/action',
         ),
     );
 

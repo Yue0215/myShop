@@ -14,7 +14,7 @@
     ?>
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb mx-2">
-        <li class="breadcrumb-item"><a href="<?=BASE_URL?>index">Home</a></li>
+        <li class="breadcrumb-item"><a href="<?=BASE_URL?>home">Home</a></li>
         <li class="breadcrumb-item active" aria-current="page">Products</li>
     </ol>
 </nav>
