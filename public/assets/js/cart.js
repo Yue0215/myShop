@@ -31,7 +31,7 @@ async function syncCart(type,willRedirect,clearStorage){
         const response= await request.json();
         // const response= await request.text();
         // console.log(response);
-        if(response.state===true){
+        if(response.status===true){
             if(type==='saveCartA'){
                 syncnowCart('a');
             }else if(type==='saveCartW'){
@@ -259,7 +259,7 @@ export function saveCart(){
         const totalPrice= ((localStorage.getItem("totalPrice")==null)?0:localStorage.getItem("totalPrice"));
         navigator.sendBeacon("cart_process.php",JSON.stringify({"type":"saveCartW", "updateTime":Date.now(), "cartItems":cart, "totalPrice":totalPrice}));
         localStorage.removeItem("cartItems");
-    }else if(document.body.id=="index" || document.body.id=="product_set"){
+    }else if(document.body.id=="home" || document.body.id=="product_set"){
         const cart= ((localStorage.getItem("cartItems")==null)?[]:localStorage.getItem("cartItems"));
         const totalPrice= ((localStorage.getItem("totalPrice")==null)?0:localStorage.getItem("totalPrice"));
         navigator.sendBeacon("cart_process.php",JSON.stringify({"type":"saveCartA", "updateTime":Date.now(), "cartItems":cart, "totalPrice":totalPrice}));

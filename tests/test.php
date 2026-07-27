@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;500;600;700&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@300;400;500;700&family=Zen+Old+Mincho&display=swap" rel="stylesheet">
     <!--CSS-->
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="http://localhost/myShop/public/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="http://localhost/myShop/public/assets/css/style.css">
     <title>Test</title>
-    <link rel="icon" type="image/x-icon" href="assets/img/shop/webIcon.jpg">
+    <link rel="icon" type="image/x-icon" href="http://localhost/myShop/public/assets/img/shop/webIcon.jpg">
 </head>
 <body>
 <script>
@@ -29,7 +29,7 @@
   use Model\Member;
   define('BASE_PATH', dirname(__DIR__)); //目前專案所處資料夾絕對路徑
   require_once BASE_PATH."/vendor/autoload.php";
-  
+  const PAGELINKWINDOW= 2;
   session_start();
   function infoReset(){
     $sp= session_get_cookie_params();
@@ -38,8 +38,14 @@
     Cookie::set('savedItems','', time()-60, path:'/', httponly:true);
     Session::clear();
   }
-  infoReset();
+  // infoReset();
+  
 ?>
+  <button class="btn">btn</button>
+  <button class="btn btn-primary">btn</button>
+  <button class="btn btn-secondary">btn</button>
+  <button type="button" class="btn-close" aria-label="Close"></button>
+
 <!--JS-->
     <script src="<?=BASE_URL?>assets/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="<?=BASE_URL?>assets/js/main.js"></script>

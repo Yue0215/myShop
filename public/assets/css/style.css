@@ -17,7 +17,7 @@ main{
 }
 img {
   object-fit: cover;
-  object-position: top;
+  object-position: center;
   display: inline-block;
 }
 .priText {
@@ -44,16 +44,44 @@ img {
 
 /*覆蓋bootstrap5設定*/
 /*按鈕*/
+.btn {
+  border: none;
+}
 .btn-primary {
-  background-color: var(--primaryColor);
-  border-color: var(--primaryColor);
+  --bs-btn-bg: var(--primaryColor);
+  --bs-btn-border-color:: var(--primaryColor);
+  --bs-btn-hover-bg: color-mix(in srgb ,var(--primaryColor) 90%, white 10%);
+  --bs-btn-hover-border-color: color-mix(in srgb ,var(--primaryColor) 90%, white 10%);
+  --bs-btn-active-bg: color-mix(in srgb ,var(--primaryColor) 90%, black 10%);
+  --bs-btn-active-border-color: color-mix(in srgb ,var(--primaryColor) 90%, black 10%);
+  --bs-btn-disabled-bg:  var(--primaryColor);
+  --bs-btn-disabled-border-color:  var(--primaryColor);
 }
-.btn-primary:hover {
-  background-color: var(--primaryColor);
-  border-color: var(--primaryColor);
-  filter: brightness(1.2);
+.btn-secondary {
+  --bs-btn-color: var(--primaryColor);
+  --bs-btn-bg: var(--secondaryColor);
+  --bs-btn-border-color: var(--secondaryColor);
+  --bs-btn-hover-color: color-mix(in srgb ,var(--primaryColor) 90%, black 10%);
+  --bs-btn-hover-bg: color-mix(in srgb ,var(--secondaryColor) 90%, black 10%);
+  --bs-btn-hover-border-color: color-mix(in srgb ,var(--secondaryColor) 90%, black 10%);
+  --bs-btn-active-color: color-mix(in srgb ,var(--primaryColor) 85%, black 15%);
+  --bs-btn-active-bg: color-mix(in srgb ,var(--secondaryColor) 85%, black 15%);
+  --bs-btn-active-border-color: color-mix(in srgb ,var(--secondaryColor) 85%, black 15%);
+  --bs-btn-disabled-color: var(--primaryColor);
+  --bs-btn-disabled-bg: var(--secondaryColor);
+  --bs-btn-disabled-border-color: var(--secondaryColor);
 }
-.btn-check:focus + .btn, .btn:focus {
+.navbar-toggler:hover {
+  background-color: color-mix(in srgb, var(--primaryColor) 95%, white 5%);
+}
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 var(--primaryColor);
+}
+.navbar-toggler:active {
+  background-color: color-mix(in srgb, var(--primaryColor) 95%, black 5%);
+}
+
+/* .btn-check:focus + .btn, .btn:focus {
   outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
 }
@@ -61,33 +89,35 @@ img {
   background-color: var(--primaryColor);
   border-color: var(--primaryColor);
   box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
-}
-.btn-check:checked + .btn-primary, .btn-check:active + .btn-primary, .btn-primary:active, .btn-primary.active, .show > .btn-primary.dropdown-toggle {
+} */
+/* .btn-check:checked + .btn-primary, .btn-check:active + .btn-primary, .btn-primary:active, .btn-primary.active, .show > .btn-primary.dropdown-toggle {
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+} */
+/* .btn-check:checked + .btn, :not(.btn-check) + .btn:active, .btn:first-child:active, .btn.active, .btn.show {
+  color: var(--secondaryColor);
   background-color: var(--primaryColor);
   border-color: var(--primaryColor);
 }
 .btn-check:checked + .btn-primary:focus, .btn-check:active + .btn-primary:focus, .btn-primary:active:focus, .btn-primary.active:focus, .show > .btn-primary.dropdown-toggle:focus {
   box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
-}
-.btn-primary:disabled, .btn-primary.disabled {
-  background-color: var(--primaryColor);
-  border-color: var(--primaryColor);
-}
+} */
 .form-control:focus {
   color: var(--primaryColor);
   background-color: #fff;
   border: none;
-  outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
 }
+
 /*超連結*/
 a {
   color: var(--primaryColor);
   text-decoration: none;
 }
 a:hover {
-  color: var(--primaryColor);
+  --bs-link-color-rgb: var(--primaryColor);
 }
+
 /*互動視窗*/
 .modal-backdrop.show {
   opacity: 0.7;
@@ -98,47 +128,43 @@ a:hover {
 .btn-close {
   position: absolute;
   top: 0.5em;
-  background-color: #fff;
-  opacity: 0.9;
-  filter: brightness(1.1);
-}
-.modal-dialog .btn-close {
   right: 0.5em;
-  z-index: 1080;
-}
-#savedItem .btn-close {
-  right: 0.5em;
+  --bs-btn-close-focus-shadow: none;
   z-index: 1;
 }
-.cartItem .btn-close {
-  right: 1em;
-  z-index: 1;
-}
-.btn-close:focus {
-  box-shadow: none;
-}
-.btn-close:hover {
-  filter: brightness(0.8);
-  opacity: 1;
-}
+
 /*下拉選單*/
-.navbar .dropdown-menu[data-bs-popper] {
+ .navbar .dropdown-menu[data-bs-popper] {
   margin-top: 0.6em;
 }
 .navbar .dropdown-item, .itemOption .dropdown-item {
   color: var(--primaryColor);
 }
-.navbar .dropdown-item:hover, .navbar .dropdown-item:focus, .itemOption .dropdown-item:hover, .itemOption .dropdown-item:focus {
-  color: var(--primaryColor);
-  background-color: white;
-  filter: brightness(0.95);
+.navbar .dropdown-item:hover, .navbar .dropdown-item:focus, .itemOption .dropdown-item:hover:not(.active), .itemOption .dropdown-item:focus {
+  color: color-mix(in srgb, var(--primaryColor) 90%, black 5%);
+  background-color: var(--secondaryColor);
 }
-.navbar .dropdown-item.active, .navbar .dropdown-item:active, .itemOption .dropdown-item.active, .itemOption .dropdown-item:active, .itemOption .dropdown-item.active {
+.navbar .dropdown-item.active, .navbar .dropdown-item:active {
   background-color: var(--secondaryColor);
 }
 .itemOption .dropdown-toggle::after{
   content: none;
 }
+
+/*表單按鈕*/
+.form-check-input:focus {
+  border-color: var(--primaryColor);
+  box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
+}
+.form-check-input:checked {
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+}
+/* .form-check-input[type=checkbox]:indeterminate {
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+} */
+
 /*頁籤*/
 .nav-link {
   color: var(--primaryColor);
@@ -154,20 +180,6 @@ a:hover {
 .nav-pills .show > .nav-link {
   background-color: var(--primaryColor);
 }
-/*表單按鈕*/
-.form-check-input:focus {
-  border-color: var(--primaryColor);
-  box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
-}
-.form-check-input:checked {
-  background-color: var(--primaryColor);
-  border-color: var(--primaryColor);
-}
-.form-check-input[type=checkbox]:indeterminate {
-  background-color: var(--primaryColor);
-  border-color: var(--primaryColor);
-}
-/*頁籤*/
 .page-link {
   color: var(--primaryColor);
 }
@@ -188,6 +200,16 @@ a:hover {
   border-color: var(--secondaryColor);
 }
 
+/*表格*/
+table {
+  caption-side: top;
+}
+caption {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  color: var(--primaryColor);
+  text-align: center;
+}
 
 /*回到頂端*/
 /* .toTop{
@@ -307,6 +329,9 @@ a:hover {
   font-size: 24px;
   text-align: center;
 }
+.news {
+  height: 10rem;
+}
 .news img{
   aspect-ratio: 10/7;
 }
@@ -353,15 +378,15 @@ time{
     transform: scale(1.5);
   }
 }
-#index [data-action=saveItem],#products [data-action=saveItem] {
+#home [data-action=saveItem],#products [data-action=saveItem] {
   cursor: pointer;
   transition: transform 0.5s;
 }
-#index [data-action=saveItem]:hover,#products [data-action=saveItem]:hover {
+#home [data-action=saveItem]:hover,#products [data-action=saveItem]:hover {
   filter: brightness(0.9);
   transform: scale(1.2);
 }
-#index [data-action=saveItem].active,#products [data-action=saveItem].active {
+#home [data-action=saveItem].active,#products [data-action=saveItem].active {
   animation: saveItem 0.6s ease-in-out;
 }
 .window.itemInfo {
@@ -400,8 +425,8 @@ time{
   box-shadow: none;
 }
 .itemOption .active {
-  border-bottom: 0.15em solid var(--primaryColor);
-  border-radius: 0;
+  background-color: color-mix(in srgb, var(--primaryColor) 70%, gray 30%);
+  color: var(--secondaryColor);
 }
 .itemOption button:disabled::after {
   content: "(缺貨)";
@@ -458,11 +483,18 @@ option:hover {
 #title::before,#title::after {
   content: " ꕤ ";
 }
-.classSet a:hover {
+.classSet.active a {
   color: var(--secondaryColor);
-  background-color: rgba(84, 60, 38, 0.7);
+  background-color: color-mix(in srgb, var(--primaryColor) 80%, gray 20%);
 }
-.products .dropdown-toggle::after {
+.classSet:not(.active) a {
+  color: var(--primaryColor);
+}
+.classSet:not(.active) a:hover {
+  /* --bs-list-group-action-hover-bg: var(--secondaryColor); */
+  background-color: var(--secondaryColor);
+}
+.classSet.active,.products .dropdown-toggle::after {
   border: none;
 }
 .products .dropdown-toggle:focus {
@@ -593,3 +625,42 @@ textarea[name='address[]'] {
 .savedItem.del {
   opacity: 0.1;
 }
+
+/*管理者頁*/
+.titleAnimation.managerTitle.active {
+  transform: scaleX(110);
+  transform-origin: left;
+}
+.info:hover .infoBack,.editItem:hover .editItemBack {
+  /* background-color: #503c32; */
+  visibility:visible !important;
+}
+.info .infoBack {
+  left:0px ;
+  top:0px ;
+  background-color:rgba(40,40,40,0.8) ;
+  visibility:hidden ;
+}
+.info .infoBack button {
+  width: 25%;
+  height: 25%;
+}
+.info .infoBack button:first-child {
+  background-color:#0a9a05;
+}
+.info .infoBack button:nth-child(2) {
+  background-color:#b6003b;
+}
+.info img.round-circle {
+  aspect-ratio:1/1;
+}
+.info .card-body>p {
+  word-break:break-all;
+}
+[id^='infoDetail'], [id^='delAccount'] {
+  z-index: 1090;
+}
+[id^='infoDetail'] img {
+  width:7rem;
+}
+

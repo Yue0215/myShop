@@ -21,7 +21,7 @@
             // $nItems= $news->getNewsByState(['首頁與專頁顯示']);
             // $products= new Product($db);
             // $pItems= $products->getAll(['id','name'], sort:'updated_time', stb:false, limit:12);
-            extract($data,EXTR_SKIP);
+            if(!empty($data)) extract($data,EXTR_SKIP);
             ob_start();
             if($lite_navbar){
                 require_once BASE_PATH.'/resource/view/partial/navbar_lite.php';

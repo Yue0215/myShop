@@ -5,7 +5,8 @@
     use Support\Util;
     use Model\News;
     use Model\Product;
-    use Model\ViewData;
+    use Model\ViewData\HomeViewData;
+    
     class HomePageController{
         private News $news;
         private Product $products;
@@ -15,7 +16,7 @@
         }
         public function index(){
             $page= 'home';
-            $data= ViewData::home($this->news,$this->products);
+            $data= HomeViewData::home($this->news,$this->products);
             Util::view($page,$data);
         }
     }

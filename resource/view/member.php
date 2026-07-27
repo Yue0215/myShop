@@ -132,7 +132,7 @@ HTML;
                                     <button type="button" id="submitEdit" class="btn btn-primary w-25 me-2 fs-5" data-action="submitEdit">儲存</a>
                                     <button type="button" id="cancelEdit" class="btn btn-primary w-25 fs-5" data-action="cancelEdit">取消</button>
                                 </div>
-                                <button type="button" class="btn btn-primary me-2 fs-5" data-action="editInfo">修改個人資料</button>
+                                <button type="button" class="btn btn-primary me-2 fs-5" data-action="editPersonalInfo">修改個人資料</button>
                             </div>
                         </form>
                         <!--修改密碼-->

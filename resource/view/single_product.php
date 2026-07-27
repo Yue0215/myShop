@@ -16,12 +16,12 @@
             <!--圖片+介紹-->
             <div class="row g-0 justify-content-center">
                 <div class="col-12 col-lg-4">
-                    <div id="itemCarousel<?=$pid?>_2" class="w-100 carousel carousel-dark slide" data-bs-ride="carousel" data-bs-interval="false">
+                    <div id="itemCarousel<?=$pid?>_2" class="w-100 carousel carousel-dark slide">
                         <div class="carousel-inner h-100">
                         <!--圖片-->
                         <?php
                             $saved= in_array($pid,$savedItems);
-                            $state= ($saved? ' saved' : '');
+                            $status= ($saved? ' saved' : '');
                             $color= ($saved? '#e26b7b' : '#bababa');
                             $optNum= count($optionInfo);
                             
@@ -63,10 +63,10 @@ HTML;
                                     $img= $s;
                                 }
                                 //上架中/缺貨商品
-                                if($o['state']==='上架中'){
+                                if($o['status']==='上架中'){
                                     echo "<button type='button' data-bs-target='#itemCarousel{$pid}_2' data-bs-slide-to='{$img}' class='btn py-0 px-1 mx-1 mb-2 fs-5". ($optNum>1?'':' hide') . ($isFirst?" active' aria-current='true":'') ."' aria-label='Slide".($img+1)."' data-id='{$o['id']}' data-action='itemChange'>{$o['option_name']}</button>";
                                     $isFirst= false;
-                                }else if($o['state']==='缺貨下架'){
+                                }else if($o['status']==='缺貨下架'){
                                     echo "<button type='button' class='btn py-0 px-1 mx-1 mb-2 fs-5' data-action='itemChange' disabled>{$o['option_name']}</button>";
                                 }
                             }
@@ -113,7 +113,7 @@ HTML;
                             加入購物車
                         </span>
                     </button>
-                    <button type="button" class="btn btn-primary heart{$state} flex-grow-1 ms-1 ms-sm-2 py-1 px-2 d-flex justify-content-center align-items-center text-nowrap fs-5" data-action="saveItem">
+                    <button type="button" class="btn btn-primary heart{$status} flex-grow-1 ms-1 ms-sm-2 py-1 px-2 d-flex justify-content-center align-items-center text-nowrap fs-5" data-action="saveItem">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="{$color}" class="bi bi-heart-fill h-100 me-1" viewBox="0 0 16 16">
                         <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/>
                         </svg>
@@ -157,12 +157,12 @@ HTML;
                         <div class="tab-pane fade" id="option" role="tabpanel" aria-labelledby="option-tab">
                             <div class="card-body mx-2">
                                 <h2 class="card-title fw-bold fs-3 my-3"><?php echo (!empty($info['name'])? $info['name'] : 'Something WrongT^T'); ?></h2>
-                                <?php //$optionInfo['option_name','state','size','ingredient','price','stock']
+                                <?php //$optionInfo['option_name','status','size','ingredient','price','stock']
                                     foreach($optionInfo as $o){
                                         echo "<section class='my-5 border border-3 rounded-3 p-3 pb-2'>
                                                 <h3 class='fw-bold fs-4 my-2 priText'>".(!empty($o['option_name'])? $o['option_name'] : 'Something WrongT^T')."</h3>
                                                 <dl class='list-unstyled infoDesc p-3'>";
-                                        if($o['state']!=='上架中' && $o['state']!=='缺貨下架') continue;
+                                        if($o['status']!=='上架中' && $o['status']!=='缺貨下架') continue;
                                         foreach(['規格'=>'size','成分'=>'ingredient'] as $title=>$name){
                                             echo "<dt class='desTitle fw-bold border-bottom'>$title</dt>
                                                 <dd class='desContent d-block border-bottom mb-0'>". Util::escape($o[$name]) ."</dd>";
@@ -182,16 +182,17 @@ HTML;
             <h3 class="text-center fw-bold primaryText">相關商品</h3>
             <div class="container">
                 <?php
-                    if(count($relevant)<4){
-                        echo "<div class='row g-2'>";
-                    }else{
-                        echo "<div class='row row-cols-2 row-cols-lg-4 g-2'>";
-                    }
+                    // if(count($relevant)<4){
+                    //     $width= count($relevant)*100/4;
+                    //     echo "<div class='row g-2 w-$width'>";
+                    // }else{
+                    echo "<div class='row row-cols-2 row-cols-lg-4 g-2'>";
+                    // }
                     items($data);
                 ?>
                 </div>
                 <div class="text-end p-2">
-                    <a href="<?=BASE_URL?>products/relevant/<?=$pid?>/1" class="btn btn-primary">看更多
+                    <a href="<?=BASE_URL?>/products?relevant=<?=$pid?>" class="btn btn-primary">看更多
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-right-fill" viewBox="0 0 16 16" preserveAspectRatio="xMidYMid meet">
                             <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/>
                         </svg>

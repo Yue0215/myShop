@@ -6,96 +6,68 @@
     use Src\Model\Product;
     require_once BASE_PATH."/view/partial/template.php";
 
-    function showPage($goal,$bound){
-        echo <<<HTML
-            </div>
-            <nav class="my-3" aria-label="Page navigation" data-max=$bound>
-                <ul class="pagination pagination-md justify-content-center">
-HTML;
-        if($goal!==1){
-            echo <<<HTML
-                    <li class="page-item">
-                        <button type="button" class="page-link" data-action='pageChange' aria-label="Previous">
-                            <span aria-hidden="true">&laquo;</span>
-                        </button>
-                    </li>
-HTML;
-            switch($goal){
-                case 2:
-                    echo <<<HTML
-                    <li class="page-item">
-                        <button type="button" class="page-link" data-action="pageChange">1</button>
-                    </li>
-HTML;
-                    break;
-                case 3:
-                    echo <<<HTML
-                    <li class="page-item">
-                        <button type="button" class="page-link" data-action="pageChange">1</button>
-                    </li>
-                    <li class="page-item">
-                        <button type="button" class="page-link" data-action="pageChange">2</button>
-                    </li>
-HTML;
-                    break;
-                default:
-                    $previous= $goal-1;
-                    echo <<<HTML
-                    <li class="page-item">
-                        <button type="button" class="page-link" data-action="pageChange">1</button>
-                    </li>
-                    <li class="page-item">
-                        <button type="button" class="page-link" data-action="pageChange">... $previous</button>
-                    </li>
-HTML;
+    function calculatePage($goal,$total){
+        if($goal===1 && $total===1){
+        return [['type'=>'page','value'=>1,'active'=>true]];
+        }
+        $nowPages= [];
+        $pageLink= [];
+        if($goal===1){
+            addPage(1,true,$nowPages,$pageLink,$total);
+        }else{
+            $pageLink[]= ['type'=>'control','view'=>'&laquo;','action'=>'Previous','goal'=>$goal-1];
+            addPage(1,false,$nowPages,$pageLink,$total);
+        }
+        if(($goal-1)-1>PAGE_LINK_WINDOW){
+            $pageLink[]= ['type'=>'control','view'=>'...','action'=>'Jump'];
+        }
+        for($i=-PAGE_LINK_WINDOW;$i<=PAGE_LINK_WINDOW;$i++){
+            if($i==0){
+                addPage($goal+$i,true,$nowPages,$pageLink,$total);
+            }else{
+                addPage($goal+$i,false,$nowPages,$pageLink,$total);
             }
         }
-        echo "<li class='page-item active'>
-                        <button type='button' class='page-link". (($goal==$bound)?' last':'') ."' data-action='pageChange'>$goal</button>
-                    </li>";
-        if($bound>$goal){
-            switch($goal){
-                case $bound-1:
-                    $next= $goal+1;
-                    echo <<<HTML
-                    <li class="page-item">
-                        <button type="button" class="page-link last" data-action="pageChange">$next</button>
-                    </li>
-HTML;
+        if($total-($goal+1)>PAGE_LINK_WINDOW){
+            $pageLink[]= ['type'=>'control','view'=>'...','action'=>'Jump'];
+        }
+        if($goal!==$total){
+            addPage($total,false,$nowPages,$pageLink,$total);
+            $pageLink[]= ['type'=>'control','view'=>'&raquo;','action'=>'Next','goal'=>$goal+1];
+        }
+        return $pageLink;
+    }
+
+    function addPage($page,$isActive,&$nowPages,&$pageLink,$bound){
+        if(isset($nowPages[$page]) || $page<1 || $page>$bound) return;
+        $pageLink[]= ['type'=>'page','value'=>$page,'active'=>$isActive];
+        $nowPages[$page]= true;
+    }
+    function showPage($pageLink){
+        echo "<nav class='my-3' aria-label='Page navigation'>
+                <ul class='pagination pagination-md justify-content-center'>";
+        foreach($pageLink as $p){
+            switch($p['type']){
+                case 'page':
+                    $isActive= ($p['active']?' active':'');
+                    echo "<li class='page-item$isActive'>
+                            <button type='button' class='page-link' data-action='pageChange'>{$p['value']}</button>
+                            </li>";
                     break;
-                case $bound-2:
-                    $next= $goal+1;
-                    $tpan= $goal+2;
-                    echo <<<HTML
-                    <li class="page-item">
-                        <button type="button" class="page-link" data-action="pageChange">$next</button>
-                    </li>
-                    <li class="page-item">
-                        <button type="button" class="page-link last" data-action="pageChange">$tpan</button>
-                    </li>
-HTML;
+                case 'control':
+                    $goal= (isset($p['value'])?"data-action='{$p['goal']}'":'');
+                    echo "<li class='page-item'>
+                            <button type='button' class='page-link' data-action='pageChange' $goal aria-label='{$p['action']}'>
+                            <span aria-hidden='true'>{$p['view']}</span>
+                            </button>
+                        </li>";
                     break;
                 default:
-                    $next= $goal+1;
-                    echo <<<HTML
-                    <li class="page-item">
-                        <button type="button" class="page-link" data-action="pageChange">$next ...</button>
-                    </li>
-                    <li class="page-item">
-                        <button type="button" class="page-link last" data-action="pageChange">$bound</button>
-                    </li>
-HTML;
-            }
-            echo <<<HTML
-                    <li class="page-item">
-                        <button type="button" class="page-link" data-action='pageChange' aria-label="Next">
-                            <span aria-hidden="true">&raquo;</span>
-                        </button>
-                    </li>
-                </ul>
-            </nav>
-HTML;
+            }        
         }
+        echo "</ul>
+            </nav>";
+        
     }
 
 

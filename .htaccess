@@ -1,18 +1,18 @@
 RewriteEngine On
 RewriteBase /myShop/public/
 
-#檢查檔案/資料夾是否真實存在
-#RewriteCond %{REQUEST_FILENAME} !-f
-#RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^home$ index.php [L,QSA]
 
-RewriteRule ^$ index.php [L,QSA]
-RewriteRule ^(\w+?)$ index.php [L,QSA]
+#商品頁呈現
+# RewriteRule ^products/(\w+?)/?(\d*)$ index.php?filter=$1&page=$2 [L,QSA]
 
-#最新消息、商品索引處理
+#最新消息、商品索引
 RewriteRule ^(\w+?)/(\d+)$ index.php?index=$2 [L,QSA]
-
-#商品類別處理
-# RewriteRule ^products/(\w+?)/([^/]+?)/?(\d*)$ index.php?page=products&param=$1:$2&num=$3 [L,QSA]
 
 #若網址為分頁
 # RewriteRule ^(\w+)$ index.php?page=$1 [L,QSA]
+
+#檢查檔案/資料夾是否真實存在
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^.*$ index.php [L,QSA]

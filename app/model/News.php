@@ -17,11 +17,11 @@
                 return [];
             }
         }
-        public function getNewsByState($state){
-            $placeholder= implode(',',array_fill(0,count($state),'?'));
-            $sql= "SELECT * FROM news WHERE state IN ($placeholder) ORDER BY updated_time";
+        public function getNewsByStatus($status){
+            $placeholder= implode(',',array_fill(0,count($status),'?'));
+            $sql= "SELECT * FROM news WHERE status IN ($placeholder) ORDER BY updated_time";
             try{
-                return $this->dblink->select($sql, str_repeat('s',count($state)),$state);
+                return $this->dblink->select($sql, str_repeat('s',count($status)),$status);
             }catch(Exception $e){
                 Util::record('database',$e->getMessage());
                 return [];

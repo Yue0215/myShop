@@ -66,7 +66,7 @@ async function syncHeart(id,type){
         // const response= await request.text();
         // console.log(response);
         const response= await request.json();
-        if(response.state==true){      
+        if(response.status==true){      
             saving= false; 
             return true;
         }else{
@@ -116,7 +116,7 @@ export async function addCart(target){
     //localStorage暫存並更新後端
     const itemInfo= target.closest('.itemInfo');
     const c= (!localStorage.getItem("cartItems"))? [] : JSON.parse(localStorage.getItem("cartItems"));
-    if(document.body.id==='index'){
+    if(document.body.id==='home'){
         const itemId= itemInfo.id.match("itemCart(\\d+)")[1] + "," + itemInfo.querySelector("[data-action='itemChange'].active").dataset.id;
         const quantity= itemInfo.querySelector(".quantity").value;
         c.push({item:itemId, quantity:quantity});
@@ -139,7 +139,7 @@ export async function addCart(target){
     await Util.delay(300);
     await UI.cartAnimation(cartAnimation);
     await Util.delay(500);
-    if(document.body.id==='index') bootstrap.Modal.getOrCreateInstance(itemInfo).hide();
+    if(document.body.id==='home') bootstrap.Modal.getOrCreateInstance(itemInfo).hide();
     await Util.delay(300);
     cartAnimation.classList.toggle("hide",true);
     cartText.classList.toggle("hide",false);

@@ -7,7 +7,8 @@
     use Model\News;
     use Model\Product;
     use Model\Member;
-    use Model\ViewData;
+    use Model\ViewData\MemberViewData;
+    use Model\ViewData\ManagerViewData;
 
     class AuthPageController{
         private Member $member;
@@ -17,7 +18,7 @@
             $this->products= $products;
         }
         public function auth(){
-            if(Session::get('state')){
+            if(Session::get('status')){
                 $this->{Session::get('role')}();
             }else{
                 $page= 'auth';
@@ -25,9 +26,9 @@
             }
         }
         public function member(){
-            if(Session::get('state')){
+            if(Session::get('status')){
                 $page= 'member';
-                $data= ViewData::member(Session::get('user_id'),$this->member,$this->products);
+                $data= MemberViewData::member(Session::get('user_id'),$this->member,$this->products);
                 Util::view($page,$data);
             }else{
                 $page= 'auth';
@@ -35,10 +36,10 @@
             }
         }
         public function manager(){
-           if(Session::get('state')){
+           if(Session::get('status')){
                 $page= 'manager';
-                $data= ViewData::manager(Session::get('user_id'),$this->member,$this->products);
-                Util::view($page,$data);
+                $data= ManagerViewData::manager($this->member,$this->products);
+                Util::view($page,$data,lite_navbar:true);
             }else{
                 $page= 'auth';
                 Util::view($page,lite_navbar:true);

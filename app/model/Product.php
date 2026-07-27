@@ -151,7 +151,6 @@
             $sql= '';
             $param= [];
             $col= array_filter($col, fn($c)=>in_array($c,$this->column) );
-            $classSet= ['烘焙用粉', '烘焙用糖', '乳製品', '巧克力', '其他烘焙原料', '食品添加劑','烘焙工具','烘焙模具','包裝材料'];
             if(in_array('全部商品',$class)){
                 if(count($col)>0){
                     $col= implode(',',$col);
@@ -160,7 +159,7 @@
                     $sql= "SELECT * FROM product_main";
                 }
             }else{
-                $class= array_filter($class, fn($c)=>in_array($c,$classSet)); 
+                $class= array_filter($class, fn($c)=>in_array($c,ITEM_CLASS)); 
                 if(count($class)<1) return [];
                 $placeholder= implode(',',array_fill(0,count($class),'?'));
                 if(count($col)>0){
@@ -220,18 +219,18 @@
         }
         //取得商品選項資訊
         public function getOptByIds($col=[],$ids,$showOnPage=false){
-            $column= ['id','product_id','option_name','state','size','ingredient','price','stock','launch_time','remove_time','created_time','updated_time'];
+            $column= ['id','product_id','option_name','status','size','ingredient','price','stock','launch_time','remove_time','created_time','updated_time'];
             $col= array_filter($col, fn($c)=>in_array($c,$column) );
             $sql= '';
             $placeholder= implode(',',array_fill(0,count($ids),'?'));
             if(count($col)>0){
                 $col= implode(',',$col);
                 $sql= ($showOnPage)? 
-                "SELECT $col FROM product_option WHERE id IN ($placeholder) AND state IN ('上架中','缺貨下架')"
+                "SELECT $col FROM product_option WHERE id IN ($placeholder) AND status IN ('上架中','缺貨下架')"
                 : "SELECT $col FROM product_option WHERE id IN ($placeholder)";
             }else{
                 $sql= ($showOnPage)? 
-                "SELECT * FROM product_option WHERE id IN ($placeholder) AND state IN ('上架中','缺貨下架')"
+                "SELECT * FROM product_option WHERE id IN ($placeholder) AND status IN ('上架中','缺貨下架')"
                 : "SELECT * FROM product_option WHERE id IN ($placeholder)";
             }
             try{
@@ -243,7 +242,7 @@
         }
 
         public function getOptByPids($col=[],$pids,$distinct=false,$group='',$sort='',$stb=true,$showOnPage=false,$limit=false){
-            $column= ['id','product_id','option_name','state','size','ingredient','price','stock','launch_time','remove_time','created_time','updated_time'];
+            $column= ['id','product_id','option_name','status','size','ingredient','price','stock','launch_time','remove_time','created_time','updated_time'];
             $col= array_filter($col, fn($c)=>in_array($c,$column) );
             $sql= '';
             $placeholder= implode(',',array_fill(0,count($pids),'?'));
@@ -251,12 +250,12 @@
                 $col= implode(',',$col);
                 $d= (($distinct)?' DISTINCT':'');
                 $sql= ($showOnPage)? 
-                "SELECT$d $col FROM product_option WHERE product_id IN ($placeholder) AND state IN ('上架中','缺貨下架')"
+                "SELECT$d $col FROM product_option WHERE product_id IN ($placeholder) AND status IN ('上架中','缺貨下架')"
                 : "SELECT$d $col FROM product_option WHERE product_id IN ($placeholder)";
             }else{
                 $d= (($distinct)?' DISTINCT':'');
                 $sql= ($showOnPage)? 
-                "SELECT$d * FROM product_option WHERE product_id IN ($placeholder) AND state IN ('上架中','缺貨下架')"
+                "SELECT$d * FROM product_option WHERE product_id IN ($placeholder) AND status IN ('上架中','缺貨下架')"
                 : "SELECT$d * FROM product_option WHERE product_id IN ($placeholder)";
             }
             $param= $pids;

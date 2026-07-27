@@ -18,14 +18,14 @@
             //若無任一資料則終止處理
             if(!isset($param['type']) || !isset($param['updateTime']) || !isset($param['cartItems'])){
                 header('Content-Type: application/json');
-                echo json_encode(['state'=>false]);
+                echo json_encode(['status'=>false]);
                 exit;
             }
             $updateTime= (Session::get('updateTime')!==null)? Session::get('updateTime') : 0;
             //若為延遲請求則終止處理
             if((int)($param['updateTime'])<$updateTime){
                 header('Content-Type: application/json');
-                echo json_encode(['state'=>false]);
+                echo json_encode(['status'=>false]);
                 exit;
             }
         }
@@ -67,10 +67,10 @@
             Session::set('updateTime', $updateTime);
             Session::set('cartItems', $cart);
             Session::set('totalPrice', $totalPrice);
-            if(Session::get('state')===true && Session::get('role')=== 'member'){
+            if(Session::get('status')===true && Session::get('role')=== 'member'){
                 $this->member->updateInfoById(Session::get('user_id'),['cart_item'=>json_encode($cart), 'cart_price'=>$totalPrice]);
                 extendAuth('member');
-            }else if(Session::get('state')===false || Session::get('state')===null){
+            }else if(Session::get('status')===false || Session::get('status')===null){
                 extendAuth('visitor');
             }
         }    
@@ -78,14 +78,14 @@
             $this->priorCheck($param);
             if(count(json_decode($param['cartItems'], true))<1){
                 header('Content-Type: application/json');
-                echo json_encode(['state'=>true]);
+                echo json_encode(['status'=>true]);
                 exit;
             }            
             $c= ((Session::get('cartItems')!==null)? array_merge(Session::get('cartItems'), json_decode($param['cartItems'], true)) : json_decode($param['cartItems'], true));
             [$cart, $totalPrice]= $this->checkDBInfo($this->sortCart($c));
             $this->syncCart((int)$param['updateTime'],$cart,$totalPrice);
             header('Content-Type: application/json');
-            echo json_encode(['state'=>true]);
+            echo json_encode(['status'=>true]);
         }
         public function saveCartW($param){
             $cart= [];
@@ -96,7 +96,7 @@
             }
             $this->syncCart((int)$param['updateTime'],$cart,$totalPrice);
             header('Content-Type: application/json');
-            echo json_encode(['state'=>true]);
+            echo json_encode(['status'=>true]);
         }
     }
 

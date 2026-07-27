@@ -8,6 +8,7 @@
             "Http\\": "app/http/",
             "Core\\": "app/core/",
             "Model\\": "app/model/",
+            "Model\\ViewData\\": "app/model/viewData/",
             "Support\\": "app/support/"
         }
     },

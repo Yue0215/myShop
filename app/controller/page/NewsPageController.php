@@ -5,7 +5,7 @@
     use Support\Util;
     use Model\News;
     use Model\Product;
-    use Model\ViewData;
+    use Model\ViewData\NewsViewData;
 
     class NewsPageController{
         private News $news;
@@ -22,12 +22,12 @@
         }
         private function list(){
             $page= 'news_list';
-            $data= ViewData::newsList($this->news);
+            $data= NewsViewData::newsList($this->news);
             Util::view($page,$data);
         }
         private function single($id){
             $page= 'single_news';
-            $data= ViewData::singleNews($this->news,$id);
+            $data= NewsViewData::singleNews($this->news,$id);
             if(empty($data)){
                 http_response_code(404);
                 Util::view('page_not_found',lite_navbar:true);

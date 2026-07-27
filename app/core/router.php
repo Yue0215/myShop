@@ -4,6 +4,8 @@
     use Controller\Action\AuthActionController;
     use Controller\Action\CartActionController;
     use Controller\Action\SaveActionController;
+    use Controller\Action\ProductActionController;
+    use Controller\Action\ManagerActionController;
 
     use Controller\Page\HomePageController;
     use Controller\Page\AuthPageController;
@@ -21,8 +23,9 @@
         '/products' => ['controller'=>ProductPageController::class, 'method'=>'index'],
         '/auth' => ['controller'=>AuthPageController::class, 'method'=>'auth'],
         '/member' => ['controller'=>AuthPageController::class, 'method'=>'member'],
+        '/manager' => ['controller'=>AuthPageController::class, 'method'=>'auth'],
         '/cart' => ['controller'=>ProductPageController::class, 'method'=>'cart'],
-        '/news' => ['controller'=>NewsPageController::class, 'method'=>'index']
+        '/news' => ['controller'=>NewsPageController::class, 'method'=>'index'],
         // '/cart' => CartController::class,
         // '/login' => AuthController::class
 
@@ -33,11 +36,15 @@
     $action=[
         'auth' => AuthActionController::class,
         'cart' => CartActionController::class,
-        'save' => SaveActionController::class
+        'save' => SaveActionController::class,
+        'pageChange' => ProductActionController::class,
+        'manager' => ManagerActionController::class,
+        // 'itemFilter' => ItemSortActionController::class,
     ];
 
     $container= new Container();
     $requestParam= $_GET['request']??null;
+
     if(isset($requestParam) && isset($action[$requestParam])){
         // $route= $action[$requestParam];
         // echo "controller: {$action[$requestParam]}";

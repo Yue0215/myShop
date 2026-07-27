@@ -4,18 +4,19 @@
         use Src\Core\Database;
         use Src\Http\Session;
         use Src\Model\Product;
-        require_once BASE_PATH.'/src/controller/productFilter.php';
+        // require_once BASE_PATH.'/src/controller/productFilter.php';
 
-        $page= (((int)$_GET['num']<1) ? 1 : (int)$_GET['num']);
-        [$filterType,$filterValue]= explode(':',$_GET['param']);
-        $filterValue= Util::escape(rawurldecode($filterValue));
+        // $page= (((int)$_GET['num']<1) ? 1 : (int)$_GET['num']);
+        // [$filterType,$filterValue]= explode(':',$_GET['param']);
+        // $filterValue= Util::escape(rawurldecode($filterValue));
 
-        $product= new Product(new Database());
+        // $product= new Product(new Database());
+        require_once BASE_PATH.'/resource/view/partial/template.php';
     ?>
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb mx-2">
-        <li class="breadcrumb-item"><a href="<?=BASE_URL?>home">Home</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Products</li>
+        <li class="breadcrumb-item"><a href="<?=BASE_URL?>/home">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="/page">Products</li>
     </ol>
 </nav>
 <main class="container my-3">
@@ -25,8 +26,8 @@
             <ul class="list-group">
                 <?php
                     foreach(ITEM_CLASS as $c){
-                        echo "<li class='list-group-item classSet p-0'>
-                                <a href='".BASE_URL."products/class/$c/1' class='d-inline-block w-100 p-2 ps-4 fs-5 fw-bold priText". (($c===$filterValue)?' secBack':'') ."'>
+                        echo "<li class='list-group-item classSet p-0". (($c===$title)?' active':'') ."'>
+                                <a href='".BASE_URL."/products?class=$c' class='d-inline-block w-100 p-2 ps-4 fs-5 fw-bold'>
                                     $c
                                 </a>
                             </li>";
@@ -38,28 +39,28 @@
         <div class="col-12 col-lg-9">
             <div class="products">
                 <?php
-                    $title= '';
-                    switch($filterType){
-                        case 'search':
-                            $title= '搜尋商品';
-                            break;
-                        case 'relevant':
-                            $relevantInfo= $product->getItemsByIds(['id','name','class'],[$filterValue]);
-                            $title= "{$relevantInfo[0]['name']}相關產品";
-                            break;
-                        case 'class':
-                            $title= $filterValue;
-                            break;
-                        default:
-                    }
+                    // $title= '';
+                    // switch($filterType){
+                    //     case 'search':
+                    //         $title= '搜尋商品';
+                    //         break;
+                    //     case 'relevant':
+                    //         $relevantInfo= $product->getItemsByIds(['id','name','class'],[$filterValue]);
+                    //         $title= "{$relevantInfo[0]['name']}相關產品";
+                    //         break;
+                    //     case 'class':
+                    //         $title= $filterValue;
+                    //         break;
+                    //     default:
+                    // }
                 ?>
                 <h1 id="title" class="text-center fs-2 fw-bold priText"><?=$title?></h1>
                 <!--搜尋框、篩選器-->
                 <div class="my-1 d-flex justify-content-end">
-                    <div id="productsSearchCollapse" class="collapse<?=($filterType=='search')?' show':''?>">
-                        <form action="products/search" id="productsSearch" class="d-flex justify-content-center">
+                    <div id="productsSearchCollapse" class="collapse<?=(isset($search)?' show':'')?>">
+                        <form id="productsSearch" class="d-flex justify-content-center">
                             <div class="m-1 position-relative">
-                                <input name="search" id="search" type="text" class="form-control" autocomplete="on" value="<?=($filterType=='search')? $filterValue : ''?>" placeholder="輸入產品關鍵字">
+                                <input name="search" id="search" type="text" class="form-control" autocomplete="on" value="<?=$search??''?>" placeholder="輸入產品關鍵字">
                                 <button type="reset" id="resetBtn" class="btn position-absolute top-50 end-0 translate-middle-y">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#c4c0bc" class="bi bi-x-circle" viewBox="0 0 16 16">
                                     <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
@@ -82,7 +83,7 @@
                         </button>
                         <ul class="dropdown-menu" aria-labelledby="itemFilter">
                             <?php
-                                foreach(['time'=>'時間-較新上市','priceLth'=>'價格-從低到高','priceHtl'=>'價格-從高到低'] as $k=>$v){
+                                foreach(PRODUCTS_SORT_BY as $k=>$v){
                                     echo "<li class='p-0'>
                                             <button type='button' class='btn dropdown-item w-100 h-100 fs-5' data-action='filterProducts' data-filter='$k'>
                                                 $v
@@ -90,6 +91,16 @@
                                         </li>";
                                 }
                             ?>
+                            <!-- 指定價格區間 -->
+                            <li class="p-0">
+                                <div>
+                                    <input type="text" name="" id=""> ~ 
+                                    <input type="text" name="" id="">
+                                    <button type="button" class="btn dropdown-item w-100 h-100 fs-5" data-action="filterProducts" data-filter="">
+                                        go
+                                    </button>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                 </div>                
@@ -97,30 +108,32 @@
                 <div class="container">
                     <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 mt-2 mb-5">
                         <?php
-                            $num= 0;
-                            $offset= (($page==1)? 0 : ($page-1)*20);
-                            switch($filterType){
-                                case 'relevant':
-                                    $class= array_column($relevantInfo,'class');
-                                    if(str_contains($class[0],',')) $class= explode(',',$class[0]);
-                                    $class= array_filter($class,fn($c)=>in_array($c,ITEM_CLASS));
-                                    $num= count($product->getItemsByClass(['id','name'],$class));
-                                    items($product,array_filter($product->getItemsByClass(['id','name'],$class,sort:'id',offset:$offset,limit:20), fn($i)=>$i['id']!=$relevantInfo[0]['id']));
-                                case 'class':
-                                    if(!in_array($filterValue,ITEM_CLASS)) break;
-                                    $num= count($product->getItemsByClass(['id'],[$filterValue]));
-                                    items($product,$product->getItemsByClass(['id','name'],[$filterValue],sort:'id',offset:$offset,limit:20));
-                                    break;
-                                case 'search':
-                                    $num= count($product->getItemsByNameSearch(['id'],$filterValue));
-                                    items($product,$product->getItemsByNameSearch(['id','name'],$filterValue,sort:'id',offset:$offset,limit:20));
-                                    break;
-                                default:
-                            }
-                            if($num>20){
-                                $bound= ceil($num/20);
-                                showPage($page,$bound);
-                            }
+                            items($data);
+                            // $num= 0;
+                            // $offset= (($page==1)? 0 : ($page-1)*20);
+                            // switch($filterType){
+                            //     case 'relevant':
+                            //         $class= array_column($relevantInfo,'class');
+                            //         if(str_contains($class[0],',')) $class= explode(',',$class[0]);
+                            //         $class= array_filter($class,fn($c)=>in_array($c,ITEM_CLASS));
+                            //         $num= count($product->getItemsByClass(['id','name'],$class));
+                            //         items($product,array_filter($product->getItemsByClass(['id','name'],$class,sort:'id',offset:$offset,limit:20), fn($i)=>$i['id']!=$relevantInfo[0]['id']));
+                            //     case 'class':
+                            //         if(!in_array($filterValue,ITEM_CLASS)) break;
+                            //         $num= count($product->getItemsByClass(['id'],[$filterValue]));
+                            //         items($product,$product->getItemsByClass(['id','name'],[$filterValue],sort:'id',offset:$offset,limit:20));
+                            //         break;
+                            //     case 'search':
+                            //         $num= count($product->getItemsByNameSearch(['id'],$filterValue));
+                            //         items($product,$product->getItemsByNameSearch(['id','name'],$filterValue,sort:'id',offset:$offset,limit:20));
+                            //         break;
+                            //     default:
+                            // }
+                            // if($num>20){
+                            //     $bound= ceil($num/20);
+                            //     showPage($page,$bound);
+                            // }
+                            showPage($pageLink);
                         ?>
                 </div>
             </div>

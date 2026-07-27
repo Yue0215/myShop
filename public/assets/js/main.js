@@ -22,12 +22,13 @@ document.addEventListener("DOMContentLoaded",()=>{
     //若為購物車頁面則在前端建立購物車商品資料
     if(document.body.id=="cart") Cart.buildCart();
 
-    if(document.body.id=="member") Auth.checkState();
+    if(document.body.id=="member") Auth.checkStatus();
 });
 
 
 //modal關閉中事件: 若內部存在焦點則移除
 document.addEventListener('hide.bs.modal', function (e) {
+    e.target.querySelector("form")?.reset();
     UI.modalBlur(e.target);
 });
 //modal關閉後事件:商品modal重置
@@ -84,15 +85,15 @@ document.addEventListener("input",function(e){
 document.getElementById("productsSearchPop")?.addEventListener("submit",function(e){
     e.preventDefault();
     if(document.forms.productsSearchPop.search.value.trim()!==""){
-        const param= encodeURIComponent((document.forms.productsSearch.search.value).replace(/[\/ ]/g,""));
-        window.location.href= `/myShop/products/search/${param}/1`;
+        const param= encodeURIComponent((document.forms.productsSearchPop.search.value).replace(/[\/ ]/g,""));
+        window.location.href= `/myShop/products?search=${param}`;
     }
 });
 document.getElementById("productsSearch")?.addEventListener("submit",function(e){
     e.preventDefault();
     if(document.forms.productsSearch.search.value.trim()!==""){
         const param= encodeURIComponent((document.forms.productsSearch.search.value).replace(/[\/ ]/g,""));
-        window.location.href= `/myShop/products/search/${param}/1`;
+        window.location.href= `/myShop/products?search=${param}`;
     }
 });
 

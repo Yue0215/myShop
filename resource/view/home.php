@@ -28,7 +28,7 @@
     <section class="my-5 pt-3">
         <h2 class="text-center item-title fw-bold m-5">ꕤ 最新消息 ꕤ</h2>
         <div class="container">
-            <div class="row row-cols-1 row-cols-lg-2">
+            <div class="row row-cols-1 row-cols-lg-2 g-3">
                 <?php 
                     if(!empty($nItems)){
                         foreach( $nItems as $item){
@@ -38,7 +38,7 @@
                             $img= ASSETS_BASE_PATH.Util::escape($item['img_path']);
                             $time= Util::escape(mb_substr($item['updated_time'],0,10));
     
-                            echo "<div class='col d-flex align-items-stretch mb-4'>
+                            echo "<div class='col d-flex align-items-stretch'>
                                 <a href='".BASE_URL."/news/$id' class='card d-inline-block h-100 w-100 news'>";
                             echo <<<HTML
                                     <article class="row h-100">
@@ -57,20 +57,22 @@
                             </div>
 HTML;
                         }
-                        echo "<div class='col-12 text-end p-2'>
-                            <a href='".BASE_URL."/news' class='btn btn-primary'>看更多
-                                <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor'
-                                    class='bi bi-caret-right-fill' viewBox='0 0 16 16' preserveAspectRatio='xMidYMid meet'>
-                                    <path
-                                        d='m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z' />
-                                </svg>
-                            </a>
-                        </div>";
+                        echo "</div>
+                            <div class='row'>
+                                <div class='col-12 text-end p-2'>
+                                    <a href='".BASE_URL."/news' class='btn btn-primary'>看更多
+                                        <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor'
+                                            class='bi bi-caret-right-fill' viewBox='0 0 16 16' preserveAspectRatio='xMidYMid meet'>
+                                            <path
+                                                d='m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z' />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>";
                     }else{
                         echo "<p class='col showError'>出現錯誤，暫時無法顯示😥</p>";
                     }
                 ?>
-            </div>
         </div>
     </section>
 
@@ -82,15 +84,18 @@ HTML;
                 <?php
                     if(!empty($pItems)){
                         items($data);
-                        echo "<div class='col-12 text-end p-2'>
-                            <a href='".BASE_URL."/products/date' class='btn btn-primary'>看更多
-                                <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor'
-                                    class='bi bi-caret-right-fill' viewBox='0 0 16 16' preserveAspectRatio='xMidYMid meet'>
-                                    <path
-                                        d='m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z' />
-                                </svg>
-                            </a>
-                        </div>";
+                        echo "</div>
+                            <div class='row'>
+                                <div class='col-12 text-end p-2'>
+                                    <a href='".BASE_URL."/products/allItems/time' class='btn btn-primary'>看更多
+                                        <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor'
+                                            class='bi bi-caret-right-fill' viewBox='0 0 16 16' preserveAspectRatio='xMidYMid meet'>
+                                            <path
+                                                d='m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z' />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>";
                     }else{
                         echo "<p class='col-12 showError'>出現錯誤，暫時無法顯示😥</p>";
                     }

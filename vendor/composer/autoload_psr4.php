@@ -7,6 +7,7 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Support\\' => array($baseDir . '/app/support'),
+    'Model\\ViewData\\' => array($baseDir . '/app/model/viewData'),
     'Model\\' => array($baseDir . '/app/model'),
     'Http\\' => array($baseDir . '/app/http'),
     'Fukuball\\Jieba\\' => array($vendorDir . '/fukuball/jieba-php/src/class'),

@@ -23,7 +23,7 @@ export async function logout(){
                 });
                 if(request.ok){
                     const response= await request.json();
-                    if(response.state===true){
+                    if(response.status===true){
                         window.location.href= "/myShop/auth";
                     }else{
                         throw new Error();
@@ -37,7 +37,7 @@ export async function logout(){
 }
 
 //更改個人資料
-export function editInfo(target){
+export function editPersonalInfo(target){
     const form= target.closest("form");
     ( form.querySelectorAll(".showField") ).forEach((i)=>{
         i.classList.toggle("hide",true);
@@ -57,7 +57,7 @@ export function editInfo(target){
 export function cancelEdit(target){
     document.getElementById("editOpt").classList.toggle("hide",true);
     const form= target.closest("form");
-    form.querySelector("[data-action=editInfo]").classList.toggle("hide",false);
+    form.querySelector("[data-action=editPersonalInfo]").classList.toggle("hide",false);
     
     ( form.querySelectorAll(".inputField") ).forEach((i)=>{
         i.classList.toggle("hide",true);
@@ -106,7 +106,7 @@ export async function submitEdit(target){
                 if(!validity) return;
                 // const form= new FormData(target.closest("form"));
                 // form.append("type","info");
-                // const request= await fetch('/myShop/index?request=editInfo',{
+                // const request= await fetch('/myShop/index?request=editPersonalInfo',{
                 //     method: "POST",
                 //     headers: {
                 //         "Content-Type":"application/json"
@@ -115,7 +115,7 @@ export async function submitEdit(target){
                 // });
                 // if(request.ok){
                 //     const response= await request.json();
-                //     if(response.state===true){
+                //     if(response.status===true){
                 //         Swal.fire({
                 //             title: "Edit success!",
                 //             icon: "success",

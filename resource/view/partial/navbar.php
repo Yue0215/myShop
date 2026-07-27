@@ -91,7 +91,7 @@
                     <li class="nav-item text-center d-flex flex-column justify-content-end align-items-center my-3 my-lg-0 me-lg-3">
                         <div class="dropdown">
                             <button class="btn secText m-0 p-0" type="button" id="menuBtn" data-bs-toggle="dropdown" aria-expanded="false">
-                                <p class="mb-2 m-lg-3 fs-4">商品類別
+                                <p class="mb-2 m-lg-3 fs-4 secText">商品類別
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#ebe1d6" class="bi bi-caret-down-fill" viewBox="0 0 16 16">
                                     <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
                                     </svg>
@@ -102,7 +102,7 @@
                                 $class= ['全部商品', '烘焙用粉', '烘焙用糖', '乳製品', '巧克力', '其他烘焙原料', '食品添加劑','烘焙工具','烘焙模具','包裝材料'];
                                 foreach($class as $c){
                                     echo "<li class='m-1'>
-                                        <a class='dropdown-item' href='".BASE_URL."/products/class/$c/1'>$c</a>
+                                        <a class='dropdown-item' href='".BASE_URL."/products?class=$c'>$c</a>
                                     </li>";                       
                                 }
                             ?>

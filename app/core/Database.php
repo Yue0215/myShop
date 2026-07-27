@@ -7,7 +7,7 @@
             $this->link= new \mysqli('localhost','root','','shop_info',3306);
             $this->link->set_charset('utf8mb4');
         }
-        public function select($sql,$paramType,$param){
+        public function select($sql,$paramType='',$param=[]){
             $stmt= $this->link->prepare($sql);
             if($paramType && $param) $stmt->bind_param($paramType,...$param);
             $stmt->execute();

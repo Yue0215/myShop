@@ -9,6 +9,22 @@
         public function __construct(Database $db){
             $this->dblink= $db;
         }
+        //取得所有會員資訊
+        public function getAllMembersInfo($info=[]){
+            $sql= '';
+            if(count($info)>0){
+                $info= implode(',',array_filter($info,fn($i)=> in_array($i,$this->column) ));
+                $sql= "SELECT $info FROM member)";
+            }else{
+                $sql= 'SELECT * FROM member';
+            }
+            try{
+                return $this->dblink->select($sql);
+            }catch(Exception $e){
+                Util::record('database',$e->getMessage());
+                return [];
+            }
+        }
         //取得會員資訊
         public function getInfoByIds($info=[],$ids){
             $sql= '';
@@ -63,6 +79,16 @@
             try{
                 $info['id']= $id;
                 return $this->dblink->execute($sql, str_repeat('s',count($info)), array_values($info));
+            }catch(Exception $e){
+                Util::record('database',$e->getMessage());
+                return 0;
+            }
+        }
+        public function deleteInfoById($id){
+            $sql= "DELETE FROM member WHERE id=?";
+            // echo $sql;
+            try{
+                return $this->dblink->execute($sql, 's', [$id]);
             }catch(Exception $e){
                 Util::record('database',$e->getMessage());
                 return 0;

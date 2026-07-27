@@ -13,7 +13,7 @@ export function reset(){
 }
 
 //檢查登入時效
-export async function checkState(des=""){
+export async function checkStatus(des=""){
     try{
         const request= await fetch('/myShop/index?request=auth',{
             method: "POST",
@@ -26,7 +26,7 @@ export async function checkState(des=""){
             const response= await request.json();
             // const response= await request.text();
             // console.log(response);
-            if(response.state===true){
+            if(response.status===true){
                 if(des!=="") window.location.href= `/myShop/${des}`;
             }else{
                 window.location.href= "/myShop/auth";
@@ -39,7 +39,7 @@ export async function checkState(des=""){
 }
 
 //切換密碼欄位呈現
-export function togglePwdState(target){
+export function togglePwdStatus(target){
     const btn= target.closest("button");
     if(!btn.matches(".showPwd") && !btn.matches(".hidePwd")) return;
     const input= target.closest(".inputField"); 
@@ -55,7 +55,7 @@ export function togglePwdState(target){
 }
 
 //資訊錯誤提示
-function prompt(target,content){
+export function prompt(target,content){
     if(content===""){
         target.classList.remove("wrong");
     }else{
@@ -106,7 +106,7 @@ export async function loginSubmit(loginForm){
             const response= await request.json();
             // const response= await request.text();
             // console.log(response);
-            if(response.state===true){
+            if(response.status===true){
                 await Util.delay(200);
                 Swal.fire({
                     title: "Login Successful!",
@@ -114,7 +114,11 @@ export async function loginSubmit(loginForm){
                     showConfirmButton: false,
                     timer: 1500
                 });
-                window.setTimeout(()=>{ window.location.href= "/myShop/member"; },1500);
+                if(response.role==='manager'){
+                    window.setTimeout(()=>{ window.location.href= "/myShop/manager"; },1500);
+                }else{
+                    window.setTimeout(()=>{ window.location.href= "/myShop/member"; },1500);
+                }
             }else{
                 switch(response.type){
                     //不存在此帳號
@@ -157,7 +161,7 @@ export async function registerSubmit(registerForm){
             const response= await request.json();
             // const response= await request.text();
             // console.log(response);
-            if(response.state===true){
+            if(response.status===true){
                 window.location.href= "/myShop/member";
             }else{
                 switch(response.type){

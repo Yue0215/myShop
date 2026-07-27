@@ -19,12 +19,12 @@
                 "<p>TWD ". min($optionPrice).' - '.max($optionPrice) ."</p>";
             //商品是否收藏
             $saved= in_array($pid,$savedItems);
-            $state= ($saved? ' saved' : '');
+            $status= ($saved? ' saved' : '');
             $color= ($saved? '#e26b7b' : '#bababa');
             echo "<article class='col' data-id='${pid}'>
                 <a href='".BASE_URL."/products/$pid' class='card item d-flex flex-column justify-content-between h-100'>";
             echo <<<HTML
-                    <div id="itemCarousel{$pid}_1" class="w-100 carousel carousel-dark slide card-img-top" data-bs-ride="carousel" data-bs-interval="false">
+                    <div id="itemCarousel{$pid}_1" class="w-100 carousel carousel-dark slide card-img-top">
                         <div class="carousel-inner h-100">
 HTML;
             //商品照輪播1
@@ -64,7 +64,7 @@ HTML;
                                     <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l1.25 5h8.22l1.25-5zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/>
                                     </svg>
                                 </button>
-                                <div class="heart{$state}" role="button" data-action="saveItem">
+                                <div class="heart{$status}" role="button" data-action="saveItem">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="{$color}" class="bi bi-heart-fill h-100" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/>
                                     </svg>
@@ -82,7 +82,7 @@ HTML;
                                 <button type="button" class="btn-close" data-bs-dismiss="modal" data-action="closeItem" aria-label="Close"></button>
                                 <div class="row w-100 h-100 gx-0 p-3 p-lg-4">
                                     <div class="col-12 col-lg-4">
-                                        <div id="itemCarousel{$pid}_2" class="w-100 h-100 carousel carousel-dark slide card-img-top" data-bs-ride="carousel" data-bs-interval="false">
+                                        <div id="itemCarousel{$pid}_2" class="w-100 h-100 carousel carousel-dark slide card-img-top">
                                             <div class="carousel-inner h-100">
 HTML;
             //商品照輪播2
@@ -123,10 +123,10 @@ HTML;
                     $img= $s;
                 }
                 //上架中/缺貨商品
-                if($o['state']==='上架中'){
+                if($o['status']==='上架中'){
                     echo "<button type='button' data-bs-target='#itemCarousel{$pid}_2' data-bs-slide-to='{$img}' class='btn py-0 px-1 mx-1". ($optNum>1?'':' hide') . ($isFirst?" active' aria-current='true":'') ."' aria-label='Slide".($img+1)."' data-id='{$o['id']}' data-action='itemChange'>{$o['option_name']}</button>";
                     $isFirst= false;
-                }else if($o['state']==='缺貨下架'){
+                }else if($o['status']==='缺貨下架'){
                     echo "<button type='button' class='btn py-0 px-1 mx-1' data-action='itemChange' disabled>{$o['option_name']}</button>";
                 }
             }
@@ -190,7 +190,7 @@ HTML;
         $testImg= ASSETS_BASE_PATH.'img/test.jpg';
         foreach($items as $oid=>['pid'=>$pid,'quantity'=>$quantity]){
             echo "<div class='col cartItem position-relative' data-id='{$pid}'>
-                <button type='button' class='btn-close' data-action='delItem'></button>
+                <button type='button' class='btn-close me-2' data-action='delItem'></button>
                     <a href='".BASE_URL."/single_product/$pid' class='card mb-3 h-100'>";
             echo <<<HTML
                         <article class="row g-0 h-100">
@@ -223,9 +223,9 @@ HTML;
                                                 <ul class="dropdown-menu" aria-labelledby="cartItem{$oid}">
 HTML;
                 foreach($optGroup[$pid] as $id=>$info){
-                    if($info['state']==='上架中'){
+                    if($info['status']==='上架中'){
                         echo "<li class='dropdown-item fs-5 ". (($id==$oid)?' active':''). "' data-id='$id' data-img='{$optImgs[$id]}' data-action='cartOptChange'>{$info['option_name']}</li>";
-                    }else if($info['state']==='缺貨下架'){
+                    }else if($info['status']==='缺貨下架'){
                         echo "<li class='dropdown-item fs-5 disabled' data-action='cartOptChange'>{$info['option_name']}</li>";
                     }
                 }                                                    
@@ -282,4 +282,34 @@ HTML;
 HTML;
         }
     }
+
+    //頁籤
+    function showPage($pageLink){
+        echo "<nav class='my-3 w-100' aria-label='Page navigation'>
+                <ul class='pagination pagination-md justify-content-center'>";
+        foreach($pageLink as $p){
+            switch($p['type']){
+                case 'page':
+                    $isActive= ($p['active']?' active':'');
+                    $isAble= ($p['active']?' disabled':'');
+                    echo "<li class='page-item$isActive'>
+                            <button type='button' class='page-link' data-action='pageChange' data-goal={$p['value']}$isAble>{$p['value']}</button>
+                            </li>";
+                    break;
+                case 'control':
+                    $goal= (isset($p['value'])?"data-goal='{$p['value']}'":'');
+                    echo "<li class='page-item'>
+                            <button type='button' class='page-link' data-action='pageChange' $goal aria-label='{$p['action']}'>
+                            <span aria-hidden='true'>{$p['view']}</span>
+                            </button>
+                        </li>";
+                    break;
+                default:
+            }        
+        }
+        echo "</ul>
+            </nav>";
+        
+    }
+
 ?>

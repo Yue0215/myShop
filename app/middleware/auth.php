@@ -9,7 +9,7 @@
         Session::clear();
     }
     function checkAuth(){
-        if(Session::get('state')===true){
+        if(Session::get('status')===true){
             //超過登入時效 或 管理者1小時/會員12小時內沒有任何動作即登出
             if(Session::get('timeout')<=time() || ((Session::get('role')==='member' && time()-Session::get('last_activity')>43200) || (Session::get('role')==='manager' && time()-Session::get('last_activity')>3600))){ 
                 logout();

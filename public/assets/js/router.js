@@ -3,6 +3,7 @@ import * as Cart from "./cart.js";
 import * as Product from "./product.js";
 import * as Auth from "./auth.js";
 import * as Member from "./member.js";
+import * as Manager from "./manager.js";
 
 //導覽列點擊事件路由
 export function clickInNav(target){
@@ -16,7 +17,7 @@ export function clickInNav(target){
             Cart.clickCart();
             break;
         case "navMember":
-            Auth.checkState("member");
+            Auth.checkStatus("member");
         default:
     }
 }
@@ -40,7 +41,7 @@ function clickInCart(action, target){
             Cart.delItem(target);
             break;
         case "checkOut":
-            Auth.checkState("bill_list");
+            Auth.checkStatus("bill_list");
             break;
         default:
     }
@@ -50,6 +51,7 @@ function clickInCart(action, target){
 async function clickInProduct(action, target){
     switch(action){
         case "saveItem":
+            console.log('收藏!');
             Product.saveItem(target);
             break;
         case "plus":
@@ -82,7 +84,7 @@ async function clickInProduct(action, target){
 async function clickInAuth(action, target){
     switch(action){
         case "togglePwd":
-            Auth.togglePwdState(target);
+            Auth.togglePwdStatus(target);
             break;
         case "login":
             Auth.loginSubmit(target.closest("form"));
@@ -98,14 +100,14 @@ async function clickInAuth(action, target){
 }
 
 async function clickInMember(action, target){
-    Auth.checkState(); //檢查登入時效
+    Auth.checkStatus(); //檢查登入時效
     switch(action){
         case "logout":
             localStorage.clear();
             Member.logout();
             break;
-        case "editInfo":
-            Member.editInfo(target);
+        case "editPersonalInfo":
+            Member.editPersonalInfo(target);
             break;
         case "submitEdit":
             Member.submitEdit(target);
@@ -126,7 +128,16 @@ async function clickInMember(action, target){
 
     }
 }
+async function clickInManager(action, target){
+    // Auth.checkStatus(); //檢查登入時效
+    switch(action){
+        case "delAccount":
+            Manager.delAccount(target.closest('form'));
+            break;
+        default:
 
+    }
+}
 
 //非導覽列點擊事件路由
 export async function clickAction(action, target){
@@ -135,7 +146,7 @@ export async function clickAction(action, target){
         case "cart":
             clickInCart(action, target);
             break;
-        case "index":
+        case "home":
         case "products":
         case "single_product":
             await clickInProduct(action, target);
@@ -145,6 +156,9 @@ export async function clickAction(action, target){
             break;
         case "member":
             await clickInMember(action, target);
+            break;
+        case "manager":
+            await clickInManager(action, target);
             break;
         default:
 

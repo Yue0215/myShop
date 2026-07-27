@@ -18,19 +18,19 @@
         }
         //帳號資訊檢查
         private function loginCheck($account,$pwd){
-            if($account===ROOT_ACCOUNT && $pwd===ROOT_PASSWORD){
-                return ['state'=>true, 'role'=>'manager'];
+            if($account===MANAGER_ACCOUNT && $pwd===MANAGER_PASSWORD){
+                return ['status'=>true, 'role'=>'manager'];
             }else{
                 $info= $this->member->getInfoByName(['id','account','password','user_id','saved_item','cart_item','cart_price'],$account);
                 if(count($info)<1){
-                    return ['state'=>false,'type'=>'notExists'];
+                    return ['status'=>false,'type'=>'notExists'];
                 }else if(count($info)>1){
-                    return ['state'=>false,'type'=>'exception'];
+                    return ['status'=>false,'type'=>'exception'];
                 }
                 if(password_verify($pwd,$info[0]['password'])){
-                    return ['state'=>true,'role'=>'member','info'=>['user_id'=>$info[0]['id'], 'saved_item'=>$info[0]['saved_item'], 'cart_item'=>$info[0]['cart_item'], 'cart_price'=>$info[0]['cart_price']]];
+                    return ['status'=>true,'role'=>'member','info'=>['user_id'=>$info[0]['id'], 'saved_item'=>$info[0]['saved_item'], 'cart_item'=>$info[0]['cart_item'], 'cart_price'=>$info[0]['cart_price']]];
                 }else{
-                    return ['state'=>false,'type'=>'wrongPwd'];
+                    return ['status'=>false,'type'=>'wrongPwd'];
                 }
             }
         }
@@ -54,7 +54,7 @@
                 Session::set('totalPrice', $cartPrice);
             }
             session_regenerate_id(true);
-            Session::set('state',true);
+            Session::set('status',true);
             Session::set('role','member');
             Session::set('user_id',(int)$info['user_id']);
             Session::set('last_activity',time());
@@ -91,9 +91,9 @@
 
         public function login($param){
             $result= $this->loginCheck($param['account'],$param['password']);
-            if($result['state']){
+            if($result['status']){
                 if($result['role']==='manager'){
-                    Session::set('state',true);
+                    Session::set('status',true);
                     Session::set('role','manager');
                     Session::set('user_id',0);
                     Session::set('last_activity',time());
@@ -108,7 +108,7 @@
         public function register($param){
             if(count($this->member->getInfoByName(['account'],$param['account']))>0){
                 header('Content-Type: application/json');
-                echo json_encode(['state'=>false,'type'=>'exists']);
+                echo json_encode(['status'=>false,'type'=>'exists']);
             }else{
                 $info= []; //account, password, phone, mail, birthday, saved_item, cart_item, cart_price
                 $col= ['account','password','phone','mail','birthday'];
@@ -125,25 +125,25 @@
                 if($this->member->create($info)===1){
                     $this->syncInfo(['user_id'=>( $this->member->getInfoByName(['id'],$param['account']) )], isNew:true);
                     header('Content-Type: application/json');
-                    echo json_encode(['state'=>true]);
+                    echo json_encode(['status'=>true]);
                 }else{
                     header('Content-Type: application/json');
-                    echo json_encode(['state'=>false,'type'=>'fail']);
+                    echo json_encode(['status'=>false,'type'=>'fail']);
                 }
             }
         }
         public function logout(){
             logout();
             header('Content-Type: application/json');
-            echo json_encode(['state'=>true]);
+            echo json_encode(['status'=>true]);
         }
         public function check(){
             if(checkAuth()===true){
                 header('Content-Type: application/json');
-                echo json_encode(['state'=>true]);
+                echo json_encode(['status'=>true]);
             }else{
                 header('Content-Type: application/json');
-                echo json_encode(['state'=>false]);
+                echo json_encode(['status'=>false]);
             }
         }
     }

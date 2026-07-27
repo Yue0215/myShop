@@ -2,11 +2,19 @@
     
     const BASE_URL= 'http://localhost/myShop';
     const ASSETS_BASE_PATH= BASE_URL.'/public/assets/';
-    const WEB_NEED_AUTH_PAGE= ['member','bill_list'];
-    const WEB_PAGE= ['index','news','cart','auth','products','single_product'];
-    const ITEM_CLASS= ['全部商品', '烘焙用粉', '烘焙用糖', '乳製品', '巧克力', '其他烘焙原料', '食品添加劑','烘焙工具','烘焙模具','包裝材料'];
-    const ROOT_ACCOUNT='root';
-    const ROOT_PASSWORD='root123456';
+
+    const MANAGER_ACCOUNT='root';
+    const MANAGER_PASSWORD='root123456';
     const MANAGER_AUTH_LIMIT_TIME= 60*60*24; //管理者絕對過期時間(24hr)
     const CLIENT_AUTH_LIMIT_TIME= 60*60*24*3; //會員絕對過期時間(3day)
+
+    // const WEB_PAGE= ['index','news','cart','auth','products','single_product','member','bill_list'];
+
+    const ITEM_CLASS= ['全部商品', '烘焙用粉', '烘焙用糖', '乳製品', '巧克力', '其他烘焙原料', '食品添加劑','烘焙工具','烘焙模具','包裝材料'];
+    
+    const PRODUCTS_SORT_BY= ['time'=>'時間-較新上市','priceLth'=>'價格-從低到高','priceHtl'=>'價格-從高到低'];
+    const PAGE_LINK_WINDOW= 1;
+
+    const MEMBER_INFO= ['ID'=>'id','帳號狀態'=>'status','頭貼'=>'img','帳號'=>'account','生日'=>'bir','聯絡號碼'=>'phone','信箱'=>'mail','聯絡地址'=>'address','建立時間'=>'created_time'];
+    
 ?>

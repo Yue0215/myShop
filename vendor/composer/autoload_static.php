@@ -18,6 +18,7 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
         ),
         'M' =>
         array (
+            'Model\\ViewData\\' => 15,
             'Model\\' => 6,
         ),
         'H' =>
@@ -40,6 +41,10 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
         'Support\\' =>
         array (
             0 => __DIR__ . '/../..' . '/app/support',
+        ),
+        'Model\\ViewData\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/model/viewData',
         ),
         'Model\\' =>
         array (
