@@ -1,0 +1,682 @@
+:root {
+  --primaryColor: #543c26;
+  --secondaryColor: #ebe1d6;
+}
+*{
+  box-sizing: border-box;
+}
+body {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main{
+  flex-grow: 1;
+}
+img {
+  object-fit: cover;
+  object-position: center;
+  display: inline-block;
+}
+.priText {
+  color: var(--primaryColor);
+}
+.secText {
+  color: var(--secondaryColor);
+}
+.priBack {
+  background-color: var(--primaryColor);
+}
+.secBack {
+  background-color: var(--secondaryColor);
+}
+.hide {
+  display: none;
+}
+.titleAnimation {
+  background-color: var(--secondaryColor);
+  width: 0.1rem;
+  height: 0.6rem;
+  transition: transform 1s ease 0.5s;
+}
+
+/*覆蓋bootstrap5設定*/
+/*按鈕*/
+.btn {
+  border: none;
+}
+.btn-primary {
+  --bs-btn-bg: var(--primaryColor);
+  --bs-btn-border-color:: var(--primaryColor);
+  --bs-btn-hover-bg: color-mix(in srgb ,var(--primaryColor) 90%, white 10%);
+  --bs-btn-hover-border-color: color-mix(in srgb ,var(--primaryColor) 90%, white 10%);
+  --bs-btn-active-bg: color-mix(in srgb ,var(--primaryColor) 90%, black 10%);
+  --bs-btn-active-border-color: color-mix(in srgb ,var(--primaryColor) 90%, black 10%);
+  --bs-btn-disabled-bg:  var(--primaryColor);
+  --bs-btn-disabled-border-color:  var(--primaryColor);
+}
+.btn-secondary {
+  --bs-btn-color: var(--primaryColor);
+  --bs-btn-bg: var(--secondaryColor);
+  --bs-btn-border-color: var(--secondaryColor);
+  --bs-btn-hover-color: color-mix(in srgb ,var(--primaryColor) 90%, black 10%);
+  --bs-btn-hover-bg: color-mix(in srgb ,var(--secondaryColor) 90%, black 10%);
+  --bs-btn-hover-border-color: color-mix(in srgb ,var(--secondaryColor) 90%, black 10%);
+  --bs-btn-active-color: color-mix(in srgb ,var(--primaryColor) 85%, black 15%);
+  --bs-btn-active-bg: color-mix(in srgb ,var(--secondaryColor) 85%, black 15%);
+  --bs-btn-active-border-color: color-mix(in srgb ,var(--secondaryColor) 85%, black 15%);
+  --bs-btn-disabled-color: var(--primaryColor);
+  --bs-btn-disabled-bg: var(--secondaryColor);
+  --bs-btn-disabled-border-color: var(--secondaryColor);
+}
+.navbar-toggler:hover {
+  background-color: color-mix(in srgb, var(--primaryColor) 95%, white 5%);
+}
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 var(--primaryColor);
+}
+.navbar-toggler:active {
+  background-color: color-mix(in srgb, var(--primaryColor) 95%, black 5%);
+}
+
+/* .btn-check:focus + .btn, .btn:focus {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
+}
+.btn-check:focus + .btn-primary, .btn-primary:focus {
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+  box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
+} */
+/* .btn-check:checked + .btn-primary, .btn-check:active + .btn-primary, .btn-primary:active, .btn-primary.active, .show > .btn-primary.dropdown-toggle {
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+} */
+/* .btn-check:checked + .btn, :not(.btn-check) + .btn:active, .btn:first-child:active, .btn.active, .btn.show {
+  color: var(--secondaryColor);
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+}
+.btn-check:checked + .btn-primary:focus, .btn-check:active + .btn-primary:focus, .btn-primary:active:focus, .btn-primary.active:focus, .show > .btn-primary.dropdown-toggle:focus {
+  box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
+} */
+.form-control:focus {
+  color: var(--primaryColor);
+  background-color: #fff;
+  border: none;
+  box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
+}
+
+/*超連結*/
+a {
+  color: var(--primaryColor);
+  text-decoration: none;
+}
+a:hover {
+  --bs-link-color-rgb: var(--primaryColor);
+}
+
+/*互動視窗*/
+.modal-backdrop.show {
+  opacity: 0.7;
+}
+.item~.modal .modal-content {
+  flex-direction: row;
+}
+.btn-close {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  --bs-btn-close-focus-shadow: none;
+  z-index: 1;
+}
+
+/*下拉選單*/
+ .navbar .dropdown-menu[data-bs-popper] {
+  margin-top: 0.6em;
+}
+.dropdown-item {
+  color: var(--primaryColor);
+}
+.dropdown-item:hover, .dropdown-item:focus {
+  color: color-mix(in srgb, var(--primaryColor) 90%, black 5%);
+  background-color: var(--secondaryColor);
+}
+.dropdown-item:active {
+  background-color: var(--secondaryColor);
+}
+.itemOption .dropdown-toggle::after{
+  content: none;
+}
+
+/*表單按鈕*/
+.form-check-input:focus {
+  border-color: var(--primaryColor);
+  box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
+}
+.form-check-input:checked {
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+}
+/* .form-check-input[type=checkbox]:indeterminate {
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+} */
+
+/*頁籤*/
+.nav-link {
+  color: var(--primaryColor);
+}
+.nav-link:hover, .nav-link:focus {
+  color: var(--primaryColor);
+}
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link {
+  color: var(--primaryColor);
+}
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  background-color: var(--primaryColor);
+}
+.page-link {
+  color: var(--primaryColor);
+}
+.page-link:hover {
+  color: var(--secondaryColor);
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+}
+.page-link:focus {
+  color: var(--secondaryColor);
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+  box-shadow: none;
+}
+.page-item.active .page-link {
+  color: var(--primaryColor);
+  background-color: var(--secondaryColor);
+  border-color: var(--secondaryColor);
+}
+
+/*表格*/
+table {
+  caption-side: top;
+}
+caption {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  color: var(--primaryColor);
+  text-align: center;
+}
+
+/*回到頂端*/
+/* .toTop{
+  bottom: 2rem;
+  right: 3rem;
+}
+.bi-chevron-up.toTop{
+  bottom: 2.5rem;
+  right: 3.6rem;
+} */
+
+/*頁面遮罩*/
+#pageMask{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  z-index: 1090;
+}
+/*導覽列*/
+.logoImg {
+  width: 8rem;
+}
+.navbar {
+  background-color: var(--primaryColor);
+  z-index: 1080;
+}
+#service li button:hover {
+  color: var(--secondaryColor);
+}
+.hoverIcon,.hoverRect {
+  transition: transform 0.3s;
+}
+.hoverIcon:hover {
+  filter: brightness(1.2);
+  transform: scale(1.3);
+}
+.hoverRect:hover {
+  filter: brightness(1.2);
+  transform: scale(1.1);
+}
+#menuBtn:hover {
+  filter: brightness(1.2);
+}
+#menuBtn:focus {
+  box-shadow: none;
+}
+.navbar .dropdown {
+  transition: transform 0.3s;
+}
+.navbar .dropdown:hover {
+  transform: scale(1.1);
+}
+#cartNum svg{
+  top: 0.3rem;
+  right: 0.5rem;
+}
+#cartNum data{
+  font-size: small;
+  font-weight: bold;
+  top: 0.2rem;
+  right: 0.8rem;
+}
+#popSearch .modal-content {
+  border: none;
+  color: var(--secondaryColor);
+  background-color: rgba(0,0,0,0);
+}
+#popSearch .modal-content input {
+  width: 15em;
+  font-size: 20px;
+  color: var(--primaryColor);
+}
+#popSearch button[type=reset] {
+  left: 18em;
+}
+#resetBtn:focus {
+  box-shadow: none;
+}
+#resetBtn:hover {
+  filter: brightness(0.8);
+}
+.topSpace {
+  margin-top: 150px;
+}
+
+/*麵包屑*/
+.breadcrumb-item a{
+  text-decoration: underline;
+}
+.breadcrumb-item.active {
+  font-weight: bold;
+  color: #999;
+}
+
+/*幻燈片*/
+#carousel .carousel-item img{
+  aspect-ratio: 16/9;
+  height: 500px;
+  margin: 0 auto;
+}
+
+/*最新消息、商品滑鼠懸停效果*/
+.news,.item {
+  transition: transform 0.5s;
+}
+.news:hover,.item:hover {
+  transform: scale(1.02);
+  box-shadow: 0.1em 0.1em 0.5em 0.5em #eee;
+  transition: transform 0.5s;
+}
+
+/*最新消息*/
+.showError {
+  font-size: 24px;
+  text-align: center;
+}
+.news {
+  height: 10rem;
+}
+.news img{
+  aspect-ratio: 10/7;
+}
+.news .card-text {
+  color: black;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow:hidden;
+}
+.titleAnimation.newsTitle.active {
+  transform: scaleX(110);
+  transform-origin: left;
+}
+.hashtag {
+  font-size: 18px;
+  background-color: var(--secondaryColor);
+  color: var(--primaryColor);
+  border-radius: 0.5em;
+  opacity: 0.8;
+  filter: brightness(0.95);
+}
+time{
+  font-size: small;
+}
+
+
+/*商品*/
+
+/*限制視窗商品照大小*/
+@media screen and (max-width: 992px) {
+  .itemInfo .col-12.col-lg-4 {
+    max-height: 50%;
+  }
+}
+.item [id^='itemCarousel'][id$='_1'] img{
+  aspect-ratio: 8/9;
+}
+
+@keyframes saveItem{
+  0%,100%{
+    transform: scale(1);
+  }
+  90%{
+    transform: scale(1.5);
+  }
+}
+#home [data-action=saveItem],#products [data-action=saveItem] {
+  cursor: pointer;
+  transition: transform 0.5s;
+}
+#home [data-action=saveItem]:hover,#products [data-action=saveItem]:hover {
+  filter: brightness(0.9);
+  transform: scale(1.2);
+}
+#home [data-action=saveItem].active,#products [data-action=saveItem].active {
+  animation: saveItem 0.6s ease-in-out;
+}
+.window.itemInfo {
+  z-index: 1081;
+}
+@media screen and (min-width: 992px) {
+  .itemInfo .modal-dialog img {
+    width: 100%;
+  }
+}
+.cart {
+  border: 0.2rem solid transparent;
+}
+/*加入購物車視窗*/
+/*根據螢幕限制加入購物車視窗*/
+@media screen and (min-width: 992px) {
+  .itemInfo .modal-dialog {
+    min-width: 70vh;
+    max-width: 100vh;
+  }
+}
+[data-action=plus]:focus,[data-action=minus]:focus {
+  box-shadow: none;
+}
+[data-action=addCart] {
+  overflow: hidden;
+  width: 8rem;
+}
+.cartAnimation {
+  transform: translateX(-7rem);
+}
+.cartAnimation:not(.hide) {
+  display: block;
+}
+.itemOption button:focus {
+  box-shadow: none;
+}
+.itemOption .active {
+  background-color: color-mix(in srgb, var(--primaryColor) 70%, gray 30%);
+  color: var(--secondaryColor);
+}
+.itemOption button:disabled::after {
+  content: "(缺貨)";
+  font-weight: bold;
+}
+.dropdown-item.filter:hover, .dropdown-item.filter:active {
+  background-color: #fff;
+  color: var(--primaryColor);
+}
+
+/*購物車頁面*/
+.titleAnimation.cartTitle.active {
+  transform: scaleX(100);
+  transform-origin: left;
+}
+.cartItem img{
+  aspect-ratio: 1/1;
+}
+.cartItem .itemQuantity{
+  column-gap: clamp(0.2rem,2vw,1rem);
+}
+#checkOut {
+  bottom: 3rem;
+  right: 2rem;
+  z-index: 2;
+}
+select {
+  appearance: none;
+}
+option:hover {
+  background-color: transparent;
+  filter: brightness(0.8);
+}
+.dropdown-menu.show {
+  z-index: 1081;
+}
+.dropdown-item.disabled {
+  color:#aaa;
+}
+.dropdown-item.disabled::after {
+  content: "(缺貨)";
+  font-weight: bold;
+}
+.optName{
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow:hidden;
+}
+.cartItem {
+  transition: clip-path 1s ease 0.2s, opacity 1s ease 0.2s;
+}
+.cartItem.del {
+  clip-path: inset(0% 100% 0% 0%) !important;
+  opacity: 0.5;
+}
+
+/*商品組頁*/
+#title::before,#title::after {
+  content: " ꕤ ";
+}
+.classSet.active a {
+  color: var(--secondaryColor);
+  background-color: color-mix(in srgb, var(--primaryColor) 80%, gray 20%);
+  border: none;
+}
+.classSet:not(.active) a {
+  color: var(--primaryColor);
+}
+.classSet:not(.active) a:hover {
+  /* --bs-list-group-action-hover-bg: var(--secondaryColor); */
+  background-color: var(--secondaryColor);
+}
+.classSet.active,.products .dropdown-toggle::after {
+  border: none;
+}
+.products .dropdown-toggle:focus {
+  box-shadow: none;
+}
+[data-action=filterProducts]:focus,[data-action=filterProducts]:active {
+  background-color: var(--secondaryColor);
+}
+/*商品介紹頁*/
+[data-bs-target="#productsSearchCollapse"]:focus,[data-bs-target="#productsSearchCollapse"]:active {
+  box-shadow: none;
+}
+#productsSearch {
+  width: 12rem;
+}
+.detailImg {
+  aspect-ratio: 15/16;
+}
+.thumbnail button:focus,.thumbnail button:active {
+  box-shadow: none;
+}
+.thumbnail button.active {
+  outline:#ddd solid 0.2rem;
+}
+.thumbnail img {
+  width: 5rem;
+  aspect-ratio: 1/1;
+}
+/*加入購物車按鈕大小*/
+@media screen and (max-width: 576px) {
+  #single_product [data-action=addCart]{
+    width: 100%;
+  }
+}
+.infoDesc {
+  display: grid;
+  grid-template-rows: repeat(auto-fill,fit-content(1.5em));
+  grid-template-columns: 1fr 3fr;
+  row-gap: 0.7em;
+  column-gap: 0;
+}
+.desTitle {
+  grid-column: 1;
+}
+.desContent {
+  grid-column: 2;
+}
+
+/*註冊/登入頁面*/
+.navImg {
+  width: 5rem;
+}
+.nav-link.inputType {
+  color: var(--primaryColor);
+  background-color: var(--secondaryColor);
+  opacity: 0.7;
+}
+.nav-link.inputType.active {
+  color: var(--secondaryColor);
+  background-color: var(--primaryColor);
+  opacity: 1;
+}
+.nav-link[data-bs-target="#loginTab"] {
+  border-radius: 0.25rem 0 0 0.25rem;
+}
+.nav-link[data-bs-target="#registerTab"] {
+  border-radius: 0 0.25rem 0.25rem 0;
+}
+.togglePwd {
+  top: 0%;
+  right: 1%;
+}
+.showPwd:focus,.hidePwd:focus {
+  box-shadow: none;
+}
+#registerForm label:has(+input:required)::after,#registerForm label:has(+div input:required)::after {
+  color:red;
+  content: " *";
+  font-size: 18px;
+}
+.wrong {
+  border: 0.15em solid tomato;
+}
+.prompt {
+  color: tomato;
+}
+
+/*會員頁*/
+#memberImg {
+  aspect-ratio: 1/1;
+  width: 100%;
+}
+@media screen and (max-width: 992px){
+  #memberImg {
+    width: min(50%,20rem);
+  }
+}
+#member input:read-only:focus,#member textarea:read-only:focus {
+  outline: 0;
+}
+#info label {
+  text-wrap: balance;
+  margin: 0;
+}
+#info p {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+#info ol {
+  list-style-position: inside;
+}
+#savedItem img {
+  aspect-ratio: 1/1;
+}
+.addAddress,.addAddress:hover {
+  border: 2px dashed #ced4da;
+}
+.addAddress:hover {
+  background-color: #eee;
+}
+.addressItem {
+  clip-path: inset(0% 0% 0% 0%);
+  transition: clip-path 1s ease 0.2s, opacity 1s ease 0.2s;
+}
+.addressItem.del {
+  clip-path: inset(0% 100% 0% 0%);
+}
+textarea[name='address[]'] {
+  padding-right: 2em;
+}
+.savedItem {
+  transition: opacity 1s ease 0.2s;
+}
+.savedItem.del {
+  opacity: 0.1;
+}
+
+/*管理者頁*/
+.titleAnimation.managerTitle.active {
+  transform: scaleX(110);
+  transform-origin: left;
+}
+/* .memberInfo {
+  border-color: rgb(25, 135, 84);
+}
+.memberInfo.suspended {
+  border-color: rgb(220, 53, 69);
+} */
+.memberInfo:hover .infoBack,.editItem:hover .editItemBack {
+  /* background-color: #503c32; */
+  visibility:visible !important;
+}
+.memberInfo .infoBack {
+  left:0px ;
+  top:0px ;
+  background-color:rgba(40,40,40,0.8) ;
+  visibility:hidden ;
+}
+.memberInfo .infoBack button {
+  width: 25%;
+  height: 25%;
+}
+.memberInfo .infoBack button:first-child {
+  background-color:#0a9a05;
+}
+.memberInfo .infoBack button:nth-child(2) {
+  background-color:#b6003b;
+}
+.memberInfo img.round-circle {
+  aspect-ratio:1/1;
+}
+.memberInfo .card-body>p {
+  word-break:break-all;
+}
+[id^='infoDetail'], [id^='delAccount'] {
+  z-index: 1090;
+}
+[id^='infoDetail'] img {
+  width:7rem;
+}

@@ -46,7 +46,11 @@
                 
                 $cartRecord= (!empty($info['cart_item'])? json_decode($info['cart_item'],true) : []);
                 $cartNew= (!empty(Session::get('cartItems'))? Session::get('cartItems') : []);
-                [$cart,$cartPrice]= $this->sortCart((array_merge($cartRecord,$cartNew)));
+                if(!empty($cartRecord)){
+                    [$cart,$cartPrice]= $this->sortCart((array_merge($cartRecord,$cartNew)));
+                }else{
+                    $cart= [];
+                }
 
                 Cookie::set('savedItems', $saved, time()+60*60*24*30, path:'/', httponly:true);
                 Session::set('updateTime', time());
@@ -123,7 +127,8 @@
                 }
                 $info= array_merge($info,['saved_item'=>Cookie::get('savedItems'), 'cart_item'=>Session::get('cartItems'), 'cart_price'=>(Session::get('cart_price')??0)]);            
                 if($this->member->create($info)===1){
-                    $this->syncInfo(['user_id'=>( $this->member->getInfoByName(['id'],$param['account']) )], isNew:true);
+                    $this->syncInfo(['user_id'=>( $this->member->getInfoByName(['id'],$param['account']) )[0]['id']], isNew:true);
+                    // var_dump($this->member->getInfoByName(['id'],$param['account'])[0]['id']);
                     header('Content-Type: application/json');
                     echo json_encode(['status'=>true]);
                 }else{

@@ -5,18 +5,39 @@
     function items($data){
         if(empty($data)) return;
         extract($data);
+        // var_dump($data);
         foreach($pItems as $p){
-            $pid= Util::escape($p['id']);
-            $name= Util::escape($p['name']);
-            $imgs= array_filter($imgInDB,fn($i)=> $i['product_id']==$pid ); //屬於同一商品的商品照
-            $imgOpt= array_column($imgs,'product_option_id'); //具有商品照的商品選項ID陣列
-            $imgNum= count($imgs);
-            $optionInfo= array_filter($infoInDB,fn($i)=> $i['product_id']==$pid ); //屬於同一商品的商品資訊
-            $optNum= count($optionInfo);
-            $optionPrice= array_column($optionInfo,'price');
-            $priceRange= (min($optionPrice)===max($optionPrice))?
+            // var_dump($p);
+            if(is_array($p)){
+                $pid= Util::escape($p[0]['id']);
+                $name= Util::escape($p[0]['name']);
+                $optNum= count($p);
+                $imgs= array_column($p,'path','sort_order'); //屬於同一商品的商品照
+                ksort($imgs);
+                $imgs= array_values($imgs);
+                $imgNum= count($imgs);
+                $imgOpt= array_column($p,'option_id'); //具有商品照的商品選項ID陣列
+                $optionPrice= array_column($p,'price');
+                $priceRange= (min($optionPrice)===max($optionPrice))?
                 "<p>TWD ". min($optionPrice) ."</p>" : 
                 "<p>TWD ". min($optionPrice).' - '.max($optionPrice) ."</p>";
+            }else{
+                $pid= Util::escape($p['id']);
+                $name= Util::escape($p['name']);
+                $optNum= 1;
+                $priceRange= "<p>TWD {$p['price']}</p>" ;
+            }
+            // $pid= Util::escape($id);
+            // $name= Util::escape($p['name']);
+            // $imgs= array_filter($pItems,fn($i)=> $i['id']==$p['id'] ); //屬於同一商品的商品照
+            // $imgOpt= array_column($imgs,'product_option_id'); //具有商品照的商品選項ID陣列
+            // $imgNum= count($imgs);
+            // $optionInfo= array_filter($pItems,fn($i)=> $i['id']==$p['id'] ); //屬於同一商品的商品資訊
+            // $optNum= count($optionInfo);
+            // $optionPrice= array_column($optionInfo,'price');
+            // $priceRange= (min($optionPrice)===max($optionPrice))?
+            //     "<p>TWD ". min($optionPrice) ."</p>" : 
+            //     "<p>TWD ". min($optionPrice).' - '.max($optionPrice) ."</p>";
             //商品是否收藏
             $saved= in_array($pid,$savedItems);
             $status= ($saved? ' saved' : '');
@@ -31,7 +52,7 @@ HTML;
             $isFirst= true;
             foreach($imgs as $img){
                 echo "<figure class='carousel-item p-1 h-100". ($isFirst?' active':'') ."'>
-                        <img src='".ASSETS_BASE_PATH."{$img['path']}' class='d-block w-100' alt='{$name}商品照'>
+                        <img src='".ASSETS_BASE_PATH."{$img}' class='d-block w-100' alt='{$name}商品照'>
                     </figure>";
                 $isFirst= false;
             }
@@ -89,7 +110,7 @@ HTML;
             $isFirst= true;
             foreach($imgs as $img){
                 echo "<figure class='carousel-item h-100 w-100 text-center". ($isFirst?' active':'') ."'>
-                        <img src='".ASSETS_BASE_PATH."{$img['path']}' class='d-block h-100 m-auto' alt='{$name}商品照'>
+                        <img src='".ASSETS_BASE_PATH."{$img}' class='d-block h-100 m-auto' alt='{$name}商品照'>
                     </figure>";
                 $isFirst= false;
             }
@@ -117,7 +138,7 @@ HTML;
             //商品選項切換鍵
             $isFirst= true;
             $img= 0;
-            foreach($optionInfo as $o){
+            foreach($p as $o){
                 $s= array_search($o['id'],$imgOpt); //若此商品選項有商品照則更新 否則跟前一選項相同
                 if($s!==false){
                     $img= $s;
@@ -134,7 +155,7 @@ HTML;
                     <div class='d-flex justify-content-between align-items-center my-lg-3 priceAndQuantity'>";
             //商品選項價格
             $isFirst= true;
-            foreach($optionInfo as $o){
+            foreach($p as $o){
                 echo "<data class='fs-5 price".((!$isFirst)?' hide':'')."' value='{$o['price']}' data-id='{$o['id']}' data-max='{$o['stock']}'>TWD {$o['price']}</data>";
                 $isFirst= false;
             }

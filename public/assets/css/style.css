@@ -137,14 +137,14 @@ a:hover {
  .navbar .dropdown-menu[data-bs-popper] {
   margin-top: 0.6em;
 }
-.navbar .dropdown-item, .itemOption .dropdown-item {
+.dropdown-item {
   color: var(--primaryColor);
 }
-.navbar .dropdown-item:hover, .navbar .dropdown-item:focus, .itemOption .dropdown-item:hover:not(.active), .itemOption .dropdown-item:focus {
+.dropdown-item:hover, .dropdown-item:focus {
   color: color-mix(in srgb, var(--primaryColor) 90%, black 5%);
   background-color: var(--secondaryColor);
 }
-.navbar .dropdown-item.active, .navbar .dropdown-item:active {
+.dropdown-item:active {
   background-color: var(--secondaryColor);
 }
 .itemOption .dropdown-toggle::after{
@@ -432,6 +432,10 @@ time{
   content: "(缺貨)";
   font-weight: bold;
 }
+.dropdown-item.filter:hover, .dropdown-item.filter:active {
+  background-color: #fff;
+  color: var(--primaryColor);
+}
 
 /*購物車頁面*/
 .titleAnimation.cartTitle.active {
@@ -486,6 +490,7 @@ option:hover {
 .classSet.active a {
   color: var(--secondaryColor);
   background-color: color-mix(in srgb, var(--primaryColor) 80%, gray 20%);
+  border: none;
 }
 .classSet:not(.active) a {
   color: var(--primaryColor);
@@ -506,6 +511,9 @@ option:hover {
 /*商品介紹頁*/
 [data-bs-target="#productsSearchCollapse"]:focus,[data-bs-target="#productsSearchCollapse"]:active {
   box-shadow: none;
+}
+#productsSearch {
+  width: 12rem;
 }
 .detailImg {
   aspect-ratio: 15/16;
@@ -606,8 +614,11 @@ option:hover {
 #savedItem img {
   aspect-ratio: 1/1;
 }
-.addAddress {
+.addAddress,.addAddress:hover {
   border: 2px dashed #ced4da;
+}
+.addAddress:hover {
+  background-color: #eee;
 }
 .addressItem {
   clip-path: inset(0% 0% 0% 0%);
@@ -631,30 +642,36 @@ textarea[name='address[]'] {
   transform: scaleX(110);
   transform-origin: left;
 }
-.info:hover .infoBack,.editItem:hover .editItemBack {
+/* .memberInfo {
+  border-color: rgb(25, 135, 84);
+}
+.memberInfo.suspended {
+  border-color: rgb(220, 53, 69);
+} */
+.memberInfo:hover .infoBack,.editItem:hover .editItemBack {
   /* background-color: #503c32; */
   visibility:visible !important;
 }
-.info .infoBack {
+.memberInfo .infoBack {
   left:0px ;
   top:0px ;
   background-color:rgba(40,40,40,0.8) ;
   visibility:hidden ;
 }
-.info .infoBack button {
+.memberInfo .infoBack button {
   width: 25%;
   height: 25%;
 }
-.info .infoBack button:first-child {
+.memberInfo .infoBack button:first-child {
   background-color:#0a9a05;
 }
-.info .infoBack button:nth-child(2) {
+.memberInfo .infoBack button:nth-child(2) {
   background-color:#b6003b;
 }
-.info img.round-circle {
+.memberInfo img.round-circle {
   aspect-ratio:1/1;
 }
-.info .card-body>p {
+.memberInfo .card-body>p {
   word-break:break-all;
 }
 [id^='infoDetail'], [id^='delAccount'] {
@@ -663,4 +680,3 @@ textarea[name='address[]'] {
 [id^='infoDetail'] img {
   width:7rem;
 }
-

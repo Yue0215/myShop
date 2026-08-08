@@ -66,7 +66,7 @@ export function prompt(target,content){
 }
 //輸入欄位檢查
 export function inputCheck(inputs){
-    let pwd= "", validity= false;
+    let pwd= '', validity= true;
     inputs.forEach((i)=>{
         if(i.validity.valueMissing){
             prompt(i,"此為必填項");
@@ -79,7 +79,6 @@ export function inputCheck(inputs){
             validity= false;
         }else{
             prompt(i,"");
-            validity= true;
         }
         if(i.name=="password") pwd= i.value;
     });
@@ -109,7 +108,7 @@ export async function loginSubmit(loginForm){
             if(response.status===true){
                 await Util.delay(200);
                 Swal.fire({
-                    title: "Login Successful!",
+                    title: "登入成功!",
                     icon: "success",
                     showConfirmButton: false,
                     timer: 1500
@@ -138,7 +137,7 @@ export async function loginSubmit(loginForm){
             }
         } 
     }catch(e){
-        console.log(e.message);
+        console.log(e.stack);
         Util.error();
     }
 }
@@ -162,7 +161,13 @@ export async function registerSubmit(registerForm){
             // const response= await request.text();
             // console.log(response);
             if(response.status===true){
-                window.location.href= "/myShop/member";
+                Swal.fire({
+                    title: "註冊成功!",
+                    icon: "success",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                window.setTimeout(()=>{ window.location.href= "/myShop/member"; },1500);
             }else{
                 switch(response.type){
                     //存在此帳號
@@ -178,6 +183,8 @@ export async function registerSubmit(registerForm){
             }
         } 
     }catch(e){
+        console.log(e.stack);
+
         Util.error();
     }
 }

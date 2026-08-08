@@ -1,0 +1,37 @@
+<?php
+    namespace Models;
+
+    use Support\Util;
+    use Core\Database;
+    require_once 'ProductEnum.php';
+
+
+    class ProductOption{
+        private int $id;
+        private string $name;
+        private Status $status;
+        private string $size;
+        private string $ingredient;
+        private int $price;
+        private int $stock;
+        private \DateTime $launchTime;
+        private array $imgs;
+
+
+        public function __construct($data){
+            $this->id= $data['id'];
+            $this->name= $data['name'];
+            $this->status= $data['status'];
+            $this->size= $data['size'];
+            $this->ingredient= $data['ingredient'];
+            $this->price= $data['price'];
+            $this->stock= $data['stock'];
+            $this->launchTime= $data['launchTime'];
+            $this->imgs= $data['imgs'];
+        }
+
+        public function editAttribute(){
+
+        }
+    }
+?>

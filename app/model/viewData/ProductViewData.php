@@ -44,8 +44,11 @@
             $nowPages[$page]= true;
         }
 
-        public static function classPoducts(Product $products,$class,$page=1){
-            $pItems= $products->getItemsByClass(['id','name'],[$class],sort:'id',offset:($page-1)*20,limit:20);
+        public static function classPoducts(Product $products,$class,$page=1,$sort=null,$stb=true){
+            $sort?:'id';
+            $stb= $stb??true;
+            $page= (int)$page;
+            $pItems= $products->getItemsByClass(['id','name'],[$class],sort:$sort,stb:$stb,offset:($page-1)*20,limit:20);
             $pInfo= findItemsInfo($products,$pItems);
             $total= ceil(count($products->getItemsByClass(['id'],[$class]))/20);
             $pageLink= self::calculatePage($page,$total);
@@ -53,7 +56,9 @@
             return array_merge(['title'=>$class,'pItems'=>$pItems,'savedItems'=>$savedItems,'pageLink'=>$pageLink],$pInfo);
         }
 
-        public static function relevantPoducts(Product $products,$item,$page=1){
+        public static function relevantPoducts(Product $products,$item,$page=1,$sort=null){
+            $sort?:'id';    
+            $page= (int)$page;
             $relevantProduct= $products->getItemsByIds(['name','class'],[$item])[0];
             $class= '全部商品';
             if(str_contains($relevantProduct['class'],',')){
@@ -63,19 +68,21 @@
                 if(in_array($relevantProduct['class'],ITEM_CLASS)) $class= $relevantProduct['class'];
             }
             $total= ceil(count($products->getItemsByClass(['id','name'],[$class]))/20);
-            $pItems= array_filter($products->getItemsByClass(['id','name'],[$class],sort:'id',offset:($page-1)*20,limit:20), fn($i)=>$i['id']!=$item);
+            $pItems= array_filter($products->getItemsByClass(['id','name'],[$class],sort:$sort,offset:($page-1)*20,limit:20), fn($i)=>$i['id']!=$item);
             $pInfo= findItemsInfo($products,$pItems);
             $savedItems= Cookie::get('savedItems')??[];
             $pageLink= self::calculatePage($page,$total);
             return array_merge(['title'=>"{$relevantProduct['name']}相關商品",'pItems'=>$pItems,'savedItems'=>$savedItems,'pageLink'=>$pageLink],$pInfo);
         }
-        public static function searchPoducts(Product $products,$search,$page=1){
-            $pItems= $products->getItemsByNameSearch(['id','name'],$search,sort:'id',offset:($page-1)*20,limit:20);
+        public static function searchPoducts(Product $products,$search,$page=1,$sort=null){
+            $sort?:'id';
+            $page= (int)$page;
+            $pItems= $products->getItemsByNameSearch(['id','name'],$search,sort:$sort,offset:($page-1)*20,limit:20);
             $total= ceil(count($products->getItemsByNameSearch(['id'],$search))/20);
             $pInfo= findItemsInfo($products,$pItems);
             $savedItems= Cookie::get('savedItems')??[];
             $pageLink= self::calculatePage($page,$total);
-            return array_merge(['title'=>"搜尋商品:$search",'search'=>$search,'pItems'=>$pItems,'savedItems'=>$savedItems,'pageLink'=>$pageLink],$pInfo);
+            return array_merge(['title'=>"搜尋商品: $search",'search'=>$search,'pItems'=>$pItems,'savedItems'=>$savedItems,'pageLink'=>$pageLink],$pInfo);
         }
 
 

@@ -6,6 +6,7 @@
     use Controller\Action\SaveActionController;
     use Controller\Action\ProductActionController;
     use Controller\Action\ManagerActionController;
+    use Controller\Action\MemberActionController;
 
     use Controller\Page\HomePageController;
     use Controller\Page\AuthPageController;
@@ -37,8 +38,9 @@
         'auth' => AuthActionController::class,
         'cart' => CartActionController::class,
         'save' => SaveActionController::class,
-        'pageChange' => ProductActionController::class,
+        'products' => ProductActionController::class,
         'manager' => ManagerActionController::class,
+        'member' => MemberActionController::class,
         // 'itemFilter' => ItemSortActionController::class,
     ];
 

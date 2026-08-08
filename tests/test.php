@@ -23,12 +23,19 @@
 
 
 <?php
+  define('BASE_PATH', dirname(__DIR__)); //目前專案所處資料夾絕對路徑
+  require_once BASE_PATH."/vendor/autoload.php";
   use Http\Cookie;
   use Http\Session;
   use Core\Database;
-  use Model\Member;
-  define('BASE_PATH', dirname(__DIR__)); //目前專案所處資料夾絕對路徑
-  require_once BASE_PATH."/vendor/autoload.php";
+  use Models\Product;
+  use Repository\ProductRepository;
+  use Fukuball\Jieba\Jieba;
+  use Fukuball\Jieba\Finalseg;
+  Jieba::init();
+  Finalseg::init();
+  
+  
   const PAGELINKWINDOW= 2;
   session_start();
   function infoReset(){
@@ -39,6 +46,14 @@
     Session::clear();
   }
   // infoReset();
+
+  $productRepository= new ProductRepository(new Database());
+  // $product= $productRepository->getListByConditions(['status'=>'上架中','category'=>'烘焙用粉','priceRange'=>[100,500],'sort'=>'priceLth']);
+  $product= $productRepository->getListByPrice();
+  var_dump($product);
+  // $arr= ['arrItem1'];
+  // echo implode(', ',$arr);
+
   
 ?>
   <button class="btn">btn</button>
@@ -47,9 +62,12 @@
   <button type="button" class="btn-close" aria-label="Close"></button>
 
 <!--JS-->
-    <script src="<?=BASE_URL?>assets/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="<?=BASE_URL?>assets/js/main.js"></script>
-    <script src="<?=BASE_URL?>assets/js/sweetalert2.all.min.js"></script>
+  <script>
+    // localStorage.clear();
+  </script>
+  <script src="<?=BASE_URL?>assets/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="<?=BASE_URL?>assets/js/main.js"></script>
+  <script src="<?=BASE_URL?>assets/js/sweetalert2.all.min.js"></script>
     
 </body>
 

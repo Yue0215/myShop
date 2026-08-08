@@ -41,16 +41,16 @@
                     <section class="tab-pane show active" id="memberInfo" role="tabpanel">
                         <form name="info" id="info" class="px-3 py-4 border border-2 rounded-3">
                             <?php 
-                                foreach(['account'=>'姓名','birthday'=>'生日','phone'=>'連絡電話','mail'=>'信箱'] as $c=>$n){
+                                foreach(['account'=>'帳號','birthday'=>'生日','phone'=>'連絡電話','mail'=>'信箱'] as $c=>$n){
                                     $value= (empty(${$c})?'no information':${$c});
                                     echo <<<HTML
                                             <div class="row g-0 my-2 py-1 justify-content-center">
                                                 <label for=$c class="col-12 col-sm-3 form-label fs-4 fw-bold priText">$n</label>
                                                 <div class="col-12 col-sm-8 showField">    
-                                                    <p class="form-control-plaintext ms-2 fs-5">$value</p>
+                                                    <p class="form-control-plaintext ms-2 fs-5 memberInfoValue">$value</p>
                                                 </div>
                                                 <div class="col-12 col-sm-8 inputField hide">
-                                                    <input type="text" class="form-control fs-5" id="account" name="account" value=$value autocomplete="username" required>
+                                                    <input type="text" class="form-control fs-5" id="$c" name="$c" value=$value autocomplete="username" required>
                                                     <div class="text-end prompt"></div>
                                                 </div>
                                             </div>
@@ -88,15 +88,15 @@ HTML;
                                             foreach($address as $a){
                                                 // echo "<textarea class='col-8 form-control-plaintext fs-5 border-bottom border-2' name='address[]'>$a</textarea>";
                                                 echo "<div class='position-relative addressItem'>
-                                                        <textarea type='address' class='form-control mb-2 fs-5' name='address[]'>$a</textarea>
+                                                        <textarea type='address' class='form-control mb-2 fs-5' name='address[]' id='address'>$a</textarea>
                                                         <button type='button' class='btn-close position-absolute top-50 end-0 translate-middle' data-action='delAddress'></button>
                                                     </div>";
                                             }
                                         }else{
-                                            echo "<textarea class='col-8 form-control fs-5' id='address'>no information</textarea>";
+                                            echo "<textarea class='col-8 form-control fs-5' name='address[]' id='address'>no information</textarea>";
                                         }
                                     ?>
-                                    <div class="position-relative">
+                                    <div class="position-relative mt-2">
                                         <button type="button" class="btn w-100 h-100 addAddress" data-action="addAddress">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
                                             <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
@@ -104,28 +104,32 @@ HTML;
                                         </button>
                                     </div>
                                     <template id="newAddressTemplate">
-                                        <div class="input-group mb-3 position-relative newAddress">
-                                            <button class="btn btn-outline-secondary dropdown-toggle fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false">高雄市</button>
-                                            <ul class="dropdown-menu">
-                                                <li><button type="button" class="dropdown-item">Action</button></li>
-                                                <li><button type="button" class="dropdown-item">Another action</button></li>
-                                                <li><button type="button" class="dropdown-item">Something else here</button></li>
-                                            </ul>
-                                            <button class="btn btn-outline-secondary dropdown-toggle fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false">鳳山區</button>
-                                            <ul class="dropdown-menu">
-                                                <li><button type="button" class="dropdown-item">Action</button></li>
-                                                <li><button type="button" class="dropdown-item">Another action</button></li>
-                                                <li><button type="button" class="dropdown-item">Something else here</button></li>
-                                            </ul>
-                                            <button type='button' class='btn-close position-absolute top-50 end-0 translate-middle' data-action=''></button>
-                                            <input type="text" class="form-control" aria-label="Text input with dropdown button">
+                                        <div class='position-relative addressItem'>
+                                            <textarea type='address' class='form-control mb-2 fs-5' name='address[]'></textarea>
+                                            <button type='button' class='btn-close position-absolute top-50 end-0 translate-middle' data-action='delAddress'></button>
                                         </div>
                                     </template>
+                                    <div class="input-group mb-3 position-relative newAddress hide">
+                                        <button class="btn btn-outline-secondary dropdown-toggle fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false">高雄市</button>
+                                        <ul class="dropdown-menu">
+                                            <li><button type="button" class="dropdown-item">Action</button></li>
+                                            <li><button type="button" class="dropdown-item">Another action</button></li>
+                                            <li><button type="button" class="dropdown-item">Something else here</button></li>
+                                        </ul>
+                                        <button class="btn btn-outline-secondary dropdown-toggle fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false">鳳山區</button>
+                                        <ul class="dropdown-menu">
+                                            <li><button type="button" class="dropdown-item">Action</button></li>
+                                            <li><button type="button" class="dropdown-item">Another action</button></li>
+                                            <li><button type="button" class="dropdown-item">Something else here</button></li>
+                                        </ul>
+                                        <button type='button' class='btn-close position-absolute top-50 end-0 translate-middle' data-action=''></button>
+                                        <input type="text" class="form-control" aria-label="Text input with dropdown button">
+                                    </div>
                                 </div>
                             </div>
                             <!--修改密碼-->
                             <div class="my-2 py-1 pe-sm-3 w-100 text-end inputField hide">
-                                <button type="button" class="btn priText secBack fs-5 fw-bold" data-bs-toggle="modal" data-bs-target="#staticBackdrop">修改密碼</button>
+                                <button type="button" class="btn btn-secondary fs-5 fw-bold" data-bs-toggle="modal" data-bs-target="#staticBackdrop">修改密碼</button>
                             </div>
                             <div class="col-12 text-center pt-3">
                                 <div id="editOpt" class="w-100 text-end hide">
@@ -141,24 +145,28 @@ HTML;
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <p class="modal-title fw-bold fs-4" id="staticBackdropLabel">身分驗證</p>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        <button type="button" class="btn-close m-2" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body">
-                                        <form id="resetPwd">
+                                        <form id="changePassword">
                                             <div class="row g-0 my-3 align-items-center inputField">
-                                                <label for="pastPwd" class="col-5 fs-5">請輸入舊密碼: </label>
+                                                <label for="oldPwd" class="col-5 fs-5">請輸入舊密碼: </label>
                                                 <div class="col-7 position-relative">
-                                                    <input type="text" class="form-control fs-5" name="pastPwd" id="pastPwd" autofocus>
+                                                    <input type="text" class="form-control fs-5" name="oldPwd" id="oldPwd" autofocus required>
+                                                    <div class="text-end prompt"></div>
                                                 </div>
                                             </div>
-                                            <div class="row g-0 my-3 align-items-center">
-                                                <label for="pastPwd" class="col-5 fs-5">請輸入新密碼: </label>
+                                            <div class="row g-0 my-3 align-items-center inputField">
+                                                <label for="newPwd" class="col-5 fs-5">請輸入新密碼: </label>
                                                 <div class="col-7">
-                                                    <input type="text" class="form-control fs-5" name="newPwd" id="newPwd" autofocus>
+                                                    <input type="text" class="form-control fs-5" name="newPwd" id="newPwd" autofocus required minlength="8" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).*$">
+                                                    
+                                                    <div class="text-end prompt"></div>
                                                 </div>
+                                                <div class="initialilg text-end text-muted mt-1 ps-1">至少8位(須含數字、英文大小寫字母各一)</div>
                                             </div>
                                             <div class="mt-4 w-100 text-center">
-                                                <button type="submit" class="btn btn-primary mx-auto">更改密碼</button>
+                                                <button type="submit" class="btn btn-primary mx-auto" data-action="changePassword">更改密碼</button>
                                             </div>
                                         </form>
                                     </div>

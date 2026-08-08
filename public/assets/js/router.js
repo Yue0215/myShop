@@ -7,17 +7,17 @@ import * as Manager from "./manager.js";
 
 //導覽列點擊事件路由
 export function clickInNav(target){
-    let action="";
+    let action='';
     if(target.closest("[data-action]")!=null) action= target.closest("[data-action]").dataset.action;
     switch(action){
-        case "navSearch":
+        case 'navSearch':
             UI.closeNavbar();
             break;
-        case "navCart":
+        case 'navCart':
             Cart.clickCart();
             break;
-        case "navMember":
-            Auth.checkStatus("member");
+        case 'navMember':
+            Auth.checkStatus('member');
         default:
     }
 }
@@ -25,23 +25,23 @@ export function clickInNav(target){
 //購物車頁面點擊事件路由
 function clickInCart(action, target){
     switch(action){
-        case "addCart":
+        case 'addCart':
             Cart.clickCart();
             break;
-        case "plus":
+        case 'plus':
             Cart.plusQuantity(target);
             break;
-        case "minus":
+        case 'minus':
             Cart.minusQuantity(target);
             break;
-        case "cartOptChange":
+        case 'cartOptChange':
             Cart.cartOptChange(target);
             break;
-        case "delItem":
+        case 'delItem':
             Cart.delItem(target);
             break;
-        case "checkOut":
-            Auth.checkStatus("bill_list");
+        case 'checkOut':
+            Auth.checkStatus('bill_list');
             break;
         default:
     }
@@ -50,29 +50,32 @@ function clickInCart(action, target){
 //商品點擊事件路由
 async function clickInProduct(action, target){
     switch(action){
-        case "saveItem":
+        case 'saveItem':
             console.log('收藏!');
             Product.saveItem(target);
             break;
-        case "plus":
+        case 'plus':
             Product.plusQuantity(target);
             break;
-        case "minus":
+        case 'minus':
             Product.minusQuantity(target);
             break;
-        case "addCart":
+        case 'addCart':
             await Product.addCart(target);
             break;
-        case "itemChange":
+        case 'itemChange':
             Product.itemChange(target);
             break;
-        case "imgChange":
+        case 'imgChange':
             Product.imgChange(target);
             break;
-        case "filterProducts":
+        case 'sortProducts':
+            Product.sortProducts(target);
+            break;
+        case 'filterProducts':
             Product.filterProducts(target);
             break;
-        case "pageChange":
+        case 'pageChange':
             UI.pageChange(target);
             break;
         default:
@@ -83,16 +86,16 @@ async function clickInProduct(action, target){
 //資料驗證點擊事件路由
 async function clickInAuth(action, target){
     switch(action){
-        case "togglePwd":
+        case 'togglePwd':
             Auth.togglePwdStatus(target);
             break;
-        case "login":
-            Auth.loginSubmit(target.closest("form"));
+        case 'login':
+            Auth.loginSubmit(target.closest('form'));
             break;
-        case "register":
-            Auth.registerSubmit(target.closest("form"));
+        case 'register':
+            Auth.registerSubmit(target.closest('form'));
             break;
-        case "reset":
+        case 'reset':
             Auth.reset();
         default:
 
@@ -102,26 +105,29 @@ async function clickInAuth(action, target){
 async function clickInMember(action, target){
     Auth.checkStatus(); //檢查登入時效
     switch(action){
-        case "logout":
+        case 'logout':
             localStorage.clear();
             Member.logout();
             break;
-        case "editPersonalInfo":
+        case 'editPersonalInfo':
             Member.editPersonalInfo(target);
             break;
-        case "submitEdit":
+        case 'submitEdit':
             Member.submitEdit(target);
             break;
-        case "cancelEdit":
+        case 'cancelEdit':
             Member.cancelEdit(target);
             break;
-        case "addAddress":
+        case 'addAddress':
             Member.addAddress(target);
             break;
-        case "delAddress":
+        case 'delAddress':
             Member.delAddress(target);
             break;
-        case "delSavedItem":
+        case 'changePassword':
+            Member.changePassword(target.closest('form'));
+            break
+        case 'delSavedItem':
             Member.delSavedItem(target);
             break;
         default:
@@ -131,8 +137,12 @@ async function clickInMember(action, target){
 async function clickInManager(action, target){
     // Auth.checkStatus(); //檢查登入時效
     switch(action){
-        case "delAccount":
+        case 'delAccount':
             Manager.delAccount(target.closest('form'));
+            break;
+        case 'suspendMember':
+            console.log('dsafdsa');
+            Manager.suspendMember(target.closest('form'));
             break;
         default:
 
@@ -143,21 +153,21 @@ async function clickInManager(action, target){
 export async function clickAction(action, target){
     const page= document.body.id;
     switch(page){
-        case "cart":
+        case 'cart':
             clickInCart(action, target);
             break;
-        case "home":
-        case "products":
-        case "single_product":
+        case 'home':
+        case 'products':
+        case 'single_product':
             await clickInProduct(action, target);
             break;
-        case "auth":
+        case 'auth':
             await clickInAuth(action, target);
             break;
-        case "member":
+        case 'member':
             await clickInMember(action, target);
             break;
-        case "manager":
+        case 'manager':
             await clickInManager(action, target);
             break;
         default:

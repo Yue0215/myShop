@@ -15,16 +15,33 @@
             $this->member= $member;
             $this->product= $product;
         }
+        private function managerCheck($account,$pwd){
+            if($account===MANAGER_ACCOUNT && $pwd===MANAGER_PASSWORD){
+                return true;
+            }else if($account!==MANAGER_ACCOUNT && $pwd!==MANAGER_PASSWORD){
+                return json_encode(['status'=>false,'type'=>'bothWrong']);
+            }else if($account!==MANAGER_ACCOUNT){
+                return json_encode(['status'=>false,'type'=>'wrongAccount']);
+            }else if($pwd!==MANAGER_PASSWORD){
+                return json_encode(['status'=>false,'type'=>'wrongPwd']);
+            }
+        }
         public function delMember($param){
-            if($param['account']===MANAGER_ACCOUNT && $param['password']===MANAGER_PASSWORD){
+            $check= $this->managerCheck($param['account'],$param['password']);
+            if($check===true){
                 $delete= $this->member->deleteInfoById($param['member']);
                 echo json_encode(['status'=>($delete?true:false)]);
-            }else if($param['account']!==MANAGER_ACCOUNT && $param['password']!==MANAGER_PASSWORD){
-                echo json_encode(['status'=>false,'type'=>'bothWrong']);
-            }else if($param['account']!==MANAGER_ACCOUNT){
-                echo json_encode(['status'=>false,'type'=>'wrongAccount']);
-            }else if($param['password']!==MANAGER_PASSWORD){
-                echo json_encode(['status'=>false,'type'=>'wrongPwd']);
+            }else{
+                echo $check;
+            }
+        }
+        public function suspendMember($param){
+            $check= $this->managerCheck($param['account'],$param['password']);
+            if($check===true){
+                $suspend= $this->member->updateInfoById($param['member'],['status'=>false,'suspend_reason'=>$param['suspendReason']]);
+                echo json_encode(['status'=>($suspend?true:false)]);
+            }else{
+                echo $check;
             }
         }
     }

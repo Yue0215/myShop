@@ -15,12 +15,6 @@
         }
 
         public static function view($page,$data=[],$lite_navbar=false){
-            // $page= 'index';
-            // $db= new Database();
-            // $news= new News($db);
-            // $nItems= $news->getNewsByState(['首頁與專頁顯示']);
-            // $products= new Product($db);
-            // $pItems= $products->getAll(['id','name'], sort:'updated_time', stb:false, limit:12);
             if(!empty($data)) extract($data,EXTR_SKIP);
             ob_start();
             if($lite_navbar){

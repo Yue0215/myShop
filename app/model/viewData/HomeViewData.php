@@ -9,10 +9,17 @@
     class HomeViewData{
         public static function home(News $news,Product $products){
             $nItems= $news->getNewsByStatus(['首頁與專頁顯示']);
-            $pItems= $products->getAll(['id','name'], sort:'updated_time', stb:false, limit:12);
-            $pInfo= findItemsInfo($products,$pItems);
+            $pItems= $products->getAll(['id','name'], sort:'po.launch_time', stb:false, limit:12);
+            $group= [];
+            foreach($pItems as $p){
+                $id= $p['id'];
+                $group[$id][]= $p;
+            }
+            // var_dump($group); 
+            // $pInfo= findItemsInfo($products,$pItems);
             $savedItems= Cookie::get('savedItems')??[];
-            return array_merge(['nItems'=>$nItems,'pItems'=>$pItems,'savedItems'=>$savedItems],$pInfo);
+            // return array_merge(['nItems'=>$nItems,'pItems'=>$pItems,'savedItems'=>$savedItems],$pInfo);
+            return ['nItems'=>$nItems,'pItems'=>array_values($group),'savedItems'=>$savedItems];
         }
     }
 ?>

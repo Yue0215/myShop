@@ -21,14 +21,23 @@
             }
         }
         private function list(){
+            // $class,$page=1,$sort=null,$stb=true
             $page= 'products';
             $pageNum= $_GET['page']??1;
+            $param= [];
+            $pageInfo= ['page','sort'];
+            foreach($pageInfo as $p){
+                if(isset($_GET[$p])) $param[$p]= $_GET[$p];
+            }
             if(!empty($_GET['class'])){
-                $data= ProductViewData::classPoducts($this->products,$_GET['class'],$pageNum);
+                $param['class']= $_GET['class'];
+                $data= ProductViewData::classPoducts($this->products,$param);
             }else if(!empty($_GET['relevant'])){
-                $data= ProductViewData::relevantPoducts($this->products,$_GET['relevant'],$pageNum);
+                $param['relevant']= $_GET['relevant'];
+                $data= ProductViewData::relevantPoducts($this->products,$param);
             }else if(!empty($_GET['search'])){
-                $data= ProductViewData::searchPoducts($this->products,$_GET['search'],$pageNum);
+                $param['search']= $_GET['search'];
+                $data= ProductViewData::searchPoducts($this->products,$param);
             }
             // switch($type){
             //     case 'class':

@@ -10,12 +10,66 @@
     
     class Product{
         private $dblink;
-        private $column= ['id','name','class','deliver','origin','manufacturer','description','created_time','updated_time'];
+        private $column= ['id','name','class','deliver','origin','manufacturer','description','created_time','updated_time','po.launch_time'];
         public function __construct(Database $db){
             $this->dblink= $db;
         }
-        //取得商品組資訊
+
+//         SELECT pm.id,pm.name,pm.search_words,pm.class,pm.deliver,pm.origin,pm.manufacturer,pm.description,po.id AS option_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,pi.path,pi.sort_order
+// FROM product_main AS pm
+// JOIN product_option AS po ON po.product_id=pm.id 
+// JOIN product_img AS pi ON pi.product_option_id=po.id
+
+//取得商品組資訊
         public function getAll($col=[],$sort='',$stb=true,$limit=0){            
+            $sql= '';
+            $param= [];
+            $col= array_filter($col, fn($c)=>in_array($c,$this->column) );
+            $col= array_map(fn($c)=>"pm.$c",$col);
+            if(count($col)>0){
+                $col= implode(',',$col);
+                $sql= "SELECT $col,po.id AS option_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,pi.path,pi.sort_order FROM product_main AS pm 
+                JOIN product_option AS po ON po.product_id=pm.id 
+                JOIN product_img AS pi ON pi.product_option_id=po.id";
+            }else{
+                $sql= 'SELECT pm.*,po.id AS option_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,pi.path,pi.sort_order FROM product_main AS pm
+                JOIN product_option AS po ON po.product_id=pm.id 
+                JOIN product_img AS pi ON pi.product_option_id=po.id';
+            }
+            if(!empty($limit)){
+                $sql.= ' WHERE pm.id IN (
+                        SELECT id
+                        FROM (
+                            SELECT id
+                            FROM product_main
+                            ORDER BY id DESC
+                            LIMIT ?
+                        ) t
+                    )';
+                $param[]= $limit;
+            }
+            
+            if(!empty($sort) && in_array($sort,$this->column)){
+                $sql.= " ORDER BY $sort";
+                if(!$stb){
+                    $sql.= ' DESC';
+                }
+            }else{
+                $sql.= " ORDER BY id";
+            }
+            
+            
+            try{
+                return $this->dblink->select($sql, str_repeat('s',count($param)) ,$param);
+            }catch(Exception $e){
+                Util::record('database',$e->getMessage());
+                return [];
+            }
+        }
+
+
+        //取得商品組資訊
+        public function getAllo($col=[],$sort='',$stb=true,$limit=0){            
             $sql= '';
             $param= [];
             $col= array_filter($col, fn($c)=>in_array($c,$this->column) );
@@ -46,10 +100,10 @@
             }
         }
 
-        public function getItemsByIds($col=[],$id){
+        public function getItemsByIds($col=[],$ids){
             $sql= '';
             $param= [];
-            $placeholder= implode(',',array_fill(0,count($id),'?'));
+            $placeholder= implode(',',array_fill(0,count($ids),'?'));
             $col= array_filter($col, fn($c)=>in_array($c,$this->column) );
             if(count($col)>0){
                 $col= implode(',',$col);
@@ -57,9 +111,9 @@
             }else{
                 $sql= "SELECT * FROM product_main WHERE id IN ($placeholder)";
             }
-            $param= $id;
+            $param= $ids;
             $sql.= " ORDER BY FIELD(id, $placeholder)";
-            $param= array_merge($param,$id);
+            $param= array_merge($param,$ids);
             try{
                 return $this->dblink->select($sql, str_repeat('s',count($param)) ,$param);
             }catch(Exception $e){

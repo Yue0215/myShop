@@ -7,6 +7,8 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Support\\' => array($baseDir . '/app/support'),
+    'Repository\\' => array($baseDir . '/app/repository'),
+    'Models\\' => array($baseDir . '/app/models'),
     'Model\\ViewData\\' => array($baseDir . '/app/model/viewData'),
     'Model\\' => array($baseDir . '/app/model'),
     'Http\\' => array($baseDir . '/app/http'),

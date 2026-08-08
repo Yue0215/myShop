@@ -130,7 +130,9 @@ export async function pageChange(target){
     //     if(now==specify) return;
     //     goal= specify;
     // goal= 
-        const request= await fetch(`/myShop/products?${type}=${value}&page=${goal}&request=pageChange`,{
+        // const url= '/myShop/index'+location.search.replace(/page=\d.+?/,`page=${goal}`)+'&request=products';
+        const request= await fetch(`/myShop/products?${type}=${value}&page=${goal}&request=products`,{
+        // const request= await fetch(url,{
             method: "POST",
             headers:{
                 "Content-Type": "application/json"

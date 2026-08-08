@@ -15,6 +15,8 @@
     const PRODUCTS_SORT_BY= ['time'=>'時間-較新上市','priceLth'=>'價格-從低到高','priceHtl'=>'價格-從高到低'];
     const PAGE_LINK_WINDOW= 1;
 
+    const PRODUCT_IN_DB= ['id','name','search_words','status','class','shipping_type','origin','manufacturer','description'];
+    const PRODUCT_OPTION_IN_DB= ['id','product_id','option_name','status','size','ingredient','price','stock','launch_time'];
     const MEMBER_INFO= ['ID'=>'id','帳號狀態'=>'status','頭貼'=>'img','帳號'=>'account','生日'=>'bir','聯絡號碼'=>'phone','信箱'=>'mail','聯絡地址'=>'address','建立時間'=>'created_time'];
     
 ?>
