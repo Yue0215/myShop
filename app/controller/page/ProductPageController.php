@@ -4,13 +4,14 @@
     use Core\Database;
     use Support\Util;
     use Model\News;
-    use Model\Product;
+    // use Model\Product;
+    use Repository\ProductRepository;
     use Model\ViewData\ProductViewData;
 
     class ProductPageController{
-        private Product $products;
-        public function __construct(Product $products){
-            $this->products= $products;
+        private ProductRepository $pr;
+        public function __construct(ProductRepository $pr){
+            $this->pr= $pr;
         }
         public function index(){
             $index= $_GET['index']??null;
@@ -59,7 +60,7 @@
         }
         private function single($pid){
             $page= 'single_product';
-            $data= ProductViewData::singleProduct($this->products,$pid);
+            $data= ProductViewData::singleProduct($this->pr,$pid);
             Util::view($page,$data);
         }
         public function cart(){

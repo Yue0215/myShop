@@ -49,7 +49,7 @@ async function syncCart(type,willRedirect,clearStorage){
         }
     }catch(e){
         console.log(e.stack);
-        Util.error();
+        UI.error();
     }
 }
 //同步nowCart

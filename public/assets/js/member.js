@@ -1,3 +1,4 @@
+import * as UI from "./ui.js";
 import * as Util from "./util.js";
 import * as Auth from "./auth.js";
 import * as Product from "./product.js";
@@ -30,7 +31,7 @@ export async function logout(){
                     }
                 } 
             }catch(e){
-                Util.error();
+                UI.error();
             }
         }
     });
@@ -143,7 +144,7 @@ export async function submitEdit(target){
                 //     }
                 // } 
             }catch(e){
-                Util.error();
+                UI.error();
             }
         }
     });
@@ -190,7 +191,7 @@ export async function changePassword(info){
     }catch(e){
         console.log(e.message);
         console.log(e.stack);
-        Util.error();
+        UI.error();
     }
 }
 

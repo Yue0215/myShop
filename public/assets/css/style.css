@@ -16,7 +16,8 @@ main{
   flex-grow: 1;
 }
 img {
-  object-fit: cover;
+  /* object-fit: cover; */
+  object-fit: contain;
   object-position: center;
   display: inline-block;
 }
@@ -309,6 +310,7 @@ caption {
 
 /*幻燈片*/
 #carousel .carousel-item img{
+  object-fit: cover;
   aspect-ratio: 16/9;
   height: 500px;
   margin: 0 auto;
@@ -428,8 +430,8 @@ time{
   background-color: color-mix(in srgb, var(--primaryColor) 70%, gray 30%);
   color: var(--secondaryColor);
 }
-.itemOption button:disabled::after {
-  content: "(缺貨)";
+.itemOption button:disabled:after {
+  content: " (缺貨中)";
   font-weight: bold;
 }
 .dropdown-item.filter:hover, .dropdown-item.filter:active {
@@ -515,7 +517,8 @@ option:hover {
 #productsSearch {
   width: 12rem;
 }
-.detailImg {
+#single_product .carousel-inner {
+/* .detailImg { */
   aspect-ratio: 15/16;
 }
 .thumbnail button:focus,.thumbnail button:active {

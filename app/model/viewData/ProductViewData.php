@@ -3,8 +3,9 @@
 
     use Http\Cookie;
     use Http\Session;
+    use Repository\ProductRepository;
     use Model\Product;
-    require_once 'common.php';
+    // require_once 'common.php';
 
     class ProductViewData{
         private static function calculatePage($goal,$total){
@@ -86,27 +87,11 @@
         }
 
 
-        public static function singleProduct(Product $product,$pid){
-            $info= ($product->getItemsByIds(['name','class','deliver','origin','manufacturer','description'], [$pid]));
-            if(empty($info)){
-                return [];
-            }else{
-                $info= $info[0];
-                $optionInfo= ($product->getOptByPids(['id','option_name','status','size','ingredient','price','stock'],[$pid]));
-                $savedItems= Cookie::get('savedItems')??[];
-                $imgs= $product->getImgByPids(['product_option_id','path'],[$pid]);
-                $relevant= [];
-                if(str_contains($info['class'],',')){
-                    $class= explode(',',$info['class']);
-                    $relevant= $product->getItemsByClass(['id','name'],$class, limit:9);
-                }else{
-                    $relevant= $product->getItemsByClass(['id','name'],[$info['class']], limit:9);
-                }
-                $relevant= array_filter($relevant,fn($i)=>$i['id']!=$pid);
-                if(count($relevant)>8) $relevant= array_slice($relevant,0,8);
-                $pInfo= findItemsInfo($product,$relevant);
-                return array_merge(['pid'=>$pid,'info'=>$info,'optionInfo'=>$optionInfo,'savedItems'=>$savedItems,'imgs'=>$imgs,'relevant'=>$relevant,'pItems'=>$relevant],$pInfo);
-            }
+        public static function singleProduct(ProductRepository $pr,$pid){
+            $product= $pr->getById($pid);
+            $relevantProducts= array_filter($pr->getListByCategory($product->get('categories')),fn($p)=>$p->get('id')!==(int)($pid) );
+            $savedItems= Cookie::get('savedItems')??[];
+            return ['product'=>$product,'relevantProducts'=>$relevantProducts,'savedItems'=>$savedItems];
         }
 
         public static function cart(Product $products){

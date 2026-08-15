@@ -18,9 +18,9 @@
             if(!empty($data)) extract($data,EXTR_SKIP);
             ob_start();
             if($lite_navbar){
-                require_once BASE_PATH.'/resource/view/partial/navbar_lite.php';
+                require_once BASE_PATH.'/resource/view/component/navbar_lite.php';
             }else{
-                require_once BASE_PATH.'/resource/view/partial/navbar.php';
+                require_once BASE_PATH.'/resource/view/component/navbar.php';
             }
             require_once BASE_PATH.'/resource/view/'.$page.'.php';
             $content= ob_get_clean();

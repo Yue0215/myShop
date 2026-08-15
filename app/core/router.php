@@ -15,7 +15,7 @@
 
     preg_match("/\/myShop(\/\w+?)((\/|\?).+?)?$/",$_SERVER['REQUEST_URI'],$matches);
     // echo $_SERVER['REQUEST_URI'];
-    $request= $matches[1];
+    $request= $matches[1]??'';
     // $request= str_replace('/myShop','',$_SERVER['REQUEST_URI']);
     // echo $request;
     // echo $_GET['index']??'null';

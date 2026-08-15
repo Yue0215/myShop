@@ -13,7 +13,7 @@
         private Status $status;
         private array $imgs;
         private array $priceRange;
-        private array $productOption;
+        private array $productOptions;
 
         public function __construct($data){
             $this->id= $data['id'];
@@ -21,11 +21,21 @@
             $this->status= $data['status'];
             $this->priceRange= $data['priceRange'];
             $this->imgs= $data['imgs'];
-            $this->productOption= $data['productOption'];
+            $this->productOptions= $data['productOptions'];
         }
-        public function getAttribute($attr){
-            if(is_array($this->$attr)) return $this->$attr ?? [];
-            return $this->$attr ?: null;
+        public function get($attr){
+            if($this->$attr instanceof \BackedEnum){
+                return $this->$attr->value??'';
+            }else{
+                if(is_array($this->$attr)) return $this->$attr ?? [];
+                return $this->$attr ?: null;
+            }
+        }
+        public function getFirstAvailableOption(){
+            foreach($this->productOptions as $option){
+                if($option->get('stock')>0) return $option->get('id');
+            }
+            return null;
         }
 
         public function editAttribute(){

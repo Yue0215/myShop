@@ -26,13 +26,7 @@ export function currency(amount){
     return formatter.format(amount);
 }
 
-//錯誤提示
-export function error(){
-    Swal.fire({
-        title: "Error",
-        text: "Operation failed. Please try again later.",
-        icon: "error",
-        showConfirmButton: false,
-        timer: 2500
-    });
+//庫存格式
+export function stock(amount){
+    return `庫存數量: ${amount}`;
 }

@@ -1,3 +1,4 @@
+import * as UI from "./ui.js";
 import * as Util from "./util.js";
 
 //切換時清空表單內容
@@ -34,7 +35,7 @@ export async function checkStatus(des=""){
         } 
     }catch(e){
         console.log(e.message);
-        Util.error();
+        UI.error();
     }
 }
 
@@ -138,7 +139,7 @@ export async function loginSubmit(loginForm){
         } 
     }catch(e){
         console.log(e.stack);
-        Util.error();
+        UI.error();
     }
 }
 export async function registerSubmit(registerForm){
@@ -185,6 +186,6 @@ export async function registerSubmit(registerForm){
     }catch(e){
         console.log(e.stack);
 
-        Util.error();
+        UI.error();
     }
 }

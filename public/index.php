@@ -15,10 +15,6 @@
     // 設定訪客資料過期時間
     if(Session::get('timeout')===null) Session::set('timeout',time()+60*60*24*30);
     
-    use Fukuball\Jieba\Jieba;
-    use Fukuball\Jieba\Finalseg;
-    Jieba::init();
-    Finalseg::init();
     require_once BASE_PATH."/app/config/app.php";
     require_once BASE_PATH."/app/core/router.php";
     

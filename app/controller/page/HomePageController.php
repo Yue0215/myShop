@@ -4,19 +4,20 @@
     use Core\Database;
     use Support\Util;
     use Model\News;
-    use Model\Product;
+    use Repository\ProductRepository;
     use Model\ViewData\HomeViewData;
     
     class HomePageController{
         private News $news;
-        private Product $products;
-        public function __construct(News $news, Product $products){
+        private ProductRepository $pr;
+        public function __construct(News $news, ProductRepository $pr){
             $this->news= $news;
-            $this->products= $products;
+            $this->pr= $pr;
         }
         public function index(){
             $page= 'home';
-            $data= HomeViewData::home($this->news,$this->products);
+            // $data= HomeViewData::home($this->news,$this->products);
+            $data= HomeViewData::home($this->pr);
             Util::view($page,$data);
         }
     }

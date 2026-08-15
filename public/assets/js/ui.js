@@ -29,6 +29,17 @@ export function removePageMask(){
     mask.style.cursor= "default";
 }
 
+//錯誤提示
+export function error(){
+    Swal.fire({
+        title: "Error",
+        text: "Operation failed. Please try again later.",
+        icon: "error",
+        showConfirmButton: false,
+        timer: 2500
+    });
+}
+
 //購物車動畫
 export function cartAnimation(cartIcon){
     let lastTime,distance;

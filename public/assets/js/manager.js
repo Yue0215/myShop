@@ -1,3 +1,4 @@
+import * as UI from "./ui.js";
 import * as Util from "./util.js";
 import * as Auth from "./auth.js";
 import * as Product from "./product.js";
@@ -63,7 +64,7 @@ export async function suspendMember(managerInfo){
     }catch(e){
         console.log(e.message);
         console.log(e.stack);
-        Util.error();
+        UI.error();
     }
 }
 
@@ -113,6 +114,6 @@ export async function delAccount(managerInfo){
             }
         }
     }catch(e){
-        Util.error();
+        UI.error();
     }
 }

@@ -19,9 +19,9 @@
 <body id=<?=$page?>>
     <div id="pageMask" class="hide"></div>
     <?php 
-        require_once(BASE_PATH.'/resource/view/partial/template.php');
+        // require_once(BASE_PATH.'/resource/view/partial/template.php');
         echo $content;
-        include_once(BASE_PATH.'/resource/view/partial/footer.php');
+        include_once(BASE_PATH.'/resource/view/component/footer.php');
     ?>
     <!--JS-->
     <script src="<?=ASSETS_BASE_PATH?>js/bootstrap.bundle.min.js"></script>

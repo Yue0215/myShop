@@ -17,7 +17,6 @@
         private \DateTime $launchTime;
         private array $imgs;
 
-
         public function __construct($data){
             $this->id= $data['id'];
             $this->name= $data['name'];
@@ -28,6 +27,19 @@
             $this->stock= $data['stock'];
             $this->launchTime= $data['launchTime'];
             $this->imgs= $data['imgs'];
+        }
+
+        public function get($attr){
+            if($this->$attr instanceof \BackedEnum){
+                return $this->$attr->value??'';
+            }else{
+                if(is_array($this->$attr)) return $this->$attr ?? [];
+                return $this->$attr ?? null;
+            }
+        }
+
+        public function hasImg(){
+            return !empty($this->imgs);
         }
 
         public function editAttribute(){

@@ -3,8 +3,7 @@
 
     use Support\Util;
     use Core\Database;
-    use Fukuball\Jieba\Jieba;
-    use Fukuball\Jieba\Finalseg;
+    use Support\JiebaService;
     use Models\Product;
     use Models\ProductCard;
     use Models\ProductOption;
@@ -15,44 +14,52 @@
         public function __construct(Database $db){
             $this->dblink= $db;
         }
-        private function transToProduct($mainData,$mainImgs,$optData,$optImgs){
-            $productOption= $this->transToProductOption($optData,$optImgs);
-            
-            $data=[
-                'id'=>(int)$mainData['id'],
-                'name'=>$mainData['name'],
-                'searchWords'=>$mainData['search_words']??'',
-                'status'=>\Models\Status::from($mainData['status']),
-                'category'=>\Models\Category::from($mainData['class']),
-                'shippingType'=>\Models\ShippingType::from($mainData['shipping_type']),
-                'origin'=>$mainData['origin']??'',
-                'manufacturer'=>$mainData['manufacturer']??'',
-                'description'=>$mainData['description']??'',
-                'imgs'=>$mainImgs??[],
-                'productOption'=>$productOption
-            ];
-            $product= new Product($data);
-            return $product;
+        private function transToProducts($productData,$optData,$optImgs){
+            $products= [];
+            foreach($productData as $p){
+                $productId= (int)$p['id'];
+                $productOptions= $this->transToProductOption($optData[$productId],$optImgs);
+                $categories= [];
+                foreach(explode(',',$p['category']) as $c){
+                    $categories[]= \Models\Category::from($c);
+                }
+                $data=[
+                    'id'=>$productId,
+                    'name'=>$p['name'],
+                    'searchWords'=>$p['search_words']??'',
+                    'status'=>\Models\Status::from($p['status']),
+                    'categories'=>$categories,
+                    'shippingType'=>\Models\ShippingType::from($p['shipping_type']),
+                    'origin'=>$p['origin']??'',
+                    'manufacturer'=>$p['manufacturer']??'',
+                    'description'=>$p['description']??'',
+                    'imgs'=>array_filter($p['imgs'])??[],
+                    'productOptions'=>$productOptions
+                ];
+                $product= new Product($data);
+                $products[$productId]= $product;
+            }
+            return $products;
         }
         private function transToProductCards($productData,$optData,$optImgs){
             $productCards= [];
             foreach($productData as $p){
                 $priceArray= array_column(array_values($optData[$p['id']]),'price');
-                $productOption= $this->transToProductOption($optData[$p['id']],$optImgs);
+                $productOptions= $this->transToProductOption($optData[$p['id']],$optImgs);
                 $data=[
                     'id'=> (int)$p['id'],
                     'name'=> $p['name'],
                     'status'=> \Models\Status::from($p['status']),
                     'priceRange'=> array_unique([min($priceArray),max($priceArray)]),
-                    'imgs'=> $p['imgs']??[],
-                    'productOption'=> $productOption
+                    'imgs'=> (!empty($p['imgs'])? array_filter($p['imgs']):[]),
+                    'productOptions'=> $productOptions
                 ];
                 $productCards[]= new ProductCard($data);
             }
             return $productCards;
         }
         private function transToProductOption($optData,$optImgs){
-            $productOption= [];
+            $productOptions= [];
             foreach($optData as $o){
                 $data=[
                     'id'=>(int)$o['id'],
@@ -63,37 +70,17 @@
                     'price'=>(int)$o['price'],
                     'stock'=>(int)$o['stock'],
                     'launchTime'=>new \DateTime($o['launch_time']),
-                    'imgs'=>$optImgs[$o['id']]??[]
+                    'imgs'=>(!empty($optImgs[$o['id']])?array_filter($optImgs[$o['id']]):[])
                 ];
-                $productOption[]= new ProductOption($data);
+                $productOptions[]= new ProductOption($data);
             }
-            return $productOption;
-        }
-
-        public function getById($id){
-            $sql= 'SELECT * FROM product_main WHERE id=?';
-            $mainData= $this->dblink->selectOne($sql,'i',$id);
-
-            $sql= 'SELECT path,sort_order FROM product_img WHERE product_id=?';
-            $mainImgs= $this->dblink->selectPlural($sql,'i',$id);
-
-            $sql= 'SELECT * FROM product_option WHERE product_id=?';
-            $optData= $this->dblink->selectPlural($sql,'i',$id);
-            $opt= array_column($optData,'id');
-
-            $placeholder= implode(',',array_fill(0,count($opt),'?'));
-            $sql= "SELECT product_option_id,path,sort_order FROM product_option_img WHERE product_option_id in ($placeholder)";
-            $optImgs= [];
-            foreach($this->dblink->selectPlural($sql,str_repeat('i',count($opt)),$opt) as $imgs){
-                $optImgs[$imgs['product_option_id']][]= ['path'=>$imgs['path'],'order'=>$imgs['sort_order']];
-            }
-            return $this->transToProduct($mainData,$mainImgs,$optData,$optImgs);
+            return $productOptions;
         }
 
         private function groupProductRows($data){
             $productData=[];
             foreach($data as $d){
-                $img= (isset($d['path'])?['path'=>$d['path'],'sort_order'=>$d['sort_order']]:[]);
+                $img= (isset($d['path'])?$d['path']:'');
                 if(isset($productData[$d['id']])){
                     $productData[$d['id']]['imgs'][]= $img;
                 }else{
@@ -103,30 +90,50 @@
             return $productData;
         }
 
+        // [ product_id=>[ option_id=>[] ] ]
         private function groupProductOptionRows($data){
             $optData= [];
             $optImgs= [];
             foreach($data as $d){
                 $option= array_filter($d,fn($k)=>($k!='path'&&$k!='sort_order'),ARRAY_FILTER_USE_KEY);
-                if(isset($optData[$d['product_id']]) && !isset($optData[$d['product_id']][$d['id']])){
-                    $optData[$d['product_id']][$d['id']]= $option;
-                }else{
+                if(!isset($optData[$d['product_id']])){
                     $optData[$d['product_id']]= [$d['id']=>$option];
+                }else if(!isset($optData[$d['product_id']][$d['id']])){
+                    $optData[$d['product_id']][$d['id']]= $option;
                 }
                 if(isset($d['path'])){
-                    $img= ['path'=>$d['path'],'order'=>$d['sort_order']];
                     if(isset($optImgs[$d['id']])){
-                        $optImgs[$d['id']][]= $img; 
+                        $optImgs[$d['id']][]= $d['path']; 
                     }else{
-                        $optImgs[$d['id']]= [ $img ];
+                        $optImgs[$d['id']]= [ $d['path'] ];
                     }
                 }
             }
             return [$optData,$optImgs];
-
         }
 
-        
+        public function getById($id){
+            return $this->getByIds([$id])[$id]??null;
+        }
+
+        public function getByIds($ids){
+            $productNum= count($ids);
+            $placeholder= implode(',',array_fill(0,$productNum,'?'));
+            $sql= "SELECT pm.id,pm.name,pm.search_words,pm.status,pm.category,pm.shipping_type,pm.origin,pm.manufacturer,pm.description,pi.path,pi.sort_order FROM product_main AS pm 
+            LEFT JOIN product_img as pi ON pm.id=pi.product_id WHERE pm.id IN ($placeholder) ORDER BY FIELD(pm.id,$placeholder),pi.sort_order";
+            $result= $this->dblink->selectPlural($sql,str_repeat('i',$productNum*2),array_merge($ids,$ids));
+            
+            if(empty($result)) return [];
+            $productDatas= $this->groupProductRows($result);
+
+            $sql= "SELECT po.id,po.product_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,poi.path,poi.sort_order FROM product_option AS po 
+            LEFT JOIN product_option_img AS poi ON po.id=poi.product_option_id WHERE po.product_id IN ($placeholder) ORDER BY FIELD(po.product_id,$placeholder),poi.sort_order";
+            $result= $this->dblink->selectPlural($sql,str_repeat('i',$productNum*2),array_merge($ids,$ids));
+            [$optData,$optImgs]= $this->groupProductOptionRows($result);
+
+            return $this->transToProducts($productDatas,$optData,$optImgs);
+        }
+
         public function getListByKeyword($keyword,$limit=12){
             return $this->getListByConditions(['keyword'=>$keyword,'limit'=>$limit,'status'=>'上架中']);
         }
@@ -154,13 +161,24 @@
             $type= '';
             $param= [];
             $limit= ['sql'=>'LIMIT 0,?','param'=>20];
-            foreach(['status','category'] as $c){
-                if(isset($condition[$c])){
-                    $whereCond[]= "$c=?";
+            if(isset($condition['status'])){
+                $whereCond[]= 'status=?';
+                $type.= 's';
+                $param[]= $condition['status'];
+            } 
+            if(isset($condition['category'])){
+                if(str_contains($condition['category'],',')){
+                    $categories= explode(',',$condition['category']); 
+                    $num= count($categories);
+                    $whereCond[]= 'category IN ('. implode(',',array_fill(0,$num,'?')) .')';
+                    $type.= str_repeat('s',$num);
+                    $param= array_merge($param,$categories);
+                }else{
+                    $whereCond[]= 'category=?';
                     $type.= 's';
-                    $param[]= $condition[$c];
+                    $param[]= $condition['category'];
                 }
-            }
+            } 
             if(isset($condition['shippingType'])){
                 $whereCond[]= 'shipping_type=?';
                 $type.= 's';
@@ -172,7 +190,7 @@
                     $param[]= "%{$condition['keyword']}%";
                 }else{
                     $whereCond[]= 'MATCH(search_words) AGAINST(?)';
-                    $param[]= implode(' ',Jieba::cutForSearch($condition['keyword']));
+                    $param[]= implode(' ',JiebaService::cutForSearch($condition['keyword']));
                 }
                 $type.= 's';
                 
@@ -231,17 +249,17 @@
                 $type= $query['type'].str_repeat('i',count($productIds)*3).'i';
                 $param= array_merge($query['param'],$productIds,$productIds,[$query['limit']['param']],$productIds);
                                
-                $sql= "SELECT pm.id,pm.name,pm.status,pi.path,pi.sort_order FROM 
+                $sql= "SELECT pm.id,pm.name,pm.status,pi.path FROM 
                 (SELECT id,name,status FROM product_main $where ORDER BY FIELD(id,$placeholder) {$query['limit']['sql']}) AS pm 
-                LEFT JOIN product_img as pi ON pm.id=pi.product_id ORDER BY FIELD(pm.id,$placeholder)";
+                LEFT JOIN product_img as pi ON pm.id=pi.product_id ORDER BY FIELD(pm.id,$placeholder),pi.sort_order";
                 $result= $this->dblink->selectPlural($sql,$type,$param);
             
             }else{
                 $type= $query['type'].'i';
                 $param= array_merge($query['param'],[$query['limit']['param']]);
-                $sql= "SELECT pm.id,pm.name,pm.status,pi.path,pi.sort_order FROM 
+                $sql= "SELECT pm.id,pm.name,pm.status,pi.path FROM 
                 (SELECT id,name,status FROM product_main {$query['whereSql']} {$query['limit']['sql']}) AS pm 
-                LEFT JOIN product_img as pi ON pm.id=pi.product_id";
+                LEFT JOIN product_img as pi ON pm.id=pi.product_id ORDER BY pm.id,pi.sort_order";
                 $result= $this->dblink->selectPlural($sql,$type,$param);
             }
             if(!empty($result)){
@@ -251,8 +269,8 @@
                 $placeholder= implode(',',array_fill(0,count($productIds),'?'));
 
                 // 依商品查詢結果查詢規格並整理
-                $sql= "SELECT po.id,po.product_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,poi.path,poi.sort_order FROM product_option AS po 
-                    LEFT JOIN product_option_img AS poi ON po.id=poi.product_option_id WHERE product_id IN ($placeholder) ORDER BY FIELD(po.product_id,$placeholder)";
+                $sql= "SELECT po.id,po.product_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,poi.path FROM product_option AS po 
+                    LEFT JOIN product_option_img AS poi ON po.id=poi.product_option_id WHERE product_id IN ($placeholder) ORDER BY FIELD(po.product_id,$placeholder),poi.sort_order";
                 $result= $this->dblink->selectPlural($sql,str_repeat('i',count($productIds)*2),array_merge($productIds,$productIds));
                 [$optData,$optImgs]= $this->groupProductOptionRows($result);
 
