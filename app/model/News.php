@@ -21,7 +21,7 @@
             $placeholder= implode(',',array_fill(0,count($status),'?'));
             $sql= "SELECT * FROM news WHERE status IN ($placeholder) ORDER BY updated_time";
             try{
-                return $this->dblink->select($sql, str_repeat('s',count($status)),$status);
+                return $this->dblink->selectPlural($sql, str_repeat('s',count($status)),$status);
             }catch(Exception $e){
                 Util::record('database',$e->getMessage());
                 return [];

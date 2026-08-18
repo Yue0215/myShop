@@ -4,7 +4,6 @@
     use Core\Database;
     use Support\Util;
     use Model\News;
-    // use Model\Product;
     use Repository\ProductRepository;
     use Model\ViewData\ProductViewData;
 
@@ -22,40 +21,43 @@
             }
         }
         private function list(){
-            // $class,$page=1,$sort=null,$stb=true
+            // 顯示篩選: *價格區間, 類別(相關商品), 運送方式, 關鍵字
+            // 排序: *排序(上架時間、價格從高到低、價格從低到高)
+            // ?category= /keyword= /relevant= &shippingType= &sort= &min= &max= &page=
             $page= 'products';
-            $pageNum= $_GET['page']??1;
-            $param= [];
-            $pageInfo= ['page','sort'];
-            foreach($pageInfo as $p){
-                if(isset($_GET[$p])) $param[$p]= $_GET[$p];
+            if(isset($_GET['page']) && (!ctype_digit($_GET['page']) || (int)$_GET['page']<1)){
+                http_response_code(404);
+                Util::view('404',lite_navbar:true);
+                exit;
             }
-            if(!empty($_GET['class'])){
-                $param['class']= $_GET['class'];
-                $data= ProductViewData::classPoducts($this->products,$param);
-            }else if(!empty($_GET['relevant'])){
-                $param['relevant']= $_GET['relevant'];
-                $data= ProductViewData::relevantPoducts($this->products,$param);
-            }else if(!empty($_GET['search'])){
-                $param['search']= $_GET['search'];
-                $data= ProductViewData::searchPoducts($this->products,$param);
+            $pageNum= (int)($_GET['page']??1);
+            $conditions= [];
+            if(isset($_GET['search'])){
+                $conditions['keyword']= $_GET['search'];
+            }else if(isset($_GET['relevant'])){
+                $conditions['explode']= $_GET['relevant'];
+            }else if(isset($_GET['category'])){
+                $conditions['category']= $_GET['category'];
             }
-            // switch($type){
-            //     case 'class':
-            //         ProductViewData::classPoducts($this->products,)
-            //         break;
-            //     case 'search':
-            //         break;
-            //     case 'relevant':
-            //         break;
-            //     case 'priceRange':
-            //         break;
-            //     default:
-            //         ProductViewData::products($this->products);
-            // }
+            if(isset($_GET['shippingType'])){
+                $conditions['shippingType']= $_GET['shippingType'];
+            }
+            if(isset($_GET['min']) || isset($_GET['max'])){
+                $priceRange= [($_GET['min']??0)];
+                if(isset($_GET['max'])) $priceRange[]= $_GET['max'];
+                $conditions['priceRange']= $priceRange;
+            }
+            if(isset($_GET['sort'])){
+                $conditions['sort']= $_GET['sort'];
+            }
+            if($pageNum!=1){
+                $offset= ($pageNum-1)*PRODUCTS_NUMBER_PER_PAGE;
+                $conditions['limit']= [$offset,PRODUCTS_NUMBER_PER_PAGE];
+            }else{
+                $conditions['limit']= PRODUCTS_NUMBER_PER_PAGE;
+            }
 
-
-            // $data= ProductViewData::products($this->products);
+            $data= ProductViewData::products($this->pr,$conditions,$pageNum);
             Util::view($page,$data);
         }
         private function single($pid){

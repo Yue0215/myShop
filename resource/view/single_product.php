@@ -12,7 +12,7 @@
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb mx-2 fs-5">
         <li class="breadcrumb-item"><a href="<?=BASE_URL?>/home">Home</a></li>
-        <li class="breadcrumb-item"><a href="<?=BASE_URL?>/products/class/全部商品">Products</a></li>
+        <li class="breadcrumb-item"><a href="<?=BASE_URL?>/products">Products</a></li>
         <li class="breadcrumb-item active" aria-current="page"><?=$name?></li>
     </ol>
 </nav>
@@ -139,7 +139,7 @@
                             加入購物車
                         </span>
                     </button>
-                    <button type="button" class="btn btn-primary heart{$status} flex-grow-1 ms-1 ms-sm-2 py-1 px-2 d-flex justify-content-center align-items-center text-nowrap fs-5" data-action="saveItem">
+                    <button type="button" class="btn btn-primary heart<?=$status?> flex-grow-1 ms-1 ms-sm-2 py-1 px-2 d-flex justify-content-center align-items-center text-nowrap fs-5" data-action="saveItem">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="<?=$color?>" class="bi bi-heart-fill h-100 me-1" viewBox="0 0 16 16">
                         <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/>
                         </svg>
@@ -167,7 +167,7 @@
                                 <h2 class="card-title fw-bold fs-3 my-3"><?=$name?></h2>
                                 <dl class="list-unstyled my-4 p-2 infoDesc">
                                 <?php
-                                    foreach(['產品類別'=>$product->get('categories'),'配送方式'=>$product->get('shippingType'),'產地'=>$product->get('origin'),'製造商'=>$product->get('manufacturer'),'產品說明'=>$product->get('description')] as $title=>$value){
+                                    foreach(['產品類別'=>$product->get('category'),'配送方式'=>$product->get('shippingType'),'產地'=>$product->get('origin'),'製造商'=>$product->get('manufacturer'),'產品說明'=>$product->get('description')] as $title=>$value){
                                         echo ((!empty($value))?
                                         "<dt class='desTitle fw-bold border-bottom'>$title</dt>
                                         <dd class='desContent border-bottom mb-0'>$value</dd>"

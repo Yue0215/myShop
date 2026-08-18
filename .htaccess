@@ -6,6 +6,9 @@ RewriteBase /myShop/public/
 #商品頁呈現
 # RewriteRule ^products/(\w+?)/?(\d*)$ index.php?filter=$1&page=$2 [L,QSA]
 
+#頁面不存在
+# RewriteRule ^404$ index.php?index=$2 [L,QSA]
+
 #最新消息、商品索引
 RewriteRule ^(\w+?)/(\d+)$ index.php?index=$2 [L,QSA]
 

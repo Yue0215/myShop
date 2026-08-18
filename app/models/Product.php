@@ -35,8 +35,8 @@
             $this->productOptions= $data['productOptions'];
         }
         public function get($attr){
-            if($attr==='categories'){
-                return implode(',',array_map(fn($c)=>$c->value,$this->$attr));
+            if($attr==='category'){
+                return implode(',',array_map(fn($c)=>$c->value,$this->categories));
             }
             if($this->$attr instanceof \BackedEnum){
                 return $this->$attr->value??'';

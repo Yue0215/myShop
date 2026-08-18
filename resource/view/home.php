@@ -89,7 +89,7 @@
                         echo "</div>
                             <div class='row'>
                                 <div class='col-12 text-end p-2'>
-                                    <a href='".BASE_URL."/products/allItems/time' class='btn btn-primary'>看更多
+                                    <a href='".BASE_URL."/products?sort=timeNto' class='btn btn-primary'>看更多
                                         <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor'
                                             class='bi bi-caret-right-fill' viewBox='0 0 16 16' preserveAspectRatio='xMidYMid meet'>
                                             <path

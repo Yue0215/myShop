@@ -99,10 +99,10 @@
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="menuBtn">
                             <?php 
-                                $class= ['全部商品', '烘焙用粉', '烘焙用糖', '乳製品', '巧克力', '其他烘焙原料', '食品添加劑','烘焙工具','烘焙模具','包裝材料'];
-                                foreach($class as $c){
+                                foreach(PRODUCT_CLASS as $c){
+                                    $url= ($c==='全部商品'? BASE_URL.'/products' : BASE_URL."/products?category=$c");
                                     echo "<li class='m-1'>
-                                        <a class='dropdown-item' href='".BASE_URL."/products?class=$c'>$c</a>
+                                        <a class='dropdown-item' href='$url'>$c</a>
                                     </li>";                       
                                 }
                             ?>

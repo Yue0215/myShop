@@ -9,7 +9,7 @@
         }
         public function selectOne($sql,$paramType=null,$param=null){
             $stmt= $this->link->prepare($sql);
-            if(isset($paramType) && isset($param)){
+            if(!empty($paramType) && !empty($param)){
                 if(is_array($param)){
                     $stmt->bind_param($paramType,...$param);
                 }else{

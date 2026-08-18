@@ -51,7 +51,6 @@ function clickInCart(action, target){
 async function clickInProduct(action, target){
     switch(action){
         case 'saveItem':
-            console.log('收藏!');
             Product.saveItem(target);
             break;
         case 'plus':
@@ -69,14 +68,17 @@ async function clickInProduct(action, target){
         case 'imgChange':
             Product.imgChange(target);
             break;
-        case 'sortProducts':
-            Product.sortProducts(target);
-            break;
-        case 'filterProducts':
-            Product.filterProducts(target);
-            break;
         case 'pageChange':
             UI.pageChange(target);
+            break;
+        case 'sortProducts':
+            UI.sortProducts(target);
+            break;
+        case 'filterProducts':
+            UI.filterProducts(target);
+            break;
+        case 'searchReset':
+            UI.searchReset(target);
             break;
         default:
 

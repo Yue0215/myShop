@@ -61,7 +61,7 @@
         $controller->{$route['method']}();
     }else{
         http_response_code(404);
-        Util::view('page_not_found',lite_navbar:true);
+        Util::view('404',lite_navbar:true);
     }
     
     

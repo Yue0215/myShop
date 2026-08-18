@@ -134,41 +134,47 @@
             return $this->transToProducts($productDatas,$optData,$optImgs);
         }
 
-        public function getListByKeyword($keyword,$limit=12){
+        public function getListByKeyword($keyword,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
             return $this->getListByConditions(['keyword'=>$keyword,'limit'=>$limit,'status'=>'上架中']);
         }
         
-        public function getListByCategory($category,$limit=12){
+        public function getListByCategory($category,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
             return $this->getListByConditions(['category'=>$category,'limit'=>$limit,'status'=>'上架中']);
         }
 
-        public function getListByShippingType($shippingType,$limit=12){
+        public function getListByShippingType($shippingType,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
             return $this->getListByConditions(['shippingType'=>$shippingType,'limit'=>$limit,'status'=>'上架中']);            
         }
 
-        public function getListByNewest($limit=12){
-            return $this->getListByConditions(['sort'=>'time','limit'=>$limit,'status'=>'上架中']);            
+        public function getListByNewest($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
+            return $this->getListByConditions(['sort'=>'timeNto','limit'=>$limit,'status'=>'上架中']);            
         }
 
-        public function getListByPrice($limit=12,$asc=false){
+        public function getListByPrice($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE,$asc=false){
             $sort= ($asc?'priceLth':'priceHtl');
             return $this->getListByConditions(['sort'=>$sort,'limit'=>$limit,'status'=>'上架中']);            
         }
-        
-        private function buildProductCondition($condition){
+
+        public function getListByRelevant($id,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
+            $sql= "SELECT category FROM product_main WHERE id=?";
+            $category= $this->dblink->selectOne($sql,'i',$id)['category'];
+            return $this->getListByConditions(['category'=>$category,'explode'=>$id,'limit'=>$limit,'status'=>'上架中']);
+        }
+
+        private function buildProductCondition($conditions){
             $whereCond= [];
             $whereSql= '';
             $type= '';
             $param= [];
-            $limit= ['sql'=>'LIMIT 0,?','param'=>20];
-            if(isset($condition['status'])){
+            // $limit= ['sql'=>'LIMIT 0,?','param'=>20];
+            if(isset($conditions['status'])){
                 $whereCond[]= 'status=?';
                 $type.= 's';
-                $param[]= $condition['status'];
+                $param[]= $conditions['status'];
             } 
-            if(isset($condition['category'])){
-                if(str_contains($condition['category'],',')){
-                    $categories= explode(',',$condition['category']); 
+            if(isset($conditions['category'])){
+                if(str_contains($conditions['category'],',')){
+                    $categories= explode(',',$conditions['category']); 
                     $num= count($categories);
                     $whereCond[]= 'category IN ('. implode(',',array_fill(0,$num,'?')) .')';
                     $type.= str_repeat('s',$num);
@@ -176,47 +182,70 @@
                 }else{
                     $whereCond[]= 'category=?';
                     $type.= 's';
-                    $param[]= $condition['category'];
+                    $param[]= $conditions['category'];
                 }
             } 
-            if(isset($condition['shippingType'])){
+            if(isset($conditions['shippingType'])){
                 $whereCond[]= 'shipping_type=?';
                 $type.= 's';
-                $param[]= $condition['shippingType'];
+                $param[]= $conditions['shippingType'];
             } 
-            if(isset($condition['keyword'])){
-                if(mb_strlen($condition['keyword'],'UTF-8')<3){
+            if(isset($conditions['keyword'])){
+                if(mb_strlen($conditions['keyword'],'UTF-8')<3){
                     $whereCond[]= 'search_words LIKE ?';
-                    $param[]= "%{$condition['keyword']}%";
+                    $param[]= "%{$conditions['keyword']}%";
                 }else{
                     $whereCond[]= 'MATCH(search_words) AGAINST(?)';
-                    $param[]= implode(' ',JiebaService::cutForSearch($condition['keyword']));
+                    $param[]= implode(' ',JiebaService::cutForSearch($conditions['keyword']));
                 }
                 $type.= 's';
-                
             }
-            if(isset($condition['limit'])){
-                $limit['param']= $condition['limit'];
+            if(isset($conditions['explode'])){
+                if(is_array($conditions['explode'])){
+                    $num= count($conditions['explode']);
+                    $placeholder= implode(',',array_fill(0,$num,'?'));
+                    $whereCond[]= "id NOT IN ($placeholder)";
+                    $type.= str_repeat('s',$num);
+                    $param= array_merge($param,$conditions['explode']);
+                }else{
+                    $whereCond[]= 'id!=?';
+                    $type.= 's';
+                    $param[]= $conditions['explode'];
+                }
+            } 
+            if(isset($conditions['limit'])){
+                if(is_array($conditions['limit'])){
+                    $limit= ['sql'=>'LIMIT ?,?','param'=>$conditions['limit']];
+                }else{
+                    $limit= ['sql'=>'LIMIT 0,?','param'=>[$conditions['limit']]];
+                }
+            }else{
+                $limit= ['sql'=>'LIMIT 0,?','param'=>[PRODUCTS_NUMBER_PER_OVERVIEW_PAGE]];
             }
+
             if(!empty($whereCond)) $whereSql= 'WHERE '.implode(' AND ',$whereCond);
             return ['whereSql'=>$whereSql, 'type'=>$type, 'param'=>$param, 'limit'=>$limit];
         }
         
-        private function filterFirstByOption($condition){
+        private function filterFirstByOption($conditions){
             $productIds= [];
             $where= '';
             $type= '';
             $param= [];
-            if(isset($condition['priceRange']) && count($condition['priceRange'])==2){
+            if(isset($conditions['priceRange']) && count($conditions['priceRange'])==2){
                 $where= 'WHERE price>? AND price<?';
                 $type.='ii';
-                $param= [min($condition['priceRange']),max($condition['priceRange'])];
+                $param= [min($conditions['priceRange']),max($conditions['priceRange'])];
+            }else if(isset($conditions['priceRange']) && count($conditions['priceRange'])==1){
+                $where= 'WHERE price>?';
+                $type.='i';
+                $param= [$conditions['priceRange']];
             }
             $column= '';
             $order= '';
-            if(isset($condition['sort'])){
-                switch($condition['sort']){
-                    case 'time':
+            if(isset($conditions['sort'])){
+                switch($conditions['sort']){
+                    case 'timeNto':
                         $column= 'MAX(launch_time)';
                         $order= 'ORDER BY MAX(launch_time) DESC';
                         break;
@@ -237,17 +266,18 @@
         }
 
         // 狀態, *價格區間, 類別, 運送方式, 關鍵字, *排序(上架時間、價格從高到低、價格從低到高), 數量限制
-        public function getListByConditions($condition){
-            $query= $this->buildProductCondition($condition);
+        public function getListByConditions($conditions){
+            $query= $this->buildProductCondition($conditions);
             $result= [];
             
-            if(isset($condition['priceRange']) || isset($condition['sort'])){
-                $productIds= $this->filterFirstByOption($condition);
+            if(isset($conditions['priceRange']) || isset($conditions['sort'])){
+                $productIds= $this->filterFirstByOption($conditions);
                 if(empty($productIds)) return [];
                 $placeholder= implode(',',array_fill(0,count($productIds),'?'));
                 $where= (!empty($query['whereSql'])? "{$query['whereSql']} AND" :'WHERE'). " id IN ($placeholder)";
-                $type= $query['type'].str_repeat('i',count($productIds)*3).'i';
-                $param= array_merge($query['param'],$productIds,$productIds,[$query['limit']['param']],$productIds);
+                $type= $query['type'].str_repeat('i',count($productIds)*3).str_repeat('i',count($query['limit']['param']));
+                // $limitParam= (is_array($query['limit']['param'])?$query['limit']['param']:[$query['limit']['param']]);
+                $param= array_merge($query['param'],$productIds,$productIds,$query['limit']['param'],$productIds);
                                
                 $sql= "SELECT pm.id,pm.name,pm.status,pi.path FROM 
                 (SELECT id,name,status FROM product_main $where ORDER BY FIELD(id,$placeholder) {$query['limit']['sql']}) AS pm 
@@ -255,8 +285,9 @@
                 $result= $this->dblink->selectPlural($sql,$type,$param);
             
             }else{
-                $type= $query['type'].'i';
-                $param= array_merge($query['param'],[$query['limit']['param']]);
+                $type= $query['type'].str_repeat('i',count($query['limit']['param']));
+                // $limitParam= (is_array($query['limit']['param'])?$query['limit']['param']:[$query['limit']['param']]);
+                $param= array_merge($query['param'],$query['limit']['param']);
                 $sql= "SELECT pm.id,pm.name,pm.status,pi.path FROM 
                 (SELECT id,name,status FROM product_main {$query['whereSql']} {$query['limit']['sql']}) AS pm 
                 LEFT JOIN product_img as pi ON pm.id=pi.product_id ORDER BY pm.id,pi.sort_order";
@@ -278,6 +309,28 @@
                 return $this->transToProductCards($productData,$optData,$optImgs);
             }
            return [];
+        }
+        public function countByConditions($conditions){
+            $conditions= array_filter($conditions,fn($k)=>($k!=='sort' && $k!=='limit'),ARRAY_FILTER_USE_KEY);
+            $query= $this->buildProductCondition($conditions);
+            $result= 0;
+            
+            if(isset($conditions['priceRange'])){
+                $productIds= $this->filterFirstByOption($conditions);
+                if(empty($productIds)) return 0;
+                $placeholder= implode(',',array_fill(0,count($productIds),'?'));
+                $where= (!empty($query['whereSql'])? "{$query['whereSql']} AND" :'WHERE'). " id IN ($placeholder)";
+                $type= $query['type'].str_repeat('i',count($productIds));
+                $param= array_merge($query['param'],$productIds);
+                               
+                $sql= "SELECT COUNT(id) AS total FROM product_main $where";
+                $result= $this->dblink->selectOne($sql,$type,$param)['total'];
+            
+            }else{
+                $sql= "SELECT COUNT(id) AS total FROM product_main {$query['whereSql']}";
+                $result= $this->dblink->selectOne($sql,$query['type'],$query['param'])['total'];
+            }
+            return $result;
         }
         public function save($id=null,$product){
             return $success;

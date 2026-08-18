@@ -67,102 +67,76 @@ export function cartAnimation(cartIcon){
     });
 }
 
+//清空搜尋
+export function searchReset(target){
+    target.closest('form').querySelectorAll('input').forEach((i)=>{
+        i.value= '';
+    })
+}
+
+async function fetchAndSelect(url){
+    if(typeof url!=='string') return;
+    try{
+        const request= await fetch(url);
+        if(request.status===404){
+            window.location.href= 'http://localhost/myShop/404';
+            return;
+        }
+        if(request.ok){
+            const response= await request.text();
+            const newHTML= new DOMParser().parseFromString(response,'text/html');
+            document.querySelector("main.container .row").innerHTML= newHTML.querySelector("main.container .row").innerHTML;
+            window.scrollTo(0,0);
+            history.pushState(null,"",url);
+        }
+    }catch(e){
+        console.log(e.stack);
+        error();
+    }
+    
+}
 //商品項頁面切換
 export async function pageChange(target){
     const goal= target.closest("[data-action]").dataset.goal;
-    console.log(goal);
-    if(goal==null){
-        console.log('jump');
+    if(!goal || Number(goal)<1) return;
+    const params= new URLSearchParams(window.location.search);
+    if(goal==1){
+        params.delete('page');
     }else{
-        const productSetTitle= document.getElementById("title").textContent;
-        let type= '';
-        let value= '';
-        if(productSetTitle.includes('搜尋商品')){
-            type= 'search';
-            value= document.getElementById("search").value;
-        }else if(productSetTitle.includes('相關商品')){
-            type= 'relevant';
-            value= document.getElementById("search").value;
-        }else{
-            type= 'class';
-            value= productSetTitle;
-        }
-    
-
-    // const btn= target.closest("[data-action]");
-    // const now= Number(document.querySelector(".page-item.active .page-link").textContent);
-    // if(now==null) return;
-    // const productSetTitle= document.getElementById("title").textContent;
-    // let typeName= '',value= '';
-    // if(productSetTitle.include('搜尋商品')){
-    //     typeName= 'search';
-    //     value= document.getElementById("search").value;
-    // }else if(productSetTitle.include('相關商品')){
-    //     typeName= 'relevant';
-    //     value= document.getElementById("search").value;
-    // }{
-    //     typeName= 'class';
-    //     value= productSetTitle;
-    // }
-    // const container= document.querySelector("main .container");
-    // const max= document.querySelector(".products nav").dataset.max;
-    // let request;
-    // let goal;
-    // if(btn.hasAttribute("aria-label")){
-    //     if(btn.getAttribute("aria-label")=="Previous"){
-    //         if(now<2) return;
-    //         goal= now-1;
-    //         request= await fetch(`/myShop/index?request=productFilter&filter=page&now=${now}&action=previous&max=${max}`,{
-    //             method: "POST",
-    //             headers:{
-    //                 "Content-Type": "application/json"
-    //             },
-    //             body: JSON.stringify({
-    //                 type:typeName,
-    //                 value:value
-    //             })
-    //         });
-    //     }else if(btn.getAttribute("aria-label")=="Next"){
-    //         if(document.querySelector(".page-item.active .page-link").classList.contains("last")) return;
-    //         goal= now+1;
-    //         request= await fetch(`/myShop/index?request=productFilter&filter=page&now=${now}&action=next&max=${max}`,{
-    //             method: "POST",
-    //             headers:{
-    //                 "Content-Type": "application/json"
-    //             },
-    //             body: JSON.stringify({
-    //                 type:typeName,
-    //                 value:value
-    //             })
-    //         });
-    //     }
-    // }else{
-    //     const specify= btn.textContent.replace(/\./g,"").trim();
-    //     if(now==specify) return;
-    //     goal= specify;
-    // goal= 
-        // const url= '/myShop/index'+location.search.replace(/page=\d.+?/,`page=${goal}`)+'&request=products';
-        const request= await fetch(`/myShop/products?${type}=${value}&page=${goal}&request=products`,{
-        // const request= await fetch(url,{
-            method: "POST",
-            headers:{
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                type:'pageChange',
-                // value:value
-            })
-        });
-        
-        if(request.ok){
-            const url= (window.location.href).replace(/\/myShop(.+?)$/,`/myShop/products?${type}=${value}&page=${goal}`);
-            // console.log(window.location.href);
-            history.pushState(null,"",url);
-            const response= await request.text();
-            const container= document.querySelector("main .container .row");
-            container.innerHTML= response;
-            window.scrollTo(0,0);
-            // container.innerHTML= 'response';
-        }
+        params.set('page',goal);
     }
+    
+    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
+    await fetchAndSelect(url);
+}
+//商品排序
+export async function sortProducts(target){
+    const sort= target.closest("[data-action]").dataset.sort;
+    if(!sort) return;
+    const params= new URLSearchParams(window.location.search);
+    params.set('sort',sort);
+    params.delete('page');
+    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
+    await fetchAndSelect(url);
+    
+}
+//商品篩選
+export async function filterProducts(target){
+    const filter= target.closest("[data-action]").dataset.filter;
+    if(!filter) return;
+    const params= new URLSearchParams(window.location.search);
+    switch(filter){
+        case 'priceRange':
+            const form= target.closest('form');
+            const priceRange= new FormData(form);
+            if(priceRange.get('minPrice')=='' && priceRange.get('maxPrice')=='') return;
+            if(priceRange.get('minPrice')!=='') params.set('min',priceRange.get('minPrice'));
+            if(priceRange.get('maxPrice')!=='') params.set('max',priceRange.get('maxPrice'));
+            form.reset();
+            break;
+        default:
+    }
+    params.delete('page');
+    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
+    await fetchAndSelect(url);
 }

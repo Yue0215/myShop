@@ -145,7 +145,7 @@ a:hover {
   color: color-mix(in srgb, var(--primaryColor) 90%, black 5%);
   background-color: var(--secondaryColor);
 }
-.dropdown-item:active {
+.dropdown-item.active, .dropdown-item:active {
   background-color: var(--secondaryColor);
 }
 .itemOption .dropdown-toggle::after{
@@ -199,6 +199,10 @@ a:hover {
   color: var(--primaryColor);
   background-color: var(--secondaryColor);
   border-color: var(--secondaryColor);
+}
+.page-link.disabled, .disabled > .page-link {
+  color: var(--primaryColor);
+  background-color: #fff;
 }
 
 /*表格*/
@@ -289,10 +293,10 @@ caption {
 #popSearch button[type=reset] {
   left: 18em;
 }
-#resetBtn:focus {
+#searchReset:focus {
   box-shadow: none;
 }
-#resetBtn:hover {
+#searchReset:hover {
   filter: brightness(0.8);
 }
 .topSpace {
@@ -380,6 +384,12 @@ time{
     transform: scale(1.5);
   }
 }
+
+.dropdown-item[data-action='sortProducts'].active, .dropdown-item[data-action='sortProducts']:active {
+  background-color: color-mix(in srgb, var(--primaryColor) 70%, gray 30%);
+  color: var(--secondaryColor);
+}
+
 #home [data-action=saveItem],#products [data-action=saveItem] {
   cursor: pointer;
   transition: transform 0.5s;

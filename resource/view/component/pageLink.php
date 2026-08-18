@@ -1,4 +1,4 @@
-<nav class="my-3 w-100" aria-label="Page navigation">
+<nav class="mt-5 mb-3 w-100" aria-label="Page navigation">
     <ul class="pagination pagination-md justify-content-center">
     <?php
     //頁籤
@@ -15,6 +15,13 @@
                     $goal= (isset($p['value'])?"data-goal='{$p['value']}'":'');
                     echo "<li class='page-item'>
                             <button type='button' class='page-link' data-action='pageChange' $goal aria-label='{$p['action']}'>
+                            <span aria-hidden='true'>{$p['view']}</span>
+                            </button>
+                        </li>";
+                    break;
+                case 'show':
+                    echo "<li class='page-item'>
+                            <button type='button' class='page-link disabled' aria-label='morePages'>
                             <span aria-hidden='true'>{$p['view']}</span>
                             </button>
                         </li>";
