@@ -4,7 +4,7 @@
     class Util{
         //字串處理
         public static function escape($str){
-            return nl2br(htmlspecialchars($str, ENT_QUOTES, 'UTF-8'));
+            return htmlspecialchars($str??'', ENT_QUOTES, 'UTF-8');
         }
     
         public static function record($location,$content){
@@ -25,6 +25,12 @@
             require_once BASE_PATH.'/resource/view/'.$page.'.php';
             $content= ob_get_clean();
             require_once BASE_PATH.'/resource/view/layout.php';
+        }
+
+        public static function noPage(){
+            http_response_code(404);
+            self::view('404',lite_navbar:true);
+            exit;
         }
     }
 ?>

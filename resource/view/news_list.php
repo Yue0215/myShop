@@ -15,16 +15,17 @@
     </header>
     <div class="row row-cols-1 row-cols-lg-2 align-items-stretch">
 <?php
-    foreach( $items as $item){
-        $id= Util::escape($item['id']);
-        $title= Util::escape($item['title']);
-        $hashtag= Util::escape($item['hashtag']);
-        $content= Util::escape(explode("\n",$item['content'])[0]);
-        $img= ASSETS_BASE_PATH.Util::escape($item['img_path']);
-        $time= mb_substr(Util::escape($item['updated_time']),0,10);
-        echo "<article class='col d-flex align-items-stretch mb-4'>
-            <a href='".BASE_URL."/news/$id' class='card d-inline-block mb-3 h-100 w-100 news'>";
+    foreach($newsList as $news){
+        $id= $news->get('id');
+        $title= Util::escape($news->get('title'));
+        $hashtag= Util::escape($news->get('hashtag'));
+        $content= Util::escape($news->get('content'));
+        $img= ASSETS_BASE_PATH.Util::escape($news->get('img'));
+        $time= $news->get('launchTime');
+        $newsPath= BASE_URL."/news/$id";
         echo <<<HTML
+        <article class="col d-flex align-items-stretch mb-4">
+            <a href="{$newsPath}" class="card d-inline-block mb-3 h-100 w-100 news">
                 <div class="row h-100">
                     <figure class="col-5 h-100">
                         <img src="{$img}" alt="最新消息" class="img-fluid w-100 h-100 p-1">
@@ -40,7 +41,7 @@
             </a> 
         </article>
 HTML;
-        }
-        echo "</div>";
+    }
 ?>
+    </div>
 </main>

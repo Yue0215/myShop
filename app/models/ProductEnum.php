@@ -1,6 +1,6 @@
 <?php
     namespace Models;
-    enum Status: string{
+    enum productStatus: string{
         case NotYet= '尚未上架';
         case On= '上架中';
         case TemOff= '臨時下架';

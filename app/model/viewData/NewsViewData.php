@@ -1,21 +1,16 @@
 <?php
     namespace Model\ViewData;
 
-    use Model\News;
-    
+    use Repository\NewsRepository;
     class NewsViewData{
-        public static function newsList(News $news){
-            $items= $news->getNewsByStatus(['專頁顯示','首頁與專頁顯示']);
-            return ['items'=>$items];
+        public static function newsList(NewsRepository $nr){
+            $newsList= $nr->getListByConditions(['status'=>['專頁顯示','首頁與專頁顯示']]);
+            return ['newsList'=>$newsList];
         }
 
-        public static function singleNews(News $news,$id){
-            $item= $news->getNewsById($id);
-            if(empty($item)){
-                return [];
-            }else{
-                return ['item'=>$item[0]];
-            }
+        public static function singleNews(NewsRepository $nr,$id){
+            $news= $nr->getNewsByConditions(['id'=>$id,'status'=>['專頁顯示','首頁與專頁顯示']]);
+            return (empty($news)?[]:['news'=>$news]);
         }
     }
 ?>

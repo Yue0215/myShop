@@ -93,13 +93,24 @@
                 </div>                
                 <!--商品-->
                 <div class="container">
-                    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 mt-2 mb-5">
-                        <?php
+                    <!-- <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 mt-2 mb-5"> -->
+                    <?php
+                        if(!empty($productCards)){
+                            echo "<div class='row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 mt-2 mb-5'>";
                             foreach($productCards as $productCard){
                                 require BASE_PATH.'/resource/view/component/productCard.php';
                             }
                             require_once BASE_PATH.'/resource/view/component/pageLink.php';
-                        ?>
+                        }else{
+                            echo "<div class='row'>
+                                    <div class='col-12 text-center'>
+                                        <h2 class='priText my-5'>沒有商品</h2>
+                                    </div>
+                                </div>";
+                        }
+                        
+                    ?>
+                
                 </div>
             </div>
         </div>

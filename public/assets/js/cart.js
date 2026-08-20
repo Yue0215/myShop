@@ -33,8 +33,10 @@ async function syncCart(type,willRedirect,clearStorage){
         // console.log(response);
         if(response.status===true){
             if(type==='saveCartA'){
+                console.log('type a');
                 syncnowCart('a');
             }else if(type==='saveCartW'){
+                console.log('type w');
                 syncnowCart('w');
             }
             if(clearStorage){

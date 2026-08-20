@@ -3,7 +3,7 @@
 
     use Core\Database;
     use Support\Util;
-    use Model\News;
+    use Model\Product;
     use Repository\ProductRepository;
     use Model\ViewData\ProductViewData;
 
@@ -23,19 +23,16 @@
         private function list(){
             // 顯示篩選: *價格區間, 類別(相關商品), 運送方式, 關鍵字
             // 排序: *排序(上架時間、價格從高到低、價格從低到高)
-            // ?category= /keyword= /relevant= &shippingType= &sort= &min= &max= &page=
+            // ?category= /search= /relevant= &shippingType= &sort= &min= &max= &page=
             $page= 'products';
-            if(isset($_GET['page']) && (!ctype_digit($_GET['page']) || (int)$_GET['page']<1)){
-                http_response_code(404);
-                Util::view('404',lite_navbar:true);
-                exit;
-            }
+            if(isset($_GET['page']) && (!ctype_digit($_GET['page']) || (int)$_GET['page']<1)) Util::noPage();
             $pageNum= (int)($_GET['page']??1);
             $conditions= [];
+            $conditions['status']= '上架中';
             if(isset($_GET['search'])){
-                $conditions['keyword']= $_GET['search'];
+                $conditions['searchWords']= $_GET['search'];
             }else if(isset($_GET['relevant'])){
-                $conditions['explode']= $_GET['relevant'];
+                $conditions['relevant']= $_GET['relevant'];
             }else if(isset($_GET['category'])){
                 $conditions['category']= $_GET['category'];
             }
@@ -67,7 +64,7 @@
         }
         public function cart(){
             $page= 'cart';
-            $data= ProductViewData::cart($this->products);
+            $data= ProductViewData::cart(new Product(new Database()));
             Util::view($page,$data);
         }
     }

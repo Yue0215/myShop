@@ -1,21 +1,4 @@
 <?php
-    // ProductCard
-    //     $id;
-    //     $name;
-    //     $status;
-    //     $imgs;
-    //     $priceRange;
-    //     $productOptions;
-    // ProductOption
-    //     $id;
-    //     $name;
-    //     $status;
-    //     $size;
-    //     $ingredient;
-    //     $price;
-    //     $stock;
-    //     $launchTime;
-    //     $imgs;
     $id= $productCard->get('id');
     $name= $productCard->get('name');
     $imgs= $productCard->get('imgs');
@@ -29,7 +12,6 @@
 ?>
 <article class="col" data-id="<?=$id?>">
     <a href="<?=BASE_URL."/products/$id"?>" class="card item d-flex flex-column justify-content-between h-100">
-     <!-- <a class="card item d-flex flex-column justify-content-between h-100"> -->
         <div id="itemCarousel<?=$id?>_1" class="w-100 carousel carousel-dark slide card-img-top">
             <div class="carousel-inner h-100">
             <!-- 商品照輪播1(商品+規格照片) -->
@@ -110,20 +92,10 @@ HTML;
                                     }else{
                                         $isFirst= true;
                                         foreach($options as $option){
-                                        echo "<figure class='carousel-item h-100 w-100 text-center". (($option->get('id')===$firstAvailableOpt && $isFirst)?' active':'') ."'>
-                                                <img src='".ASSETS_BASE_PATH.($option->get('imgs')[0] ?? $imgs[0] ?? 'img/defaults/productNoImg.jpg' )."' class='d-block h-100 m-auto' alt='{$option->get('name')}規格照'>
-                                            </figure>";
-                                        if($option->get('id')===$firstAvailableOpt) $isFirst= false;
-                                            // if($option->get('stock')>0){
-                                            //     echo "<figure class='carousel-item h-100 w-100 text-center". ($isFirst?' active':'') ."'>
-                                            //             <img src='".ASSETS_BASE_PATH.($option->get('imgs')[0] ?? $imgs[0] ?? 'img/defaults/productNoImg.jpg' )."' class='d-block h-100 m-auto' alt='{$option->get('name')}規格照'>
-                                            //         </figure>";
-                                            //     $isFirst= false;
-                                            // }else{
-                                            //     echo "<figure class='carousel-item h-100 w-100 text-center'>
-                                            //             <img src='".ASSETS_BASE_PATH.($option->get('imgs')[0] ?? $imgs[0] ?? 'img/defaults/productNoImg.jpg' )."' class='d-block h-100 m-auto' alt='{$option->get('name')}規格照'>
-                                            //         </figure>";
-                                            // }
+                                            echo "<figure class='carousel-item h-100 w-100 text-center". (($option->get('id')===$firstAvailableOpt && $isFirst)?' active':'') ."'>
+                                                    <img src='".ASSETS_BASE_PATH.($option->get('imgs')[0] ?? $imgs[0] ?? 'img/defaults/productNoImg.jpg' )."' class='d-block h-100 m-auto' alt='{$option->get('name')}規格照'>
+                                                </figure>";
+                                            if($option->get('id')===$firstAvailableOpt) $isFirst= false;
                                         }
                                     }
                                     
@@ -136,13 +108,12 @@ HTML;
                             <div class="itemOption my-1">
                             <?php
                                 //商品選項切換鍵
-                                // $isFirst= true;
                                 $showPrice= 0;
                                 $showStock= 0;
                                 $index= 0;
                                 foreach($options as $option){
                                     if($option->get('stock')>0){
-                                        echo "<button type='button' data-bs-target='#itemCarousel{$id}_2' data-bs-slide-to='$index' class='btn py-1 px-2 mx-1". (($option->get('id')===$firstAvailableOpt)?' active aria-current="true"':'') ."' aria-label='Slide1' data-id='{$option->get('id')}' data-price='{$option->get('price')}' data-stock='{$option->get('stock')}' data-action='itemChange'>{$option->get('name')}</button>";
+                                        echo "<button type='button' data-bs-target='#itemCarousel{$id}_2' data-bs-slide-to='$index' class='btn py-1 px-2 mx-1". (($option->get('id')===$firstAvailableOpt)?" active' aria-current='true":'') ."' aria-label='Slide1' data-id='{$option->get('id')}' data-price='{$option->get('price')}' data-stock='{$option->get('stock')}' data-action='itemChange'>{$option->get('name')}</button>";
                                         if($option->get('id')===$firstAvailableOpt){
                                             $showPrice= $option->get('price');
                                             $showStock= $option->get('stock');

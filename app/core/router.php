@@ -12,6 +12,7 @@
     use Controller\Page\AuthPageController;
     use Controller\Page\ProductPageController;
     use Controller\Page\NewsPageController;
+    use Controller\Page\StaticPageController;
 
     preg_match("/\/myShop(\/\w+?)((\/|\?).+?)?$/",$_SERVER['REQUEST_URI'],$matches);
     // echo $_SERVER['REQUEST_URI'];
@@ -27,7 +28,8 @@
         '/manager' => ['controller'=>AuthPageController::class, 'method'=>'auth'],
         '/cart' => ['controller'=>ProductPageController::class, 'method'=>'cart'],
         '/news' => ['controller'=>NewsPageController::class, 'method'=>'index'],
-        // '/cart' => CartController::class,
+        '/shopping_notes' => ['controller'=>StaticPageController::class, 'method'=>'shoppingNotes'],
+        '/about_us' => ['controller'=>StaticPageController::class, 'method'=>'aboutUs'],
         // '/login' => AuthController::class
 
     ];
@@ -60,8 +62,7 @@
         $controller= $container->get($route['controller']);
         $controller->{$route['method']}();
     }else{
-        http_response_code(404);
-        Util::view('404',lite_navbar:true);
+        Util::noPage();
     }
     
     

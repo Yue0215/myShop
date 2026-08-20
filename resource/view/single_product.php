@@ -1,6 +1,7 @@
 <?php 
-    $id= $product->get('id');
-    $name= $product->get('name');
+    use Support\Util;
+    $mainId= $id= $product->get('id');
+    $name= Util::escape($product->get('name'));
     $imgs= $product->get('imgs');
     $options= $product->get('productOptions');
     $firstAvailableOpt= $product->getFirstAvailableOption();
@@ -27,8 +28,9 @@
                         <div class="carousel-inner w-100 mb-2">
                         <!--圖片-->
                         <?php
-                            $isFirst= !isset($firstAvailableOpt) || !$product->getOptionById($firstAvailableOpt)->hasImg();
+                            $isFirst= (!isset($firstAvailableOpt) || !$product->getOptionById($firstAvailableOpt)->hasImg());
                             foreach($imgs as $img){
+                                $img= Util::escape($img);
                                 echo "<figure class='carousel-item w-100 h-100". ($isFirst?' active':'') ."'>
                                         <img src='".ASSETS_BASE_PATH."{$img}' class='d-block w-75 m-auto detailImg' alt='{$name}商品照'>
                                     </figure>";
@@ -39,8 +41,10 @@
                                 foreach($option->get('imgs') as $img){
                                     //是否為第一個可選規格的第一張圖片
                                     $isActive= ($option->get('id')===$firstAvailableOpt && $isFirst);
+                                    $img= Util::escape($img);
+                                    $optName= Util::escape($option->get('name'));
                                     echo "<figure class='carousel-item h-100 w-100". ($isActive?' active':'') ."'>
-                                            <img src='".ASSETS_BASE_PATH."{$img}' class='d-block w-75 m-auto detailImg' alt='{$option->get('name')}規格照'>
+                                            <img src='".ASSETS_BASE_PATH."{$img}' class='d-block w-75 m-auto detailImg' alt='{$optName}規格照'>
                                         </figure>";
                                     if($isActive) $isFirst= false;
                                 }
@@ -52,7 +56,7 @@
                         <?php
                             //縮圖照
                             $index= 0;
-                            $isFirst= !isset($firstAvailableOpt);
+                            $isFirst= (!isset($firstAvailableOpt) || !$product->getOptionById($firstAvailableOpt)->hasImg());
                             foreach($imgs as $img){
                                 echo "<button type='button' data-bs-target='#itemCarousel{$id}_2' data-bs-slide-to='$index' class='btn m-1 p-0". ($isFirst?" active' aria-current='true":'') ."' aria-label='{$name}商品照{$index}' data-action='imgChange'>
                                         <img src='".ASSETS_BASE_PATH."{$img}' class='mx-1' alt='{$name}商品照'>
@@ -65,8 +69,8 @@
                                 //是否為規格的第一張照片
                                 $isOptionFirst= true;
                                 foreach($option->get('imgs') as $img){
-                                    // echo "{$option->get('name')}: $img";
                                     $isActive= ($option->get('id')===$firstAvailableOpt && $isOptionFirst);
+                                    $img= Util::escape($img);
                                     echo "<button type='button' data-bs-target='#itemCarousel{$id}_2' data-bs-slide-to='$index' class='btn m-1 p-0". ($isActive?" active' aria-current='true":'') ."' aria-label='{$name}商品照{$index}' data-optionid='{$option->get('id')}' data-action='imgChange'>
                                             <img src='".ASSETS_BASE_PATH."{$img}' class='mx-1' alt='{$name}商品照'>
                                         </button>";
@@ -87,20 +91,20 @@
                         //商品規格切換鍵
                         $showPrice= 0;
                         $showStock= 0;
-                        // $index= 0;
                         foreach($options as $option){
                             $count= 0;
+                            $optName= Util::escape($option->get('name'));
                             if($option->get('stock')>0){
                                 $optId= $option->get('id');
                                 $isActive= ($optId===$firstAvailableOpt);
                                 $imgIndex= $optionImgIndex[$optId]??0;
-                                echo "<button type='button' data-bs-target='#itemCarousel{$id}_2' data-bs-slide-to='$imgIndex' class='btn py-1 px-2 mx-1". (($option->get('id')===$firstAvailableOpt)?' active aria-current="true"':'') ."' aria-label='{$option->get('name')}規格照{$index}' data-id='{$option->get('id')}' data-price='{$option->get('price')}' data-stock='{$option->get('stock')}' data-action='itemChange'>{$option->get('name')}</button>";
+                                echo "<button type='button' data-bs-target='#itemCarousel{$id}_2' data-bs-slide-to='$imgIndex' class='btn py-1 px-2 mx-1". (($option->get('id')===$firstAvailableOpt)?' active aria-current="true"':'') ."' aria-label='{$optName}規格照{$index}' data-id='{$option->get('id')}' data-price='{$option->get('price')}' data-stock='{$option->get('stock')}' data-action='itemChange'>{$optName}</button>";
                                 if($isActive){
                                     $showPrice= $option->get('price');
                                     $showStock= $option->get('stock');
                                 }
                             }else{
-                                echo "<button type='button' class='btn py-1 px-2 mx-1' data-id='{$option->get('id')}' data-price='{$option->get('price')}' data-stock='{$option->get('stock')}' disabled>{$option->get('name')}</button>";
+                                echo "<button type='button' class='btn py-1 px-2 mx-1' data-id='{$option->get('id')}' data-price='{$option->get('price')}' data-stock='{$option->get('stock')}' disabled>{$optName}</button>";
                             }
                             $count++;
                         }
@@ -168,10 +172,11 @@
                                 <dl class="list-unstyled my-4 p-2 infoDesc">
                                 <?php
                                     foreach(['產品類別'=>$product->get('category'),'配送方式'=>$product->get('shippingType'),'產地'=>$product->get('origin'),'製造商'=>$product->get('manufacturer'),'產品說明'=>$product->get('description')] as $title=>$value){
-                                        echo ((!empty($value))?
-                                        "<dt class='desTitle fw-bold border-bottom'>$title</dt>
-                                        <dd class='desContent border-bottom mb-0'>$value</dd>"
-                                        :'');
+                                        if(empty($value)) continue;
+                                        $value= Util::escape($value);
+                                        if($title==='產品說明') $value= nl2br($value);
+                                        echo "<dt class='desTitle fw-bold border-bottom'>$title</dt>
+                                        <dd class='desContent border-bottom mb-0'>$value</dd>";
                                     }
                                 ?>
                                 </dl>
@@ -182,14 +187,15 @@
                                 <h2 class="card-title fw-bold fs-3 my-3"><?=$name?></h2>
                                 <?php //$optionInfo['option_name','status','size','ingredient','price','stock']
                                     foreach($options as $option){
+                                        $optName= Util::escape($option->get('name'));
                                         echo "<section class='my-5 border border-3 rounded-3 p-3 pb-2'>
-                                                <h3 class='fw-bold fs-4 my-2 priText'>{$option->get('name')}</h3>
+                                                <h3 class='fw-bold fs-4 my-2 priText'>{$optName}</h3>
                                                 <dl class='list-unstyled infoDesc p-3'>";
                                         foreach(['規格'=>$option->get('size'),'成分'=>$option->get('ingredient')] as $title=>$value){
-                                            echo ((!empty($value))?
-                                                "<dt class='desTitle fw-bold border-bottom'>$title</dt>
-                                                <dd class='desContent d-block border-bottom mb-0'>$value</dd>"
-                                                :'');
+                                            if(empty($value)) continue;
+                                            $value= Util::escape($value);
+                                            echo "<dt class='desTitle fw-bold border-bottom'>$title</dt>
+                                                <dd class='desContent d-block border-bottom mb-0'>$value</dd>";
                                         }
                                         echo "</dl>
                                             </section>";
@@ -213,7 +219,7 @@
                 ?>
                 </div>
                 <div class="text-end p-2">
-                    <a href="<?=BASE_URL?>/products?relevant=<?=$id?>" class="btn btn-primary">看更多
+                    <a href="<?=BASE_URL?>/products?relevant=<?=$mainId?>" class="btn btn-primary">看更多
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-right-fill" viewBox="0 0 16 16" preserveAspectRatio="xMidYMid meet">
                             <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/>
                         </svg>

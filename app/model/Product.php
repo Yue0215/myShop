@@ -30,11 +30,11 @@
                 $col= implode(',',$col);
                 $sql= "SELECT $col,po.id AS option_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,pi.path,pi.sort_order FROM product_main AS pm 
                 JOIN product_option AS po ON po.product_id=pm.id 
-                JOIN product_img AS pi ON pi.product_option_id=po.id";
+                JOIN product_option_img AS pi ON pi.product_option_id=po.id";
             }else{
                 $sql= 'SELECT pm.*,po.id AS option_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,pi.path,pi.sort_order FROM product_main AS pm
                 JOIN product_option AS po ON po.product_id=pm.id 
-                JOIN product_img AS pi ON pi.product_option_id=po.id';
+                JOIN product_option_img AS pi ON pi.product_option_id=po.id';
             }
             if(!empty($limit)){
                 $sql.= ' WHERE pm.id IN (
@@ -115,7 +115,7 @@
             $sql.= " ORDER BY FIELD(id, $placeholder)";
             $param= array_merge($param,$ids);
             try{
-                return $this->dblink->select($sql, str_repeat('s',count($param)) ,$param);
+                return $this->dblink->selectPlural($sql, str_repeat('s',count($param)) ,$param);
             }catch(Exception $e){
                 Util::record('database',$e->getMessage());
                 return [];
@@ -250,7 +250,7 @@
         }
         //取得商品照資訊
         public function getImgByPids($col=[],$pids,$getOne=false){
-            $column= ['id','product_id','product_option_id','path','sort_order','created_time','updated_time'];
+            $column= ['id','product_id','path','sort_order','created_time','updated_time'];
             $col= array_filter($col, fn($c)=>in_array($c,$column) );
             $sql= '';
             $placeholder= implode(',',array_fill(0,count($pids),'?'));
@@ -265,7 +265,7 @@
                 : "SELECT * FROM product_img WHERE product_id IN ($placeholder) ORDER BY id,sort_order" ;
             }            
             try{
-                return $this->dblink->select($sql, str_repeat('s',count($pids)),$pids);
+                return $this->dblink->selectPlural($sql, str_repeat('s',count($pids)),$pids);
             }catch(Exception $e){
                 Util::record('database',$e->getMessage());
                 return [];
@@ -329,7 +329,7 @@
                 $param[]= $limit;
             }
             try{
-                return $this->dblink->select($sql, str_repeat('s',count($param)),$param);
+                return $this->dblink->selectPlural($sql, str_repeat('s',count($param)),$param);
             }catch(Exception $e){
                 Util::record('database',$e->getMessage());
                 return [];

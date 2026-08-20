@@ -1,18 +1,14 @@
 <?php
     namespace Models;
 
-    use Support\Util;
     use Models\ProductOption;
-
-    require_once 'ProductEnum.php';   
-    
-
+    require_once 'ProductEnum.php';
 
     class Product{
         private int $id;
         private string $name;
         private string $searchWords;
-        private Status $status;
+        private productStatus $status;
         private array $categories;
         private ShippingType $shippingType;
         private string $origin;

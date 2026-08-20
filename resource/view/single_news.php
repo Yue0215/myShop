@@ -1,21 +1,18 @@
 
 <?php
     use Support\Util;
-
-    //特定消息頁面
-    $title= Util::escape($item['title']);
-    $hashtag= Util::escape($item['hashtag']);
-    $content= Util::escape($item['content']);
-    $img= ASSETS_BASE_PATH.Util::escape($item['img_path']);
-    $time= mb_substr(Util::escape($item['updated_time']),0,10);
+    $title= Util::escape($news->get('title'));
+    $hashtag= Util::escape($news->get('hashtag'));
+    $content= nl2br(Util::escape($news->get('content')));
+    $img= ASSETS_BASE_PATH.Util::escape($news->get('img'));
+    $time= $news->get('launchTime');
 ?>
-
 
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb mx-2 fs-5">
         <li class="breadcrumb-item"><a href="<?=BASE_URL?>/home">Home</a></li>
         <li class="breadcrumb-item"><a href="<?=BASE_URL?>/news">News</a></li>
-        <li class="breadcrumb-item active" aria-current="page"><?=Util::escape($item['title'])?></li>
+        <li class="breadcrumb-item active" aria-current="page"><?=$title?></li>
     </ol>
 </nav>
 <main class="container">
@@ -30,8 +27,14 @@
                 <time class="text-end initialism text-muted" datetime="<?=$time?>"><?=$time?> 發布</time>                            
             </div>
         </div>
-        <figure class="col-12 col-lg-5 order-0 order-lg-1 newsImg">
-            <img src="<?=$img?>" alt="<?=$title?>圖片" class="img-fluid w-100 h-100">
-        </figure>
+        <?php
+            if(!empty($img)){
+                echo <<<HTML
+                    <figure class="col-12 col-lg-5 order-0 order-lg-1 newsImg">
+                        <img src="{$img}" alt="<?=$title?>圖片" class="img-fluid w-100 h-100">
+                    </figure>
+HTML;
+            }
+        ?>
     </article>
 </main>

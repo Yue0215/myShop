@@ -1,16 +1,13 @@
 <?php
     namespace Models;
 
-    use Support\Util;
     use Models\ProductOption;
-
-    require_once 'ProductEnum.php';   
-    
+    require_once 'ProductEnum.php';
 
     class ProductCard{
         private int $id;
         private string $name;
-        private Status $status;
+        private productStatus $status;
         private array $imgs;
         private array $priceRange;
         private array $productOptions;

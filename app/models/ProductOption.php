@@ -1,15 +1,13 @@
 <?php
     namespace Models;
 
-    use Support\Util;
     use Core\Database;
     require_once 'ProductEnum.php';
-
 
     class ProductOption{
         private int $id;
         private string $name;
-        private Status $status;
+        private productStatus $status;
         private string $size;
         private string $ingredient;
         private int $price;
@@ -32,6 +30,8 @@
         public function get($attr){
             if($this->$attr instanceof \BackedEnum){
                 return $this->$attr->value??'';
+            }else if($this->$attr instanceof \DateTime){
+                return $this->$attr->format('Y-m-d');
             }else{
                 if(is_array($this->$attr)) return $this->$attr ?? [];
                 return $this->$attr ?? null;

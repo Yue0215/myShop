@@ -51,13 +51,7 @@
 
 
 
-  $pr= new ProductRepository(new Database());
-  $pid= 92;
-  $savedItems= Cookie::get('savedItems');
 
-  // $product= $pr->getById($pid);
-  // $relevantProducts= $pr->getListByConditions(['category'=>$product->get('category'),'explode'=>$pid]);
-  var_dump($pr->countByConditions([]));
 ?>
 <div class="container">
   <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 mt-2 mb-5">
@@ -82,7 +76,7 @@
 
 <!--JS-->
   <script>
-    // localStorage.clear();
+    localStorage.clear();
   </script>
   <script src="<?=BASE_URL?>/public/assets/js/bootstrap.bundle.min.js"></script>
   <script type="module" src="<?=BASE_URL?>/public/assets/js/main.js"></script>

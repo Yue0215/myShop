@@ -11,7 +11,7 @@
         public function getNewsById($id){
             $sql= 'SELECT * FROM news WHERE id=?';
             try{
-                return $this->dblink->select($sql,'s',[$id]);
+                return $this->dblink->selectOne($sql,'s',[$id]);
             }catch(Exception $e){
                 Util::record('database',$e->getMessage());
                 return [];

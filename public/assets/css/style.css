@@ -339,9 +339,10 @@ caption {
   height: 10rem;
 }
 .news img{
+  object-fit: cover;
   aspect-ratio: 10/7;
 }
-.news .card-text {
+.news p.card-text {
   color: black;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -497,7 +498,8 @@ option:hover {
 
 /*商品組頁*/
 #title::before,#title::after {
-  content: " ꕤ ";
+  /* content: " ꕤ "; */
+  content: "\A564";
 }
 .classSet.active a {
   color: var(--secondaryColor);
