@@ -1,5 +1,6 @@
 <?php
   namespace Core;
+  use Support\Util;
 
   class Container{
     private array $instance= [];
@@ -22,6 +23,25 @@
             return new $class(...$dependency);
         }
     }
+//     private function build($class)
+// {
+//     $start = microtime(true);
+//     Util::record('test',"[Container] build START: {$class}");
+//     $rf = new \ReflectionClass($class);
+//     $constructor = $rf->getConstructor();
+//     if (!isset($constructor) || empty($constructor->getParameters())) {
+//         $obj = new $class();
+//     } else {
+//         $dependency = $this->findDependency($constructor);
+//         $obj = new $class(...$dependency);
+//     }
+//     Util::record('test',
+//         "[Container] build END: {$class} " .
+//         round((microtime(true) - $start) * 1000, 2) .
+//         " ms"
+//     );
+//     return $obj;
+// }
     private function findDependency($constructor){
         $dependency= [];
         $param= $constructor->getParameters();

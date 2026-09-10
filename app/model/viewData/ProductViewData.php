@@ -1,11 +1,9 @@
 <?php
     namespace Model\ViewData;
 
-    use Http\Cookie;
-    use Http\Session;
     use Repository\ProductRepository;
-    use Model\Product;
     use Support\Util;
+    use Service\SavedItemProcessing;
 
     class ProductViewData{
         private static function calculatePage($goal,$total){
@@ -65,7 +63,7 @@
             $pageLink= self::calculatePage($page,$total);
             $productCards= [];            
             $productCards= $pr->getListByConditions($conditions);
-            $savedItems= Cookie::get('savedItems')??[];
+            $savedItems= SavedItemProcessing::showSavedItems();
             return ['title'=>$title,'productCards'=>$productCards,'savedItems'=>$savedItems,'pageLink'=>$pageLink];
         }
 
@@ -74,27 +72,8 @@
             if($product->get('status')!=='上架中') Util::noPage();
             
             $relevantProducts= $pr->getListByConditions(['relevant'=>$pid,'status'=>'上架中']);
-            $savedItems= Cookie::get('savedItems')??[];
+            $savedItems= SavedItemProcessing::showSavedItems();
             return ['product'=>$product,'relevantProducts'=>$relevantProducts,'savedItems'=>$savedItems];
-        }
-
-        public static function cart(Product $products){
-            $items= []; //目前購物車商品(選項ID=>商品ID)
-            $cart= Session::get('cartItems')??[];
-            if(!isset($cart) || empty($cart)) return [];
-            foreach($cart as $c){
-                [$pid,$oid]= explode(',',$c['item']);
-                $items[$oid]= ['pid'=>$pid,'quantity'=>$c['quantity']];
-            }
-            $ids= array_column(array_values($items),'pid');
-            // 購物車商品名稱
-            $name= array_column($products->getItemsByIds(['id','name'],$ids),'name','id');
-            //與購物車商品選項屬於同一商品的資訊
-            $option= $products->getOptByPids(['id','product_id','option_name','status','price','stock'],$ids,true);
-            //取得資料庫商品照資訊
-            $imgInDB= array_column($products->getImgByPids(['product_option_id','path'],$ids,true),null,'product_option_id');
-            $totalPrice= Session::get('totalPrice');
-            return ['items'=>$items,'ids'=>$ids,'name'=>$name,'option'=>$option,'imgInDB'=>$imgInDB,'totalPrice'=>$totalPrice];
         }
     }
 ?>

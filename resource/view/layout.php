@@ -23,6 +23,8 @@
         echo $content;
         include_once(BASE_PATH.'/resource/view/component/footer.php');
     ?>
+
+
     <!--JS-->
     <script src="<?=ASSETS_BASE_PATH?>js/bootstrap.bundle.min.js"></script>
     <script type="module" src="<?=ASSETS_BASE_PATH?>js/main.js"></script>

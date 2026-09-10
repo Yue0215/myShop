@@ -85,7 +85,7 @@
             return $newsList;
         }
 
-        public function save($id=null,$product){
+        public function save($id,$product){
             return $success;
         }
         public function deleteById($id){

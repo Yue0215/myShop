@@ -37,11 +37,18 @@
             return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         }
         public function execute($sql,$paramType,$param){
-            $_SESSION['sql']= $sql;
-            $_SESSION['param']= $param;
+            // $_SESSION['sql']= $sql;
+            // $_SESSION['param']= $param;
             
             $stmt= $this->link->prepare($sql);
-            if($paramType && $param) $stmt->bind_param($paramType,...$param);
+            if(!empty($paramType) && !empty($param)){
+                if(is_array($param)){
+                    $stmt->bind_param($paramType,...$param);
+                }else{
+                    $stmt->bind_param($paramType,$param);
+                }
+            }
+            // if($paramType && $param) $stmt->bind_param($paramType,...$param);
             $stmt->execute();
             return $stmt->affected_rows;
         }

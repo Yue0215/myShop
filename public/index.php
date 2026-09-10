@@ -11,11 +11,14 @@
         'path'     => '/',
         'httponly' => true, //不能被JS存取
     ]);
-    session_start();
+    $t0 = microtime(true);
+
+    session_start();    
     // 設定訪客資料過期時間
     if(Session::get('timeout')===null) Session::set('timeout',time()+60*60*24*30);
     
     require_once BASE_PATH."/app/config/app.php";
+    require_once BASE_PATH."/bootstrap/errorLog.php";
     require_once BASE_PATH."/app/core/router.php";
     
 ?>

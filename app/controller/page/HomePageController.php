@@ -1,7 +1,6 @@
 <?php
     namespace Controller\Page;
 
-    use Core\Database;
     use Support\Util;
     use Repository\NewsRepository;
     use Repository\ProductRepository;

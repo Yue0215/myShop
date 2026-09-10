@@ -15,6 +15,7 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
         'S' =>
         array (
             'Support\\' => 8,
+            'Service\\' => 8,
         ),
         'R' =>
         array (
@@ -46,6 +47,10 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
         'Support\\' =>
         array (
             0 => __DIR__ . '/../..' . '/app/support',
+        ),
+        'Service\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/service',
         ),
         'Repository\\' =>
         array (

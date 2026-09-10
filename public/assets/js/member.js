@@ -31,7 +31,7 @@ export async function logout(){
                     }
                 } 
             }catch(e){
-                UI.error();
+                UI.error(e.stack);
             }
         }
     });
@@ -39,6 +39,7 @@ export async function logout(){
 
 //更改個人資料
 export function editPersonalInfo(target){
+    console.log('edit!');
     const form= target.closest("form");
     ( form.querySelectorAll(".showField") ).forEach((i)=>{
         i.classList.toggle("hide",true);
@@ -69,38 +70,38 @@ export function cancelEdit(target){
     });
 }
 //刪除地址
-export function delAddress(target){
-    const item= target.closest(".addressItem");
-    item.classList.add("del");
-    window.setTimeout(()=>{
-        item.remove();
-    },1150);
-}
-//新增地址
-export function addAddress(target){
-    console.log('新增地址');
-    const form= target.closest("form");
-    console.log(form);
-    if(form.querySelectorAll("textarea[name='address[]']").length>5){
-        Swal.fire({
-            title: "最多儲存5個地址",
-            icon: "error",
-            showConfirmButton: false,
-            timer: 1500
-        });
-    }else if(form.querySelector("textarea[name='address[]']").value=='no information'){
-        Swal.fire({
-            title: "請先修改第一筆資料",
-            icon: "error",
-            showConfirmButton: false,
-            timer: 1500
-        });
-    }else{
-        const newAddress= document.getElementById('newAddressTemplate').content.cloneNode(true);
-        document.querySelector("button[data-action='addAddress']").parentElement.before(newAddress);
+// export function delAddress(target){
+//     const item= target.closest(".addressItem");
+//     item.classList.add("del");
+//     window.setTimeout(()=>{
+//         item.remove();
+//     },1150);
+// }
+// //新增地址
+// export function addAddress(target){
+//     console.log('新增地址');
+//     const form= target.closest("form");
+//     console.log(form);
+//     if(form.querySelectorAll("textarea[name='address[]']").length>5){
+//         Swal.fire({
+//             title: "最多儲存5個地址",
+//             icon: "error",
+//             showConfirmButton: false,
+//             timer: 1500
+//         });
+//     }else if(form.querySelector("textarea[name='address[]']").value=='no information'){
+//         Swal.fire({
+//             title: "請先修改第一筆資料",
+//             icon: "error",
+//             showConfirmButton: false,
+//             timer: 1500
+//         });
+//     }else{
+//         const newAddress= document.getElementById('newAddressTemplate').content.cloneNode(true);
+//         document.querySelector("button[data-action='addAddress']").parentElement.before(newAddress);
         
-    }
-}
+//     }
+// }
 //送出
 export async function submitEdit(target){
     Swal.fire({
@@ -144,7 +145,7 @@ export async function submitEdit(target){
                 //     }
                 // } 
             }catch(e){
-                UI.error();
+                UI.error(e.stack);
             }
         }
     });
@@ -189,28 +190,54 @@ export async function changePassword(info){
             }
         }
     }catch(e){
-        console.log(e.message);
         console.log(e.stack);
-        UI.error();
+        UI.error(e.stack);
     }
 }
 
 //刪除收藏商品
-export function delSavedItem(target){
+export function removeSavedItem(target){
     Swal.fire({
-        title: "Are you sure?",
+        title: "確定從收藏中刪除商品嗎?",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "rgb(210, 90, 90)",
         confirmButtonText: "Yes"
     }).then(async (result) => {
         if (result.isConfirmed) {
+            const container= target.closest(".row");
             const item= target.closest(".savedItem");
-            item.classList.add("del");
-            window.setTimeout(()=>{
-                item.remove();
-
-            },1150);
+            item.classList.add("remove");
+            try{
+                const request= await fetch('/myShop/index?request=save',{
+                    method: "POST",
+                    headers: {
+                        "Content-Type":"application/json"
+                    },
+                    body: JSON.stringify({
+                        type:"remove",
+                        item: item.dataset.id
+                    })
+                });
+                if(request.ok){
+                    const response= await request.json();
+                    // const response= await request.text();
+                    // console.log(response);
+                    if(response.status===true){
+                        window.setTimeout(()=>{
+                            item.closest(".col").remove();
+                            if(container.querySelectorAll('.col').length===0){
+                                const noSavedItems= document.getElementById("noSavedItems").content.cloneNode(true);
+                                container.innerHTML="";
+                                container.appendChild(noSavedItems);
+                            }
+                        },900);
+                    }
+                }
+            }catch(e){
+                console.log(e.stack);
+            }
+            
         }
     })
 }

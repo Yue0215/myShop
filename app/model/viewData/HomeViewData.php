@@ -6,6 +6,7 @@
     // use Models\Product;
     use Repository\NewsRepository;
     use Repository\ProductRepository;
+    use Service\SavedItemProcessing;
 
     class HomeViewData{
         // public static function home(News $news,Product $products){
@@ -32,7 +33,7 @@
             // }
             $newsList= $nr->getListByConditions(['status'=>'首頁與專頁顯示']);
             $productCards= $pr->getListByNewest(12);
-            $savedItems= Cookie::get('savedItems')??[];
+            $savedItems= SavedItemProcessing::showSavedItems();
             // return array_merge(['nItems'=>$nItems,'pItems'=>$pItems,'savedItems'=>$savedItems],$pInfo);
             return ['newsList'=>$newsList,'productCards'=>$productCards,'savedItems'=>$savedItems];
         }

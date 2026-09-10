@@ -1,9 +1,7 @@
 <?php
     namespace Controller\Page;
 
-    use Core\Database;
     use Support\Util;
-    use Model\Product;
     use Repository\ProductRepository;
     use Model\ViewData\ProductViewData;
 
@@ -60,11 +58,6 @@
         private function single($pid){
             $page= 'single_product';
             $data= ProductViewData::singleProduct($this->pr,$pid);
-            Util::view($page,$data);
-        }
-        public function cart(){
-            $page= 'cart';
-            $data= ProductViewData::cart(new Product(new Database()));
             Util::view($page,$data);
         }
     }

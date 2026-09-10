@@ -1,0 +1,66 @@
+import * as UI from "./ui.js";
+import * as Product from './product.js';
+import * as Manager from './manager.js';
+
+//modal關閉中事件: 若內部存在焦點則移除
+document.addEventListener('hide.bs.modal', function (e) {
+    e.target.querySelector("form")?.reset();
+    UI.modalBlur(e.target);
+});
+//modal關閉後事件:商品modal重置
+document.querySelectorAll('.itemInfo.popItem')?.forEach((v)=>v.addEventListener('hidden.bs.modal', function (e) {
+    Product.closeItem(e.target);
+}))
+
+//管理者頁面會員操作
+
+//會員資訊詳情(從會員按鈕點擊或從重設密碼/帳號狀態取消)
+// let memberId;
+document.getElementById('memberInfoDetail')?.addEventListener('show.bs.modal',async function(e){
+    if(!e.relatedTarget?.dataset.memberid){ 
+        e.preventDefault();
+        return;
+    }
+    const memberId= e.relatedTarget.dataset.memberid;
+    const modalContent= document.querySelector("#memberInfoDetail .modal-content");
+    modalContent.innerHTML= await Manager.showMemberInfo(memberId);
+    //初始化popover
+    modalContent.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (popover) {
+        new bootstrap.Popover(popover, {
+            container: this
+        });
+    }, this);
+
+});
+// 註銷/停權/啟用/重設密碼視窗
+document.querySelectorAll('.manageMemberAccount').forEach(function(element){
+        element.addEventListener('show.bs.modal',function(e){
+        const memberId= Number(e.relatedTarget.dataset.memberid ?? e.relatedTarget.closest('.memberInfo').dataset.memberid);
+        e.target.querySelectorAll('button[data-memberid]').forEach(function(button){ button.dataset.memberid= memberId });
+    });
+});
+
+//管理者頁面商品資訊
+document.getElementById('productInfoDetail')?.addEventListener('show.bs.modal',async function(e){
+    const productId= 1;
+    await fillProductInfo(productId);
+});
+
+
+function closeItem(item){
+    const option= item.querySelector(".itemOption>button:not(:disabled)");
+    //商品照重置
+    ( item.querySelectorAll(".carousel-item") ).forEach((i)=>{
+        i.classList.toggle("active", false);
+    });
+    const slide= Number(option.getAttribute('data-bs-slide-to'))+1;
+    item.querySelector(`.carousel-item:nth-child(${slide})`).classList.toggle('active', true);
+    //商品選項重置
+    ( item.querySelectorAll("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']") ).forEach((i)=>{
+        i.classList.toggle("active", false);
+    });
+    item.querySelector("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']").classList.toggle('active', true);
+    //商品數量、價格重置
+    Product.setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1);
+}
+

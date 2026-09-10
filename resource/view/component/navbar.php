@@ -1,5 +1,5 @@
 <?php
-    use Http\Session;
+    // use Http\Session;
     // include_once("state.php");
     // if(!isset($_COOKIE['savedItems'])){
     //     setcookie('savedItems','[]', time()+60*60*24*30, path:'/', httponly:true);
@@ -55,10 +55,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#ebe1d6" class="bi bi-circle-fill position-absolute" viewBox="0 0 16 16">
                                 <circle cx="8" cy="8" r="8"/>
                                 </svg>
-                                <?php 
-                                    $cn= ((Session::get('cartItems')!==null)? count(Session::get('cartItems')) : 0);
-                                    echo "<data class='priText position-absolute' value='$cn'>$cn</data>";
-                                ?> 
+                                    <data class="priText position-absolute" value="<?=$cartItemQuantity?>"><?=$cartItemQuantity?></data>
                             </div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ebe1d6" class="bi bi-cart" viewBox="0 0 16 16">
                                 <path
@@ -68,7 +65,8 @@
                     </li>
                     <!--會員專區/登入-->
                     <li class="nav-item hoverIcon">
-                        <button type="button" class="nav-link" data-action="navMember">
+                        <!-- <button type="button" class="nav-link" data-action="navMember"> -->
+                            <a href='<?=BASE_URL?>/member' class='nav-link btn'>
                         <?php 
                             // if(Session::get('state')===true){
                             //     echo "<a href='".BASE_URL."member' class='nav-link'>";
@@ -80,7 +78,9 @@
                                 <path
                                     d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
                             </svg>
-                        </button>
+
+                            </a>
+                        <!-- </button> -->
                     </li>
                 </ul>
                 <ul id="service" class="nav d-flex flex-column flex-lg-row justify-content-end align-items-center text-center">

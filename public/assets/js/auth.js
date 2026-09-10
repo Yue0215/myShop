@@ -15,6 +15,7 @@ export function reset(){
 
 //檢查登入時效
 export async function checkStatus(des=""){
+    console.log('check!');
     try{
         const request= await fetch('/myShop/index?request=auth',{
             method: "POST",
@@ -34,7 +35,7 @@ export async function checkStatus(des=""){
             }
         } 
     }catch(e){
-        console.log(e.message);
+        console.log(e.stack);
         UI.error();
     }
 }
@@ -105,7 +106,6 @@ export async function loginSubmit(loginForm){
         if(request.ok){
             const response= await request.json();
             // const response= await request.text();
-            // console.log(response);
             if(response.status===true){
                 await Util.delay(200);
                 Swal.fire({
@@ -114,6 +114,7 @@ export async function loginSubmit(loginForm){
                     showConfirmButton: false,
                     timer: 1500
                 });
+                localStorage.setItem("nowCart",response.nowCart);
                 if(response.role==='manager'){
                     window.setTimeout(()=>{ window.location.href= "/myShop/manager"; },1500);
                 }else{
@@ -132,6 +133,9 @@ export async function loginSubmit(loginForm){
                     case "exception":
                         prompt(account,"帳號狀態異常，請聯繫客服處理");
                         break;
+                    case "suspended":
+                        prompt(account,"帳號已被停權，請聯繫客服處理");
+                        break;
                     default:
                 }
                 
@@ -139,7 +143,7 @@ export async function loginSubmit(loginForm){
         } 
     }catch(e){
         console.log(e.stack);
-        UI.error();
+        UI.error(e.stack);
     }
 }
 export async function registerSubmit(registerForm){

@@ -1,3 +1,17 @@
+<?php
+    use Support\Util;
+    $account= Util::escape($member->get('account'));
+    $img= ASSETS_BASE_PATH.Util::escape($member->get('img'));
+    $phone= Util::escape($member->get('phone'));
+    $mail= Util::escape($member->get('mail'));
+    $isMailVerify= $member->get('isMailVerify');
+    $birthday= $member->get('birthday');
+    // $address= Util::escape($member->get('address'));
+    // $savedItems= $member->get('savedItems');
+    $pickInfo= Util::escape($member->get('pickInfo'));
+    $createdTime= $member->get('createdTime');
+
+?>
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb mx-2 fs-5">
         <li class="breadcrumb-item"><a href="<?=BASE_URL?>/home">Home</a></li>
@@ -9,19 +23,9 @@
     <!--會員資料-->
     <div class="container-md">
         <div class="row justify-content-center">
-            <?php
-                $account= $info['account'];
-                $imgPath= ASSETS_BASE_PATH.$info['img_path'];
-                $phone= $info['phone'];
-                $mail= $info['mail'];
-                $mailVerify= $info['mail_verify'];
-                $birthday= $info['birthday'];
-                $address= json_decode( $info['address']??'null' ,true);
-                $pickInfo= $info['pick_info']??'no information';
-            ?>
             <!--頭貼-->
             <div class="col-12 col-lg-3 text-center">
-                <img src="<?=$imgPath?>" id="memberImg" class="rounded-circle" alt="...">
+                <img src="<?=$img?>" id="memberImg" class="rounded-circle" alt="會員照片">
                 <p class="h3 my-3 fw-bold"><?=$account?></p>
             </div>
             <div class="col-12 col-lg-9 rounded-2">
@@ -41,62 +45,64 @@
                     <section class="tab-pane show active" id="memberInfo" role="tabpanel">
                         <form name="info" id="info" class="px-3 py-4 border border-2 rounded-3">
                             <?php 
-                                foreach(['account'=>'帳號','birthday'=>'生日','phone'=>'連絡電話','mail'=>'信箱'] as $c=>$n){
-                                    $value= (empty(${$c})?'no information':${$c});
+                                $mailVerifyIcon;
+                                if(!empty($mail)){
+                                    if(!$isMailVerify){
+                                        $mailVerifyIcon= "<button type='button' class='btn btn-secondary rounded-pill text-nowrap'>驗證信箱</button>";
+                                    }else{
+                                        $mailVerifyIcon= "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='#26ae4c' class='bi bi-check-circle-fill' viewBox='0 0 16 16'>
+                                            <path d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z'/>
+                                            </svg>";
+                                    }
+                                }
+                                foreach(['帳號'=>'account','生日'=>'birthday','連絡電話'=>'phone','信箱'=>'mail'] as $title=>$index){
+                                    $value=${$index}?:'無資料';
+                                    $icon= ($index==='mail'?$mailVerifyIcon:'');
                                     echo <<<HTML
                                             <div class="row g-0 my-2 py-1 justify-content-center">
-                                                <label for=$c class="col-12 col-sm-3 form-label fs-4 fw-bold priText">$n</label>
+                                                <label for=$index class="col-12 col-sm-3 form-label fs-4 fw-bold priText">$title</label>
                                                 <div class="col-12 col-sm-8 showField">    
-                                                    <p class="form-control-plaintext ms-2 fs-5 memberInfoValue">$value</p>
+                                                    <p class="form-control-plaintext ms-2 fs-5 memberInfoValue">$value $icon</p>
                                                 </div>
                                                 <div class="col-12 col-sm-8 inputField hide">
-                                                    <input type="text" class="form-control fs-5" id="$c" name="$c" value=$value autocomplete="username" required>
+                                                    <input type="text" class="form-control fs-5" id="$index" name="$index" value=$value autocomplete="username" required>
                                                     <div class="text-end prompt"></div>
                                                 </div>
                                             </div>
 HTML;
-                                    if($c==='mail' && !empty($mail)){
-                                        if(!$mailVerify){
-                                            echo "<button type='button' class='btn rounded-pill text-nowrap priText secBack'>驗證信箱</button>";
-                                        }else{
-                                            echo "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='#26ae4c' class='bi bi-check-circle-fill' viewBox='0 0 16 16'>
-                                                <path d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z'/>
-                                                </svg>";
-                                        }
-                                    }
                                 }
                             ?>
-                            <div class="row g-0 my-2 py-1 justify-content-center">
+                            <!-- <div class="row g-0 my-2 py-1 justify-content-center"> -->
                                 <!--常用收件地址-->
-                                <label for="address" class="col-12 col-sm-3 form-label fs-4 fw-bold priText">常用地址</label>
-                                    <ol class="col-12 col-sm-8 showField">
+                                <!-- <label for="address" class="col-12 col-sm-3 form-label fs-4 fw-bold priText">常用地址</label>
+                                    <ol class="col-12 col-sm-8 showField"> -->
                                     <?php
-                                        if(isset($address)){
-                                            $isFirst= true;
-                                            foreach($address as $a){
-                                                echo "<li class='form-control-plaintext ". ($isFirst?'pt-0 ':'') ."ms-2 fs-5 border-bottom border-2'>$a</li>";
-                                                $isFirst= false;
-                                            }
-                                        }else{
-                                            echo "<li class='form-control-plaintext ms-2 fs-5'>no information</li>";
-                                        }
+                                        // if(isset($address)){
+                                        //     $isFirst= true;
+                                        //     foreach($address as $a){
+                                        //         echo "<li class='form-control-plaintext ". ($isFirst?'pt-0 ':'') ."ms-2 fs-5 border-bottom border-2'>$a</li>";
+                                        //         $isFirst= false;
+                                        //     }
+                                        // }else{
+                                        //     echo "<li class='form-control-plaintext ms-2 fs-5'>no information</li>";
+                                        // }
                                     ?>
-                                </ol>
-                                <div class="col-12 col-sm-8 inputField hide">
+                                <!-- </ol> -->
+                                <!-- <div class="col-12 col-sm-8 inputField hide"> -->
                                     <?php
-                                        if(isset($address)){
-                                            foreach($address as $a){
-                                                // echo "<textarea class='col-8 form-control-plaintext fs-5 border-bottom border-2' name='address[]'>$a</textarea>";
-                                                echo "<div class='position-relative addressItem'>
-                                                        <textarea type='address' class='form-control mb-2 fs-5' name='address[]' id='address'>$a</textarea>
-                                                        <button type='button' class='btn-close position-absolute top-50 end-0 translate-middle' data-action='delAddress'></button>
-                                                    </div>";
-                                            }
-                                        }else{
-                                            echo "<textarea class='col-8 form-control fs-5' name='address[]' id='address'>no information</textarea>";
-                                        }
+                                        // if(isset($address)){
+                                        //     foreach($address as $a){
+                                        //         // echo "<textarea class='col-8 form-control-plaintext fs-5 border-bottom border-2' name='address[]'>$a</textarea>";
+                                        //         echo "<div class='position-relative addressItem'>
+                                        //                 <textarea type='address' class='form-control mb-2 fs-5' name='address[]' id='address'>$a</textarea>
+                                        //                 <button type='button' class='btn-close position-absolute top-50 end-0 translate-middle' data-action='delAddress'></button>
+                                        //             </div>";
+                                        //     }
+                                        // }else{
+                                        //     echo "<textarea class='col-8 form-control fs-5' name='address[]' id='address'>no information</textarea>";
+                                        // }
                                     ?>
-                                    <div class="position-relative mt-2">
+                                    <!-- <div class="position-relative mt-2">
                                         <button type="button" class="btn w-100 h-100 addAddress" data-action="addAddress">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
                                             <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
@@ -126,7 +132,7 @@ HTML;
                                         <input type="text" class="form-control" aria-label="Text input with dropdown button">
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
                             <!--修改密碼-->
                             <div class="my-2 py-1 pe-sm-3 w-100 text-end inputField hide">
                                 <button type="button" class="btn btn-secondary fs-5 fw-bold" data-bs-toggle="modal" data-bs-target="#staticBackdrop">修改密碼</button>
@@ -178,38 +184,22 @@ HTML;
                     <section class="tab-pane" id="savedItem" role="tabpanel">
                         <!--收藏商品-->
                         <div class="px-3 py-4 border border-2 rounded-3">
-                            <div class="row row-cols-2 row-cols-lg-4 g-2">
+                            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2">
                             <?php 
-                                if(!empty($savedItem)){
-                                    if(count($savedItem)>20){
-                                        $overflow= true;
-                                        $savedItem= array_slice($savedItem,0,20);
-                                    }else{
-                                        $overflow= false;
-                                    }
-                                    foreach($savedItem as $s){
-                                            echo "<article class='col savedItem'>
-                                                    <a href='".BASE_URL."/single_product/$s' class='card h-100'>
-                                                        <img src='".ASSETS_BASE_PATH."{$itemImgs[$s]}' class='card-img-top' alt='{$itemNames[$s]}商品圖'>";
-                                            echo <<<HTML
-                                                        <button type="button" class="btn-close" aria-label="deleteSavedItem" data-action="delSavedItem"></button>
-                                                        <div class="card-body">
-                                                            <p class="card-text fs-5 fw-bold">{$itemNames[$s]}</p>
-                                                        </div>
-                                                    </a>
-                                                </article>
-HTML;
-                                    }
-                                    if($overflow){
-                                        echo "<div class='col-12 text-end'>
-                                                <button type='button' class='btn btn-primary'>顯示完整收藏</button>
-                                            </div>";
+                                if(!empty($savedItems)){
+                                    foreach($savedItems as $productCard){
+                                        require BASE_PATH.'/resource/view/component/productCartSimplified.php';
                                     }
                                 }else{
                                     echo "<div class='col-12'>暫無收藏商品😢</div>";
                                 }
                             ?>
                             </div>
+                            <template id="noSavedItems">
+                                <div class="col">
+                                    <p class='ms-3'>暫無收藏商品😢</p>
+                                </div>
+                            </template>
                         </div>
                     </section>
                     <!--購物紀錄-->

@@ -121,6 +121,7 @@
         }
 
         public function getByIds($ids){
+            if(empty($ids)) return [];
             $productNum= count($ids);
             $placeholder= implode(',',array_fill(0,$productNum,'?'));
             $sql= "SELECT pm.id,pm.name,pm.search_words,pm.status,pm.category,pm.shipping_type,pm.origin,pm.manufacturer,pm.description,pi.path,pi.sort_order FROM product_main AS pm 
@@ -136,6 +137,28 @@
             [$optData,$optImgs]= $this->groupProductOptionRows($result);
 
             return $this->transToProducts($productDatas,$optData,$optImgs);
+        }
+
+        public function getListByIds($ids){
+            if(empty($ids)) return [];
+            $placeholder= implode(',',array_fill(0,count($ids),'?'));
+            $type= str_repeat('i',count($ids)*3);
+            $sql= "SELECT pm.id,pm.name,pm.status,pi.path FROM 
+            (SELECT id,name,status FROM product_main WHERE id IN ($placeholder) ORDER BY FIELD(id,$placeholder)) AS pm 
+            LEFT JOIN product_img as pi ON pm.id=pi.product_id ORDER BY FIELD(pm.id,$placeholder),pi.sort_order";
+            // echo "sql= $sql<br>ids=";
+            // var_dump($ids);
+            $result= $this->dblink->selectPlural($sql,$type,array_merge($ids,$ids,$ids));
+            if(!empty($result)){
+                // 整理商品查詢結果
+                $productData= $this->groupProductRows($result);
+                $sql= "SELECT po.id,po.product_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,poi.path FROM product_option AS po 
+                LEFT JOIN product_option_img AS poi ON po.id=poi.product_option_id WHERE product_id IN ($placeholder) ORDER BY FIELD(po.product_id,$placeholder),poi.sort_order,po.id";
+                $result= $this->dblink->selectPlural($sql,str_repeat('i',count($ids)*2),array_merge($ids,$ids));
+                [$optData,$optImgs]= $this->groupProductOptionRows($result);
+                return $this->transToProductCards($productData,$optData,$optImgs);
+            }
+            return [];
         }
 
         public function getListBySearchWords($searchWords,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
@@ -208,19 +231,6 @@
                 $params[]= $conditions['shippingType'];
             } 
             
-            // if(isset($conditions['explode'])){
-            //     if(is_array($conditions['explode'])){
-            //         $num= count($conditions['explode']);
-            //         $placeholder= implode(',',array_fill(0,$num,'?'));
-            //         $whereCond[]= "id NOT IN ($placeholder)";
-            //         $type.= str_repeat('s',$num);
-            //         $params= array_merge($params,$conditions['explode']);
-            //     }else{
-            //         $whereCond[]= 'id!=?';
-            //         $type.= 's';
-            //         $params[]= $conditions['explode'];
-            //     }
-            // } 
             if(isset($conditions['limit'])){
                 if(is_array($conditions['limit'])){
                     $limit= ['sql'=>'LIMIT ?,?','params'=>$conditions['limit']];
@@ -340,7 +350,7 @@
             }
             return $result;
         }
-        public function save($id=null,$product){
+        public function save($id,$product){
             return $success;
         }
         public function deleteById($id){

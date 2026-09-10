@@ -4,46 +4,80 @@
     use Core\Database;
     use Http\Cookie;
     use Http\Session;
-    use Model\Member;
-    use Model\Product;
-    require_once BASE_PATH.'/app/middleware/auth.php';
+    use Repository\MemberRepository;
+    use Repository\ProductRepository;
 
     class ManagerActionController{
-        private Member $member;
-        private Product $product;
-        public function __construct(Member $member,Product $product){
-            $this->member= $member;
-            $this->product= $product;
+        private MemberRepository $mr;
+        private ProductRepository $pr;
+        public function __construct(MemberRepository $mr,ProductRepository $pr){
+            $this->mr= $mr;
+            $this->pr= $pr;
         }
-        private function managerCheck($account,$pwd){
-            if($account===MANAGER_ACCOUNT && $pwd===MANAGER_PASSWORD){
+        private function managerCheck($pwd){
+            if($pwd===MANAGER_PASSWORD){
                 return true;
-            }else if($account!==MANAGER_ACCOUNT && $pwd!==MANAGER_PASSWORD){
-                return json_encode(['status'=>false,'type'=>'bothWrong']);
-            }else if($account!==MANAGER_ACCOUNT){
-                return json_encode(['status'=>false,'type'=>'wrongAccount']);
             }else if($pwd!==MANAGER_PASSWORD){
                 return json_encode(['status'=>false,'type'=>'wrongPwd']);
             }
         }
-        public function delMember($param){
-            $check= $this->managerCheck($param['account'],$param['password']);
+        public function fillMemberInfo($param){
+            $id= (int)$param['member'];
+            $member= $this->mr->getById($id);
+            // if(!empty($data)) extract($data,EXTR_SKIP);
+            require_once BASE_PATH.'/resource/view/component/managerView/memberCardContent.php';
+        }
+
+        public function manageMemberAccount($param){
+            $action= $param['action'];
+            $check= $this->managerCheck($param['password']);
             if($check===true){
-                $delete= $this->member->deleteInfoById($param['member']);
-                echo json_encode(['status'=>($delete?true:false)]);
+                switch($action){
+                    case 'deleteMember':
+                        $result= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason']]);
+                        break;
+                    case 'suspendMember':
+                        $result= $this->mr->updateInfoById($param['member'],['status'=>'已停權','statusChangeReason'=>$param['statusChangeReason']]);
+                        break;
+                    case 'resetMemberPassword':
+                        $result= $this->mr->updateInfoById($param['member'],['password'=>password_hash($param['newMemberPassword'],PASSWORD_BCRYPT)]);
+                        break;
+                }
+                // $delete= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason']]);
+                echo json_encode(['status'=>($result?true:false)]);
             }else{
                 echo $check;
             }
+
         }
-        public function suspendMember($param){
-            $check= $this->managerCheck($param['account'],$param['password']);
-            if($check===true){
-                $suspend= $this->member->updateInfoById($param['member'],['status'=>false,'suspend_reason'=>$param['suspendReason']]);
-                echo json_encode(['status'=>($suspend?true:false)]);
-            }else{
-                echo $check;
-            }
-        }
+
+        // public function deleteMember($param){
+        //     $check= $this->managerCheck($param['password']);
+        //     if($check===true){
+        //         $delete= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason']]);
+        //         echo json_encode(['status'=>($delete?true:false)]);
+        //     }else{
+        //         echo $check;
+        //     }
+        // }
+        // public function suspendMember($param){
+        //     $check= $this->managerCheck($param['password']);
+        //     if($check===true){
+        //         $suspend= $this->mr->updateInfoById($param['member'],['status'=>'已停權','statusChangeReason'=>$param['statusChangeReason']]);
+        //         echo json_encode(['status'=>($suspend?true:false)]);
+        //     }else{
+        //         echo $check;
+        //     }
+        // }
+        // public function resetMemberPassword($param){
+        //     $check= $this->managerCheck($param['password']);
+        //     if($check===true){
+        //         $reset= $this->mr->updateInfoById($param['member'],['password'=>password_hash($param['newMemberPassword'],PASSWORD_BCRYPT)]);
+        //         echo json_encode(['status'=>($reset?true:false)]);
+        //     }else{
+        //         echo $check;
+        //     }
+        // }
     }
 
 ?>

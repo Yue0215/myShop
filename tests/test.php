@@ -14,10 +14,10 @@
     <title>Test</title>
     <link rel="icon" type="image/x-icon" href="http://localhost/myShop/public/assets/img/shop/webIcon.jpg">
 </head>
-<body id='home'>
+<body id='cart'>
 <script>
   // 清除購物車紀錄
-  localStorage.clear();
+  // localStorage.clear();
 </script>
 
 
@@ -47,23 +47,64 @@
     Cookie::set('savedItems','', time()-60, path:'/', httponly:true);
     Session::clear();
   }
-  infoReset();
+  // infoReset();
 
 
+  // class CartItem{
+  //   private int $productId;
+  //   private string $name;
+  //   private array $optionId;
+  //   private array $quantity;
 
+  //   private array $availableOptions; //所有規格id陣列
+  //   private array $availableOptionInfo; //規格id=>['name'=>,'price'=>,'img'=>]
 
+  //   public function __construct($data){
+  //       $this->productId= $data['productId'];
+  //       $this->name= $data['name'];
+  //       $this->optionId= $data['optionId'];
+  //       $this->quantity= $data['quantity'];
+  //       $this->availableOptions= $data['availableOptions'];
+  //       $this->availableOptionInfo= $data['availableOptionInfo']; 
+  //   }
+  //   public function get($attr){
+  //       if(is_array($this->$attr)) return $this->$attr ?? [];
+  //       return $this->$attr ?? null;
+  //   }
+  // }
+  // $cartItem= new CartItem([
+  //   'productId'=> 1,
+  //   'name'=> '麵粉123',
+  //   'optionId'=> [12],
+  //   'quantity'=> [12=>2],
+  //   'availableOptions'=> [11,12,13],
+  //   'availableOptionInfo'=> [
+  //     11=>['name'=>'規格1','price'=>100,'stock'=>10,'img'=>'img/all_items/T世家 伯爵紅茶粉.jpg'],
+  //     12=>['name'=>'規格2','price'=>110,'stock'=>20,'img'=>'img/all_items/T世家 凍頂烏龍茶粉.jpg'],
+  //     13=>['name'=>'規格3','price'=>120,'stock'=>30,'img'=>'img/all_items/T世家 鐵觀音茶粉.jpg']
+  //   ]
+  // ]);
 ?>
-<div class="container">
-  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 mt-2 mb-5">
+<main class="container my-3">
+    <div class="mx-0 my-3 pt-3">
+        <h1 class="fw-bold mx-3">購物車</h1>
+        <div class="mx-3 titleAnimation cartTitle"></div>
+    </div>
+    <div class="row row-cols-1 g-3 content">
 
   <?php 
-    // foreach($relevantProducts as $productCard){
-    //   require_once BASE_PATH."/resource/view/component/productCard.php";
-    // }
+    // require_once BASE_PATH.'/resource/view/component/cartItemUnit.php';
+
+    echo 'Session= ';
+    print_r($_SESSION);
+
+    $arr= [];
+    var_dump(str_repeat('s',count($arr)));
+
   ?>
 
 </div>
-</div>
+</main>
 
 
 
@@ -76,7 +117,7 @@
 
 <!--JS-->
   <script>
-    localStorage.clear();
+    // localStorage.clear();
   </script>
   <script src="<?=BASE_URL?>/public/assets/js/bootstrap.bundle.min.js"></script>
   <script type="module" src="<?=BASE_URL?>/public/assets/js/main.js"></script>

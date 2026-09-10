@@ -77,7 +77,7 @@ HTML;
             <div class="modal-content">
                 <div class="container">
                     <!--關閉按鈕-->
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" data-action="closeItem" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     <div class="row w-100 h-100 gx-0 p-3 p-lg-4">
                         <div class="col-12 col-lg-4">
                             <div id="itemCarousel<?=$id?>_2" class="w-100 h-100 carousel carousel-dark slide card-img-top">

@@ -15,8 +15,10 @@
     </div>
     <div class="row row-cols-1 g-3 content">
         <?php
-            if(isset($items) && !empty($items)){
-                carts($data);
+            if(!empty($cartItems)){
+                foreach($cartItems as $cartItem){
+                    require BASE_PATH.'/resource/view/component/cartItemUnit.php';
+                }
                 echo "<data class='w-100 text-end border-bottom border-2 mb-3 mt-5 fs-5 fw-bold priText' id='totalPrice' value='$totalPrice'>總金額 TWD $totalPrice</data>";
             }else{
                 echo "<div class='col'>
@@ -33,7 +35,7 @@
 </main>
 <div class="w-100 py-3" style="height:1rem"></div>
 <?php
-    if(isset($items) && !empty($items)){
+    if(!empty($cartItems)){
         echo "<button type='button' class='btn btn-primary position-fixed' id='checkOut' data-action='checkOut'>
             結帳gogo
             <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='#eee' class='bi bi-fast-forward-fill' viewBox='0 0 16 16' preserveAspectRatio='xMidYMid meet'>

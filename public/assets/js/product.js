@@ -2,9 +2,8 @@ import * as Util from "./util.js";
 import * as UI from "./ui.js";
 import * as Cart from "./cart.js";
 
-
-function setOptionData(info,optPrice,optStock,nowQuantity){
-    console.log(`price= ${optPrice}, stock=${optStock}, now=${nowQuantity}`);
+//更改視窗顯示
+export function setOptionData(info,optPrice,optStock,nowQuantity){
     const q= (nowQuantity<optStock)?nowQuantity:optStock;
     const price= info.querySelector(".price");
     price.value= optPrice*q;
@@ -19,39 +18,22 @@ function setOptionData(info,optPrice,optStock,nowQuantity){
 }
 
 // 監聽modal隱藏後事件(關閉購物車視窗後重置內容)
-export function closeItem(item){
-    const option= item.querySelector(".itemOption>button:not(:disabled)");
-    //商品照重置
-    ( item.querySelectorAll(".carousel-item") ).forEach((i)=>{
-        i.classList.toggle("active", false);
-    });
-    const slide= Number(option.getAttribute('data-bs-slide-to'))+1;
-    console.log(`slide ${slide}`);
-    item.querySelector(`.carousel-item:nth-child(${slide})`).classList.toggle('active', true);
-    //商品選項重置
-    ( item.querySelectorAll("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']") ).forEach((i)=>{
-        i.classList.toggle("active", false);
-    });
-    item.querySelector("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']").classList.toggle('active', true);
-    //商品數量、價格重置
-    // const option= item.querySelector(".itemOption>button:not(:disabled)");
-    setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1)
-    //重置目前規格
-    // const quantity= item.querySelector(".quantity").value;
-    // const unitPrice= Number(item.querySelector(".price:not(.hide)").value)/quantity;
-    // item.querySelector(".price:not(.hide)").value= unitPrice;
-    // item.querySelector(".price:not(.hide)").textContent= Util.currency(unitPrice);
-    // item.querySelector(".quantity").value= 1;
-    // //重置顯示
-    // ( item.querySelectorAll(".price") ).forEach((i)=>{
-    //     i.classList.toggle("hide", true);
-    // });
-    // item.querySelector(".price").value= price;
-    // item.querySelector(".price").value= price;
-    
-
-    
-}
+// export function closeItem(item){
+//     const option= item.querySelector(".itemOption>button:not(:disabled)");
+//     //商品照重置
+//     ( item.querySelectorAll(".carousel-item") ).forEach((i)=>{
+//         i.classList.toggle("active", false);
+//     });
+//     const slide= Number(option.getAttribute('data-bs-slide-to'))+1;
+//     item.querySelector(`.carousel-item:nth-child(${slide})`).classList.toggle('active', true);
+//     //商品選項重置
+//     ( item.querySelectorAll("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']") ).forEach((i)=>{
+//         i.classList.toggle("active", false);
+//     });
+//     item.querySelector("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']").classList.toggle('active', true);
+//     //商品數量、價格重置
+//     setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1)
+// }
 
 let saving= false;
 //商品收藏鍵
@@ -68,7 +50,7 @@ export function saveItem(target){
                 heart.classList.replace("active","saved");
             },600);
         }
-        debounceSyncHeart( heart.closest("article").dataset.id ,"push");
+        debounceSyncHeart( heart.closest("article").dataset.id ,"add");
     }else{
         heart.classList.remove("saved");
         heart.querySelector("svg").setAttribute("fill","#bababa");
@@ -103,7 +85,7 @@ async function syncHeart(id,type){
         }
     }catch(e){
         console.log(e.stack);
-        UI.error();
+        UI.error(e.stack);
         saving= false;
     }
 }
@@ -130,29 +112,19 @@ export function minusQuantity(target){
 export async function addCart(target){  
     //localStorage暫存並更新後端
     const itemInfo= target.closest('.itemInfo');
-    const c= (!localStorage.getItem("cartItems"))? [] : JSON.parse(localStorage.getItem("cartItems"));
+    const c= (!localStorage.getItem("cart"))? [] : JSON.parse(localStorage.getItem("cart"));
     
     if(document.body.id==='home' || document.body.id==='products'){
         const itemId= [itemInfo.id.match("itemCart(\\d+)")[1], itemInfo.querySelector("[data-action='itemChange'].active").dataset.id].toString();
         const quantity= itemInfo.querySelector(".quantity").value;
+        console.log(`save quantity: ${quantity}`);
         c.push({item:itemId, quantity:quantity});
     }else if(document.body.id==='single_product'){
         const itemId= [itemInfo.dataset.id, itemInfo.querySelector('.itemOption>button.active').dataset.id].toString();
         const quantity= itemInfo.querySelector(".priceAndQuantity>.itemQuantity>input").value;
         c.push({item:itemId, quantity:quantity});
     }
-
-    // if(document.body.id==='home' || document.body.id==='products'){
-    //     const itemId= itemInfo.id.match("itemCart(\\d+)")[1] + "," + itemInfo.querySelector("[data-action='itemChange'].active").dataset.id;
-    //     const quantity= itemInfo.querySelector(".quantity").value;
-    //     c.push({item:itemId, quantity:quantity});
-    // }else if(document.body.id==='single_product'){
-    //     const itemId= itemInfo.dataset.id + "," + itemInfo.querySelector('.itemOption>button.active').dataset.id;
-    //     const quantity= itemInfo.querySelector(".priceAndQuantity>.itemQuantity>input").value;
-    //     c.push({item:itemId, quantity:quantity});
-    // }
-    
-    localStorage.setItem("cartItems",JSON.stringify(c));
+    localStorage.setItem("cart",JSON.stringify(c));
     Cart.debounceUpdateCart("saveCartA",false,true);
     
     // 進行購物車動畫
@@ -188,16 +160,6 @@ export function imgChange(target){
     btn.closest(".thumbnail").querySelector("button.active").classList.toggle("active",false);
     btn.classList.toggle("active",true);
     //選項名稱切換
-    console.log(`option= ${btn.dataset.optionid}`);
-    // let activeItem= false;
-    // ( target.closest(".itemInfo").querySelectorAll(".itemOption [data-action='itemChange']") ).forEach((item)=>{
-    //     if(item.getAttribute("data-bs-slide-to")==targetSlide && !activeItem){
-    //         item.classList.toggle("active",true);
-    //         activeItem= true;
-    //     }else{
-    //         item.classList.toggle("active",false);
-    //     }
-    // });
 
     if(btn.dataset.optionid==null) return;
     const itemInfo= target.closest(".itemInfo");
@@ -227,12 +189,32 @@ export function itemChange(target){
 
 /*直接輸入商品數量*/
 export function inputItemNum(target){
+    console.log('input!');
     if(target.matches(".quantity")){
         const quantity= Number(target.value.replace(/[^\d]/g,""));
+        console.log(`quantity= ${quantity}`);
         const optStock= Number(target.closest(".itemInfo").querySelector(".itemOption>button.active").dataset.stock);
         const unitPrice= Number(target.closest(".itemInfo").querySelector(".itemOption>button.active").dataset.price);
 
         const priceAndQuantity= target.closest(".itemInfo").querySelector(".priceAndQuantity");
         setOptionData(priceAndQuantity,unitPrice,optStock,quantity);
     }
+}
+
+
+export function closeItem(item){
+    const option= item.querySelector(".itemOption>button:not(:disabled)");
+    //商品照重置
+    ( item.querySelectorAll(".carousel-item") ).forEach((i)=>{
+        i.classList.toggle("active", false);
+    });
+    const slide= Number(option.getAttribute('data-bs-slide-to'))+1;
+    item.querySelector(`.carousel-item:nth-child(${slide})`).classList.toggle('active', true);
+    //商品選項重置
+    ( item.querySelectorAll("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']") ).forEach((i)=>{
+        i.classList.toggle("active", false);
+    });
+    item.querySelector("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']").classList.toggle('active', true);
+    //商品數量、價格重置
+    setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1);
 }

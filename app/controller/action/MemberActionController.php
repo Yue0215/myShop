@@ -6,7 +6,6 @@
     use Http\Session;
     use Model\Member;
     use Model\Product;
-    require_once BASE_PATH.'/app/middleware/auth.php';
 
     class MemberActionController{
         private Member $member;
@@ -25,5 +24,9 @@
                 echo json_encode(['status'=>($update?true:false)]);
             }
         }
+        public function removeSavedItem(){
+            
+        }
+
     }
 ?>

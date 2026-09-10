@@ -21,7 +21,7 @@
     $assetsBasePath= ASSETS_BASE_PATH;
     $m= [];
     $id= 15;
-    $img='img/web_design/default_member.jpg';
+    $img='img/defaults/default_member.jpg"';
     $account= 'test';
     $status= true;
     $borderColor= ($status)?' border-success':' border-danger';

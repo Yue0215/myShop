@@ -1,9 +1,10 @@
-import * as Util from "./util.js";
-import * as UI from "./ui.js";
-import * as Auth from "./auth.js"
-import * as Router from "./router.js";
-import * as Cart from "./cart.js";
-import * as Product from "./product.js";
+import * as Util from './util.js';
+import * as UI from './ui.js';
+import * as Auth from './auth.js'
+import * as Router from './router.js';
+import * as Cart from './cart.js';
+import * as Product from './product.js';
+import './bootstrapEvent.js';
 
 const titleAnimation= document.querySelector(".titleAnimation");
 const cartNum= document.getElementById("cartNum")?.querySelector("data");
@@ -20,28 +21,20 @@ document.addEventListener("DOMContentLoaded",()=>{
     //標題載入動畫
     if(titleAnimation!=null) UI.titleAnimation(titleAnimation);
     //若為購物車頁面則在前端建立購物車商品資料
-    if(document.body.id=="cart") Cart.buildCart();
+    if(document.body.id=="cart"){
+        Cart.buildCart();
+    }else{
+        localStorage.removeItem('cart');
+    }
 
     if(document.body.id=="member") Auth.checkStatus();
 });
 
 
-//modal關閉中事件: 若內部存在焦點則移除
-document.addEventListener('hide.bs.modal', function (e) {
-    e.target.querySelector("form")?.reset();
-    UI.modalBlur(e.target);
-});
-//modal關閉後事件:商品modal重置
-document.addEventListener('hidden.bs.modal', function (e) {
-    const item= e.target.closest(".popItem");
-    if(!item) return;
-    Product.closeItem(item);
-})
-
-
 //點擊事件
 document.addEventListener("click",async function(e){
     const target= e.target;
+    const relatedTarget= e.relatedTarget;
     console.log(target);
     if(target.closest("#navbar")!=null){
         //點擊元素在導覽列中
@@ -56,7 +49,7 @@ document.addEventListener("click",async function(e){
                 UI.addPageMask();
                 e.preventDefault();
                 if(action.dataset.action!="stopDefault"){
-                    await Router.clickAction(action.dataset.action, target);
+                    await Router.clickAction(action.dataset.action, target, relatedTarget);
                 }
             }catch{
             }finally{
@@ -101,9 +94,7 @@ document.getElementById("productsSearch")?.addEventListener("submit",function(e)
 //頁面離開事件
 
 //若要離開購物車頁面/可將商品加入購物車頁面則保存內容
-window.addEventListener("pagehide", ()=>{
-    Cart.saveCart();
-});
-
-
+// window.addEventListener("pagehide", ()=>{
+//     Cart.saveCart();
+// });
 

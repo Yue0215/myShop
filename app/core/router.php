@@ -1,63 +1,74 @@
 <?php
     use Core\Container;
+    // use Core\AuthProcessing;
+    use Http\Session;
     use Support\Util;
+
+    use Service\AuthProcessing;
     use Controller\Action\AuthActionController;
     use Controller\Action\CartActionController;
     use Controller\Action\SaveActionController;
-    use Controller\Action\ProductActionController;
     use Controller\Action\ManagerActionController;
     use Controller\Action\MemberActionController;
 
     use Controller\Page\HomePageController;
     use Controller\Page\AuthPageController;
     use Controller\Page\ProductPageController;
+    use Controller\Page\CartPageController;
     use Controller\Page\NewsPageController;
     use Controller\Page\StaticPageController;
 
     preg_match("/\/myShop(\/\w+?)((\/|\?).+?)?$/",$_SERVER['REQUEST_URI'],$matches);
-    // echo $_SERVER['REQUEST_URI'];
+    // echo "url= {$_SERVER['REQUEST_URI']}";
     $request= $matches[1]??'';
     // $request= str_replace('/myShop','',$_SERVER['REQUEST_URI']);
     // echo $request;
     // echo $_GET['index']??'null';
     $page = [
-        '/home' => ['controller'=>HomePageController::class, 'method'=>'index'],
-        '/products' => ['controller'=>ProductPageController::class, 'method'=>'index'],
-        '/auth' => ['controller'=>AuthPageController::class, 'method'=>'auth'],
-        '/member' => ['controller'=>AuthPageController::class, 'method'=>'member'],
-        '/manager' => ['controller'=>AuthPageController::class, 'method'=>'auth'],
-        '/cart' => ['controller'=>ProductPageController::class, 'method'=>'cart'],
-        '/news' => ['controller'=>NewsPageController::class, 'method'=>'index'],
-        '/shopping_notes' => ['controller'=>StaticPageController::class, 'method'=>'shoppingNotes'],
-        '/about_us' => ['controller'=>StaticPageController::class, 'method'=>'aboutUs'],
+        '/home' => ['controller'=>HomePageController::class, 'method'=>'index', 'needAuth'=>false],
+        '/products' => ['controller'=>ProductPageController::class, 'method'=>'index', 'needAuth'=>false],
+        '/auth' => ['controller'=>AuthPageController::class, 'method'=>'auth', 'needAuth'=>false],
+        '/member' => ['controller'=>AuthPageController::class, 'method'=>'member', 'needAuth'=>true],
+        '/manager' => ['controller'=>AuthPageController::class, 'method'=>'manager', 'needAuth'=>true],
+        '/cart' => ['controller'=>CartPageController::class, 'method'=>'index', 'needAuth'=>false],
+        '/news' => ['controller'=>NewsPageController::class, 'method'=>'index', 'needAuth'=>false],
+        '/shopping_notes' => ['controller'=>StaticPageController::class, 'method'=>'shoppingNotes', 'needAuth'=>false],
+        '/about_us' => ['controller'=>StaticPageController::class, 'method'=>'aboutUs', 'needAuth'=>false],
         // '/login' => AuthController::class
 
     ];
-    // $dynamicPage = [
-    //     '/news/{id}' => ['controller'=>NewsPageController::class, 'method'=>'single'],
-    // ]
     $action=[
         'auth' => AuthActionController::class,
         'cart' => CartActionController::class,
         'save' => SaveActionController::class,
-        'products' => ProductActionController::class,
         'manager' => ManagerActionController::class,
         'member' => MemberActionController::class,
-        // 'itemFilter' => ItemSortActionController::class,
     ];
 
     $container= new Container();
     $requestParam= $_GET['request']??null;
 
+    //邏輯處理
     if(isset($requestParam) && isset($action[$requestParam])){
-        // $route= $action[$requestParam];
-        // echo "controller: {$action[$requestParam]}";
+        // echo "controller: {$action[$requestParam]";
+        $route= $action[$requestParam];
+        
         $controller= $container->get($action[$requestParam]);
         $param= json_decode(file_get_contents('php://input'), true);
         $method= $param['type'];
+        // echo "type= $method";
         $controller->$method($param);
+        
         // require_once BASE_PATH.'/app/controller/action/'.$_GET['request'].'ActionController.php';
+    
+    //頁面    
     }else if(isset($page[$request])){
+        if($page[$request]['needAuth'] && !AuthProcessing::check()){
+            Session::close();
+            header("Location: auth",true,302);
+            exit;
+        }
+        Session::close();
         $route= $page[$request];
         $controller= $container->get($route['controller']);
         $controller->{$route['method']}();

@@ -30,14 +30,11 @@ export function removePageMask(){
 }
 
 //錯誤提示
-export function error(){
-    Swal.fire({
-        title: "Error",
-        text: "Operation failed. Please try again later.",
-        icon: "error",
-        showConfirmButton: false,
-        timer: 2500
-    });
+export function error(content){
+    // console.log(`content= ${content}`);
+
+    document.querySelector("#errorToast .toast-body").textContent= content??'Something wrong. Please check error log.';
+    if(document.getElementById("errorToast").closest('div.position-fixed').matches('.hide')) bootstrap.Toast.getOrCreateInstance(document.getElementById("errorToast")).show();
 }
 
 //購物車動畫
@@ -74,6 +71,7 @@ export function searchReset(target){
     })
 }
 
+//商品篩選/排序
 async function fetchAndSelect(url){
     if(typeof url!=='string') return;
     try{

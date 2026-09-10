@@ -17,7 +17,7 @@
 
     // const PRODUCT_IN_DB= ['id','name','search_words','status','class','shipping_type','origin','manufacturer','description'];
     // const PRODUCT_OPTION_IN_DB= ['id','product_id','option_name','status','size','ingredient','price','stock','launch_time'];
-    const MEMBER_INFO= ['ID'=>'id','帳號狀態'=>'status','頭貼'=>'img','帳號'=>'account','生日'=>'bir','聯絡號碼'=>'phone','信箱'=>'mail','聯絡地址'=>'address','建立時間'=>'created_time'];
+    const MEMBER_INFO= ['ID'=>'id','帳號狀態'=>'status','頭貼'=>'img','帳號'=>'account','密碼'=>'password','生日'=>'birthday','聯絡號碼'=>'phone','信箱'=>'mail','聯絡地址'=>'address','建立時間'=>'createdTime'];
     const PRODUCTS_NUMBER_PER_PAGE= 20;
     const PRODUCTS_NUMBER_PER_OVERVIEW_PAGE= 12;
 ?>

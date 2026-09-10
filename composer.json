@@ -10,6 +10,7 @@
             "Model\\": "app/model/",
             "Models\\": "app/models/",
             "Repository\\": "app/repository/",
+            "Service\\": "app/service/",
             "Model\\ViewData\\": "app/model/viewData/",
             "Support\\": "app/support/"
         }

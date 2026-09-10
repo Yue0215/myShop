@@ -1,49 +1,40 @@
 <?php
     namespace Controller\Page;
 
-    use Core\Database;
-    use Http\Session;
     use Support\Util;
-    use Model\News;
-    use Model\Product;
-    use Model\Member;
+
+    use Repository\MemberRepository;
+    use Repository\ProductRepository;
+    use Repository\CartRepository;
+
     use Model\ViewData\MemberViewData;
     use Model\ViewData\ManagerViewData;
+    use Service\AuthProcessing;
 
     class AuthPageController{
-        private Member $member;
-        private Product $products;
-        public function __construct(Member $member, Product $products){
-            $this->member= $member;
-            $this->products= $products;
+        private MemberRepository $mr;
+        private ProductRepository $pr;
+        private CartRepository $cr;
+        public function __construct(MemberRepository $mr, ProductRepository $pr, CartRepository $cr){
+            $this->mr= $mr;
+            $this->pr= $pr;
+            $this->cr= $cr;
         }
         public function auth(){
-            if(Session::get('status')){
-                $this->{Session::get('role')}();
-            }else{
-                $page= 'auth';
-                Util::view($page,lite_navbar:true);
-            }
+            if(AuthProcessing::check()) $this->{AuthProcessing::getRole()}();
+            $page= 'auth';
+            Util::view($page,lite_navbar:true);
         }
         public function member(){
-            if(Session::get('status')){
-                $page= 'member';
-                $data= MemberViewData::member(Session::get('user_id'),$this->member,$this->products);
-                Util::view($page,$data);
-            }else{
-                $page= 'auth';
-                Util::view($page,lite_navbar:true);
-            }
+            $page= 'member';
+            $data= MemberViewData::member(AuthProcessing::getId(),$this->mr,$this->pr,$this->cr);
+            Util::view($page,$data);
         }
         public function manager(){
-           if(Session::get('status')){
-                $page= 'manager';
-                $data= ManagerViewData::manager($this->member,$this->products);
-                Util::view($page,$data,lite_navbar:true);
-            }else{
-                $page= 'auth';
-                Util::view($page,lite_navbar:true);
-            }
+            $page= 'manager';
+            $data= ManagerViewData::manager($this->mr,$this->pr);
+            // Util::view($page,$data,lite_navbar:true);
+            Util::view($page,$data);
         }
     }
 ?>

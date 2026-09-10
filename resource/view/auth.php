@@ -77,13 +77,13 @@
                             <!--電話-->
                             <div class="col-12 inputField">
                                 <label for="phone" class="form-label">連絡電話</label>
-                                <input type="tel" class="form-control" id="phone" name="phone" autocomplete="tel" placeholder="為方便聯繫，請輸入您的手機號碼" required pattern="^\d*$">
+                                <input type="tel" class="form-control" id="phone" name="phone" autocomplete="tel" placeholder="為方便聯繫，請輸入您的手機號碼" pattern="^\d*$">
                                 <div class="text-end prompt"></div>
                             </div>
                             <!--信箱-->
                             <div class="col-12 inputField">
                                 <label for="mail" class="form-label">信箱</label>
-                                <input type="email" class="form-control" id="mail" name="mail" autocomplete="email">
+                                <input type="email" class="form-control" id="mail" name="mail" autocomplete="email" required>
                                 <div class="text-end prompt"></div>
                             </div>
                             <!--密碼-->

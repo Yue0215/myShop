@@ -3,80 +3,56 @@ import * as Util from "./util.js";
 import * as Auth from "./auth.js";
 import * as Product from "./product.js";
 
-
-
-//停權會員帳號
-export async function suspendMember(managerInfo){
-    const validity= Auth.inputCheck( managerInfo.querySelectorAll("input:not([type=hidden]),textarea") );
-    if(!validity) return;
-    const form= new FormData(managerInfo);
-    const member= managerInfo.closest('.memberInfo').querySelector('.memberID').dataset.memberid;
-    form.append('member',member);
-    form.append('type','suspendMember');
-    // console.log(form);
-    
+//會員詳細資訊
+export async function showMemberInfo(memberId){
     try{
-        const request= await fetch('/myShop/index?request=manager',{
+        const request= await fetch("/myShop/index?request=manager",{
             method: "POST",
-            headers: {
-                "Content-Type":"application/json"
+            headers:{
+                "Content-Type": "application/json"
             },
-            body: JSON.stringify(Object.fromEntries(form.entries()))
+            body: JSON.stringify({
+                type: 'fillMemberInfo',
+                member: memberId
+            })
         });
-        if(request.ok){
-            const response= await request.json();
-            // const response= await request.text();
-            // console.log(response);
-            
-            if(response.status===true){
-                bootstrap.Modal.getOrCreateInstance(managerInfo.closest('.modal')).hide();
-                // console.log(2234);
-                Swal.fire({
-                    title: "已將會員停權",
-                    icon: "success",
-                    showConfirmButton: false,
-                    timer: 1500
-                });
-                const info= document.getElementById(`infoDetail${member}`);
-                const act= info.querySelector("button[data-bs-target^='#activateMember']");
-                const sus= info.querySelector("button[data-bs-target^='#suspendMember']");
-                sus.setAttribute('disabled','');
-                sus.classList.replace('btn-outline-danger','btn-danger');
-                sus.textContent= '停用中';
-                act.removeAttribute('disabled');
-                act.classList.replace('btn-success','btn-outline-success');
-                act.textContent= '啟用';
-                managerInfo.closest('.memberInfo').classList.replace('border-success','border-danger');
-            }else{
-                console.log(`type= ${response.type}`);
-                if(response.type==='bothWrong'){
-                    Auth.prompt(managerInfo.querySelector('#managerAccountForSus'),'帳號錯誤');
-                    Auth.prompt(managerInfo.querySelector('#managerPasswordForSus'),'密碼錯誤');
-                }else if(response.type==='wrongAccount'){
-                    Auth.prompt(managerInfo.querySelector('#managerAccountForSus'),'帳號錯誤');
-                }else if(response.type==='wrongPwd'){
-                    Auth.prompt(managerInfo.querySelector('#managerPasswordForSus'),'密碼錯誤');
-                }else{
-                    throw new Error();
-                }
-            }
-        }
+        if(!request.ok) throw new Error();
+        const response= await request.text();
+        return response;
     }catch(e){
-        console.log(e.message);
-        console.log(e.stack);
-        UI.error();
+        UI.error(e.stack);
+        return '';
     }
 }
 
+//停權會員帳號
+export async function suspendMember(managerInfo){
+    await manageMemberAccount(managerInfo,'suspendMember','已將會員停權');
+}
+//啟用會員帳號
+export async function activateMember(managerInfo){
+    await manageMemberAccount(managerInfo,'activateMember','已啟用會員帳號');
+}
 
 //刪除會員帳號
-export async function delAccount(managerInfo){
-    const validity= Auth.inputCheck( managerInfo.querySelectorAll("input:not([type=hidden])") );
+export async function deleteMember(managerInfo){
+    await manageMemberAccount(managerInfo,'deleteMember','已註銷會員帳號');
+}
+
+//重設會員密碼
+export async function resetMemberPassword(managerInfo){
+    await manageMemberAccount(managerInfo,'resetMemberPassword','已重設會員密碼');
+}
+
+//會員帳號操作
+async function manageMemberAccount(managerInfo,action,promptTitle){
+    const validity= Auth.inputCheck( managerInfo.querySelectorAll("input,textarea") );
     if(!validity) return;
     const form= new FormData(managerInfo);
-    const member= managerInfo.closest('.memberInfo').querySelector('.memberID').dataset.memberid;
-    form.append('member',member);
-    form.append('type','delMember');    
+    const memberId= managerInfo.querySelector(`button[data-action="${action}"]`).dataset.memberid;
+    form.append('member',memberId);
+    form.append('type','manageMemberAccount');
+    form.append('action',action);    
     try{
         const request= await fetch('/myShop/index?request=manager',{
             method: "POST",
@@ -93,27 +69,34 @@ export async function delAccount(managerInfo){
             if(response.status===true){
                 bootstrap.Modal.getOrCreateInstance(managerInfo.closest('.modal')).hide();
                 Swal.fire({
-                    title: "刪除成功",
+                    title: promptTitle,
                     icon: "success",
                     showConfirmButton: false,
                     timer: 1500
                 });
-                setTimeout(()=>{ managerInfo.closest('.memberInfo').remove() },1000);
+
+                switch(action){
+                    case 'suspendMember':
+                        document.querySelector(`.memberInfo[data-memberid="${memberId}"] .border-primary`).classList.replace('border-primary','border-secondary');
+                        break;
+                    case 'activateMember':
+                        document.querySelector(`.memberInfo[data-memberid="${memberId}"] .border-secondary`).classList.replace('border-secondary','border-primary');
+                        break;
+                    case 'deleteMember':
+                        break;
+                }
+
+
             }else{
-                console.log(`type= ${response.type}`);
-                if(response.type==='bothWrong'){
-                    Auth.prompt(managerInfo.querySelector('#managerAccountForDel'),'帳號錯誤');
-                    Auth.prompt(managerInfo.querySelector('#managerPasswordForDel'),'密碼錯誤');
-                }else if(response.type==='wrongAccount'){
-                    Auth.prompt(managerInfo.querySelector('#managerAccountForDel'),'帳號錯誤');
-                }else if(response.type==='wrongPwd'){
-                    Auth.prompt(managerInfo.querySelector('#managerPasswordForDel'),'密碼錯誤');
+                (managerInfo.querySelectorAll('input[id^="managerPassword"]')).forEach((input)=> input.value='');
+                if(response.type==='wrongPwd'){
+                    Auth.prompt(managerInfo.querySelector('input[id^=managerPassword]'),'密碼錯誤');
                 }else{
                     throw new Error();
                 }
             }
         }
     }catch(e){
-        UI.error();
+        UI.error('Something wrong. Please check error log.');
     }
 }

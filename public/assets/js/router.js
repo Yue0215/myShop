@@ -37,8 +37,8 @@ function clickInCart(action, target){
         case 'cartOptChange':
             Cart.cartOptChange(target);
             break;
-        case 'delItem':
-            Cart.delItem(target);
+        case 'removeItem':
+            Cart.removeItem(target);
             break;
         case 'checkOut':
             Auth.checkStatus('bill_list');
@@ -129,8 +129,8 @@ async function clickInMember(action, target){
         case 'changePassword':
             Member.changePassword(target.closest('form'));
             break
-        case 'delSavedItem':
-            Member.delSavedItem(target);
+        case 'removeSavedItem':
+            Member.removeSavedItem(target);
             break;
         default:
 
@@ -139,12 +139,19 @@ async function clickInMember(action, target){
 async function clickInManager(action, target){
     // Auth.checkStatus(); //檢查登入時效
     switch(action){
-        case 'delAccount':
-            Manager.delAccount(target.closest('form'));
+        case 'deleteMember':
+            Manager.deleteMember(target.closest('form'));
             break;
         case 'suspendMember':
-            console.log('dsafdsa');
+            // console.log('dsafdsa');
             Manager.suspendMember(target.closest('form'));
+            break;
+        case 'resetMemberPassword':
+            Manager.resetMemberPassword(target.closest('form'));
+            break;
+        case 'logout':
+            localStorage.clear();
+            Member.logout();
             break;
         default:
 
