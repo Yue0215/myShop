@@ -6,9 +6,15 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Src\\Model\\' => array($baseDir . '/src/model'),
-    'Src\\Http\\' => array($baseDir . '/src/http'),
-    'Src\\Core\\' => array($baseDir . '/src/core'),
-    'Src\\Controller\\' => array($baseDir . '/src/controller'),
+    'Support\\' => array($baseDir . '/app/support'),
+    'Service\\' => array($baseDir . '/app/service'),
+    'Repository\\' => array($baseDir . '/app/repository'),
+    'Models\\' => array($baseDir . '/app/models'),
+    'Model\\ViewData\\' => array($baseDir . '/app/model/viewData'),
+    'Model\\' => array($baseDir . '/app/model'),
+    'Http\\' => array($baseDir . '/app/http'),
     'Fukuball\\Jieba\\' => array($vendorDir . '/fukuball/jieba-php/src/class'),
+    'Core\\' => array($baseDir . '/app/core'),
+    'Controller\\Page\\' => array($baseDir . '/app/controller/page'),
+    'Controller\\Action\\' => array($baseDir . '/app/controller/action'),
 );

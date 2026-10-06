@@ -14,37 +14,79 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
     public static $prefixLengthsPsr4 = array (
         'S' =>
         array (
-            'Src\\Model\\' => 10,
-            'Src\\Http\\' => 9,
-            'Src\\Core\\' => 9,
-            'Src\\Controller\\' => 15,
+            'Support\\' => 8,
+            'Service\\' => 8,
+        ),
+        'R' =>
+        array (
+            'Repository\\' => 11,
+        ),
+        'M' =>
+        array (
+            'Models\\' => 7,
+            'Model\\ViewData\\' => 15,
+            'Model\\' => 6,
+        ),
+        'H' =>
+        array (
+            'Http\\' => 5,
         ),
         'F' =>
         array (
             'Fukuball\\Jieba\\' => 15,
         ),
+        'C' =>
+        array (
+            'Core\\' => 5,
+            'Controller\\Page\\' => 16,
+            'Controller\\Action\\' => 18,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Src\\Model\\' =>
+        'Support\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/src/model',
+            0 => __DIR__ . '/../..' . '/app/support',
         ),
-        'Src\\Http\\' =>
+        'Service\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/src/http',
+            0 => __DIR__ . '/../..' . '/app/service',
         ),
-        'Src\\Core\\' =>
+        'Repository\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/src/core',
+            0 => __DIR__ . '/../..' . '/app/repository',
         ),
-        'Src\\Controller\\' =>
+        'Models\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/src/controller',
+            0 => __DIR__ . '/../..' . '/app/models',
+        ),
+        'Model\\ViewData\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/model/viewData',
+        ),
+        'Model\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/model',
+        ),
+        'Http\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/http',
         ),
         'Fukuball\\Jieba\\' =>
         array (
             0 => __DIR__ . '/..' . '/fukuball/jieba-php/src/class',
+        ),
+        'Core\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/core',
+        ),
+        'Controller\\Page\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/controller/page',
+        ),
+        'Controller\\Action\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/controller/action',
         ),
     );
 

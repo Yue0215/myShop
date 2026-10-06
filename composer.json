@@ -3,10 +3,17 @@
     "description": "Shopping system",
     "autoload": {
         "psr-4": {
-            "Src\\Core\\": "src/core/",
-            "Src\\Http\\": "src/http/",
-            "Src\\Model\\": "src/model/",
-            "Src\\Controller\\": "src/controller/"
+            "Controller\\Action\\": "app/controller/action/",
+            "Controller\\Page\\": "app/controller/page/",
+            "Http\\": "app/http/",
+            "Core\\": "app/core/",
+            "Model\\": "app/model/",
+            "Models\\": "app/models/",
+            "Models\\ManagerView\\": "app/models/managerView",
+            "Repository\\": "app/repository/",
+            "Service\\": "app/service/",
+            "Model\\ViewData\\": "app/model/viewData/",
+            "Support\\": "app/support/"
         }
     },
     "require": {
