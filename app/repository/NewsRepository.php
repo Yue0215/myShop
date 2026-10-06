@@ -16,8 +16,9 @@
             if(empty($newsData)) return [];
             $newsList= [];
             foreach($newsData as $n){
+                $newsId= (int)$n['id'];
                 $data=[
-                    'id'=> (int)$n['id'],
+                    'id'=> $newsId,
                     'status'=> \Models\newsStatus::from($n['status']),
                     'title'=> $n['title'],
                     'hashtag'=> $n['hashtag'],
@@ -26,7 +27,7 @@
                     'img'=> $n['img_path']
                 ];
                 $news= new News($data);
-                $newsList[]= $news;
+                $newsList[$newsId]= $news;
             }
             return $newsList;
         }
@@ -36,7 +37,7 @@
             $whereSql= '';
             $type= '';
             $params= [];
-            $limit= [];
+            $limit= ['sql'=>'','params'=>[]];
             if(isset($conditions['id'])){
                 $whereCond[]= 'id=?';
                 $type.= 'i';
@@ -79,12 +80,8 @@
             return ['whereSql'=>$whereSql, 'type'=>$type, 'params'=>$params, 'limit'=>$limit];
         }
         public function getNewsByConditions($conditions){
-            // $query= $this->buildNewsConditions($conditions);
-            // $sql= "SELECT id,title,status,img_path,hashtag,content,launch_time FROM news {$query['whereSql']} ORDER BY launch_time DESC";
-            // $result= $this->dblink->selectPlural($sql,$query['type'],$query['params']);
-            // $newsList= $this->transToNewsList($result);
-            getListByConditions($conditions);
-            return $newsList[0]??[];
+            $newsList= $this->getListByConditions($conditions);
+            return $newsList[$conditions['id']]??[];
         }
         public function getListByConditions($conditions){
             $query= $this->buildNewsConditions($conditions);
