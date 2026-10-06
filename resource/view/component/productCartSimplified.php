@@ -1,7 +1,7 @@
 <?php
     $id= $productCard->get('id');
     $name= $productCard->get('name');
-    $imgs= $productCard->get('imgs');
+    $imgs= $productCard->get('imgs')??[DEFAULT_PRODUCT_IMG];
     $options= $productCard->get('productOptions');
     $priceRange= implode('-',$productCard->get('priceRange'));
     $firstAvailableOpt= $productCard->getFirstAvailableOption();

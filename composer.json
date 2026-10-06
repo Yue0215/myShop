@@ -9,6 +9,7 @@
             "Core\\": "app/core/",
             "Model\\": "app/model/",
             "Models\\": "app/models/",
+            "Models\\ManagerView\\": "app/models/managerView",
             "Repository\\": "app/repository/",
             "Service\\": "app/service/",
             "Model\\ViewData\\": "app/model/viewData/",

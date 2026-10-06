@@ -95,6 +95,7 @@
 
         public function login($account,$password){
             $result= [];
+            //管理者
             if($account===MANAGER_ACCOUNT && $password===MANAGER_PASSWORD){
                 $result= ['status'=>true, 'role'=>'manager'];
                 session_regenerate_id(true);
@@ -103,7 +104,12 @@
                 Session::set('user_id',0);
                 Session::set('last_activity',time());
                 Session::set('timeout', time()+MANAGER_AUTH_LIMIT_TIME);
+            }else if($account===MANAGER_ACCOUNT){
+                $result= ['status'=>false,'type'=>'wrongPwd'];
+            }else if($password===MANAGER_PASSWORD){
+                $result= ['status'=>false,'type'=>'wrongAccount'];
             }else{
+                // 會員
                 $sql= 'SELECT id,password,status,saved_item,cart_item FROM member WHERE account=?';
                 $data= $this->dblink->selectPlural($sql,'s',$account);
                 if(count($data)===1){

@@ -17,6 +17,7 @@
             session_unset();
             session_destroy();
         }
+        //關閉Session寫入權限+釋放Session檔案鎖(仍可讀)
         public static function close(){
             if (session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();

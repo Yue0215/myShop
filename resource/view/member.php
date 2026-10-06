@@ -1,7 +1,7 @@
 <?php
     use Support\Util;
     $account= Util::escape($member->get('account'));
-    $img= ASSETS_BASE_PATH.Util::escape($member->get('img'));
+    $img= (!empty($member->get('img'))? MEMBER_IMG_PATH.$member->get('img') : DEFAULT_MEMBER_IMG);
     $phone= Util::escape($member->get('phone'));
     $mail= Util::escape($member->get('mail'));
     $isMailVerify= $member->get('isMailVerify');
@@ -25,8 +25,10 @@
         <div class="row justify-content-center">
             <!--頭貼-->
             <div class="col-12 col-lg-3 text-center">
-                <img src="<?=$img?>" id="memberImg" class="rounded-circle" alt="會員照片">
-                <p class="h3 my-3 fw-bold"><?=$account?></p>
+                <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#changeMemberImg">
+                    <img src="<?=$img?>" id="memberImg" class="rounded-circle" alt="會員照片">
+                </button>
+                <p class="h3 my-3 fw-bold" id="memberName"><?=$account?></p>
             </div>
             <div class="col-12 col-lg-9 rounded-2">
                 <ul class="nav nav-pills nav-fill" role="tablist">
@@ -48,30 +50,55 @@
                                 $mailVerifyIcon;
                                 if(!empty($mail)){
                                     if(!$isMailVerify){
-                                        $mailVerifyIcon= "<button type='button' class='btn btn-secondary rounded-pill text-nowrap'>驗證信箱</button>";
+                                        $mailVerifyIcon= "<button type='button' class='btn btn-secondary rounded-pill text-nowrap mx-1'>驗證信箱</button>";
                                     }else{
-                                        $mailVerifyIcon= "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='#26ae4c' class='bi bi-check-circle-fill' viewBox='0 0 16 16'>
-                                            <path d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z'/>
-                                            </svg>";
+                                        $mailVerifyIcon= 
+                                        "<span class='mx-1'>
+                                            <svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='#26ae4c' class='bi bi-check-circle-fill' viewBox='0 0 16 16'>
+                                                <path d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z'/>
+                                            </svg>
+                                        </span>";
                                     }
                                 }
-                                foreach(['帳號'=>'account','生日'=>'birthday','連絡電話'=>'phone','信箱'=>'mail'] as $title=>$index){
-                                    $value=${$index}?:'無資料';
-                                    $icon= ($index==='mail'?$mailVerifyIcon:'');
-                                    echo <<<HTML
-                                            <div class="row g-0 my-2 py-1 justify-content-center">
-                                                <label for=$index class="col-12 col-sm-3 form-label fs-4 fw-bold priText">$title</label>
-                                                <div class="col-12 col-sm-8 showField">    
-                                                    <p class="form-control-plaintext ms-2 fs-5 memberInfoValue">$value $icon</p>
-                                                </div>
-                                                <div class="col-12 col-sm-8 inputField hide">
-                                                    <input type="text" class="form-control fs-5" id="$index" name="$index" value=$value autocomplete="username" required>
-                                                    <div class="text-end prompt"></div>
-                                                </div>
-                                            </div>
-HTML;
-                                }
                             ?>
+                            <!--帳號名稱-->
+                            <div class="row g-0 my-2 py-1 justify-content-center">
+                                <label for="account" class="col-12 col-sm-3 form-label fs-4 fw-bold priText">帳號</label>
+                                <div class="col-12 col-sm-8 inputField">
+                                    <input type="text" class="form-control-plaintext fs-5" id="account" name="account" value="<?=$account?>" required readonly>
+                                    <div class="text-end prompt"></div>
+                                </div>
+                            </div>
+                            <!--生日-->
+                            <div class="row g-0 my-2 py-1 justify-content-center">
+                                <label for="birthday" class="col-12 col-sm-3 form-label fs-4 fw-bold priText">生日</label>
+                                <div class="col-12 col-sm-8 inputField">
+                                    <input type="date" class="form-control-plaintext fs-5" id="birthday" name="birthday" min="1911-01-01" value="<?=$birthday?>" readonly>
+                                    <div class="text-end prompt"></div>
+                                </div>
+                            </div>
+                            <!--電話-->
+                            <div class="row g-0 my-2 py-1 justify-content-center">
+                                <label for="phone" class="col-12 col-sm-3 form-label fs-4 fw-bold priText">連絡電話</label>
+                                <div class="col-12 col-sm-8 inputField">
+                                    <input type="tel" class="form-control-plaintext fs-5" id="phone" name="phone" pattern="^\d*$" value="<?=$phone?>" readonly>
+                                    <div class="text-end prompt"></div>
+                                </div>
+                            </div>                            
+                            <!--信箱-->
+                            <div class="row g-0 my-2 py-1 justify-content-center">
+                                <label for="mail" class="col-12 col-sm-3 form-label fs-4 fw-bold priText">信箱</label>
+                                <div class="col-12 col-sm-8 inputField">
+                                    <input type="email" class="form-control-plaintext fs-5" id="mail" name="mail" value="<?=$mail?>" required readonly>
+                                    <div class="text-end prompt"></div>
+                                </div>
+                            </div>
+
+
+
+
+
+
                             <!-- <div class="row g-0 my-2 py-1 justify-content-center"> -->
                                 <!--常用收件地址-->
                                 <!-- <label for="address" class="col-12 col-sm-3 form-label fs-4 fw-bold priText">常用地址</label>
@@ -133,20 +160,20 @@ HTML;
                                     </div>
                                 </div>
                             </div> -->
-                            <!--修改密碼-->
-                            <div class="my-2 py-1 pe-sm-3 w-100 text-end inputField hide">
-                                <button type="button" class="btn btn-secondary fs-5 fw-bold" data-bs-toggle="modal" data-bs-target="#staticBackdrop">修改密碼</button>
+                            <!--修改個人資料-->
+                            <div class="my-2 py-1 pe-sm-3 w-100 text-end changePassword hide">
+                                <button type="button" class="btn btn-secondary fs-5 fw-bold" data-bs-toggle="modal" data-bs-target="#changePasswordModal">修改密碼</button>
                             </div>
                             <div class="col-12 text-center pt-3">
-                                <div id="editOpt" class="w-100 text-end hide">
-                                    <button type="button" id="submitEdit" class="btn btn-primary w-25 me-2 fs-5" data-action="submitEdit">儲存</a>
+                                <div id="editOptions" class="w-100 text-end hide">
+                                    <button type="button" id="submitEdit" class="btn btn-primary w-25 me-2 fs-5" data-action="confirmEdit">儲存</a>
                                     <button type="button" id="cancelEdit" class="btn btn-primary w-25 fs-5" data-action="cancelEdit">取消</button>
                                 </div>
                                 <button type="button" class="btn btn-primary me-2 fs-5" data-action="editPersonalInfo">修改個人資料</button>
                             </div>
                         </form>
                         <!--修改密碼-->
-                        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                        <div class="modal fade" id="changePasswordModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
                                     <div class="modal-header">
@@ -155,24 +182,48 @@ HTML;
                                     </div>
                                     <div class="modal-body">
                                         <form id="changePassword">
-                                            <div class="row g-0 my-3 align-items-center inputField">
-                                                <label for="oldPwd" class="col-5 fs-5">請輸入舊密碼: </label>
-                                                <div class="col-7 position-relative">
-                                                    <input type="text" class="form-control fs-5" name="oldPwd" id="oldPwd" autofocus required>
+                                            <div class="row g-0 my-3 align-items-center">
+                                                <label for="oldPassword" class="col-5 fs-5">請輸入舊密碼: </label>
+                                                <div class="col-7 inputField">
+                                                    <input type="text" class="form-control fs-5" name="oldPassword" id="oldPassword" autofocus required>
                                                     <div class="text-end prompt"></div>
                                                 </div>
                                             </div>
-                                            <div class="row g-0 my-3 align-items-center inputField">
-                                                <label for="newPwd" class="col-5 fs-5">請輸入新密碼: </label>
-                                                <div class="col-7">
-                                                    <input type="text" class="form-control fs-5" name="newPwd" id="newPwd" autofocus required minlength="8" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).*$">
-                                                    
+                                            <div class="row g-0 my-3 align-items-center">
+                                                <label for="newPassword" class="col-5 fs-5">請輸入新密碼: </label>
+                                                <div class="col-7 inputField">
+                                                    <input type="text" class="form-control fs-5" name="newPassword" id="newPassword" autofocus required minlength="8" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).*$">
                                                     <div class="text-end prompt"></div>
                                                 </div>
                                                 <div class="initialilg text-end text-muted mt-1 ps-1">至少8位(須含數字、英文大小寫字母各一)</div>
                                             </div>
                                             <div class="mt-4 w-100 text-center">
                                                 <button type="submit" class="btn btn-primary mx-auto" data-action="changePassword">更改密碼</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--修改頭貼-->
+                        <div class="modal fade" id="changeMemberImg" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <p class="modal-title fw-bold fs-4" id="staticBackdropLabel">修改照片</p>
+                                        <button type="button" class="btn-close m-2" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form id="changePassword">
+                                            <div class="row g-0 my-5 align-items-center">
+                                                <label for="oldPassword" class="col-5 fs-5">請上傳新照片: </label>
+                                                <div class="col-7 inputField">
+                                                    <input type="file" class="form-control fs-5" name="newImg" id="newImg" accept="image/*" required>
+                                                    <div class="text-end prompt"></div>
+                                                </div>
+                                            </div>
+                                            <div class="mt-4 w-100 text-center">
+                                                <button type="submit" class="btn btn-primary mx-auto" data-action="changeMemberImg">確認修改</button>
                                             </div>
                                         </form>
                                     </div>

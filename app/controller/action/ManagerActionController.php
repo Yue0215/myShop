@@ -27,17 +27,25 @@
             // if(!empty($data)) extract($data,EXTR_SKIP);
             require_once BASE_PATH.'/resource/view/component/managerView/memberCardContent.php';
         }
-
+        public function editNote($param){
+            $result= $this->mr->updateInfoById($param['member'],['managerNote'=>$param['note']]);
+            echo json_encode(['status'=>($result?true:false)]);
+        }
         public function manageMemberAccount($param){
             $action= $param['action'];
             $check= $this->managerCheck($param['password']);
             if($check===true){
                 switch($action){
                     case 'deleteMember':
-                        $result= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason']]);
+                        // $result= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason']]);
+                        //清空收藏、購物車紀錄
+                        $result= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason'],'savedItems'=>null,'cart'=>null]);
                         break;
                     case 'suspendMember':
                         $result= $this->mr->updateInfoById($param['member'],['status'=>'已停權','statusChangeReason'=>$param['statusChangeReason']]);
+                        break;
+                    case 'activateMember':
+                        $result= $this->mr->updateInfoById($param['member'],['status'=>'使用中','statusChangeReason'=>'']);
                         break;
                     case 'resetMemberPassword':
                         $result= $this->mr->updateInfoById($param['member'],['password'=>password_hash($param['newMemberPassword'],PASSWORD_BCRYPT)]);
@@ -51,14 +59,20 @@
 
         }
 
+        public function fillProductInfo($param){
+            $id= (int)$param['product'];
+            $product= $this->pr->getById($id);
+            // if(!empty($data)) extract($data,EXTR_SKIP);
+            require_once BASE_PATH.'/resource/view/component/managerView/productCardContent.php';
+        }
         // public function deleteMember($param){
-        //     $check= $this->managerCheck($param['password']);
-        //     if($check===true){
-        //         $delete= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason']]);
-        //         echo json_encode(['status'=>($delete?true:false)]);
-        //     }else{
-        //         echo $check;
-        //     }
+            // $check= $this->managerCheck($param['password']);
+            // if($check===true){
+            //     $delete= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason']]);
+            //     echo json_encode(['status'=>($delete?true:false)]);
+            // }else{
+            //     echo $check;
+            // }
         // }
         // public function suspendMember($param){
         //     $check= $this->managerCheck($param['password']);

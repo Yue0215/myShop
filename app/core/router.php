@@ -38,11 +38,11 @@
 
     ];
     $action=[
-        'auth' => AuthActionController::class,
-        'cart' => CartActionController::class,
-        'save' => SaveActionController::class,
-        'manager' => ManagerActionController::class,
-        'member' => MemberActionController::class,
+        'auth' => ['controller'=> AuthActionController::class, 'needAuth'=>false],
+        'cart' => ['controller'=> CartActionController::class, 'needAuth'=>false],
+        'save' => ['controller'=> SaveActionController::class, 'needAuth'=>false],
+        'manager' => ['controller'=> ManagerActionController::class, 'needAuth'=>true],
+        'member' => ['controller'=> MemberActionController::class, 'needAuth'=>true],
     ];
 
     $container= new Container();
@@ -51,9 +51,13 @@
     //邏輯處理
     if(isset($requestParam) && isset($action[$requestParam])){
         // echo "controller: {$action[$requestParam]";
-        $route= $action[$requestParam];
-        
-        $controller= $container->get($action[$requestParam]);
+        //操作是否需要權限
+        if($action[$requestParam]['needAuth'] && !AuthProcessing::check()){
+            // Session::close();
+            return json_encode(['status'=>false]); 
+            exit;
+        }
+        $controller= $container->get($action[$requestParam]['controller']);
         $param= json_decode(file_get_contents('php://input'), true);
         $method= $param['type'];
         // echo "type= $method";
@@ -63,12 +67,13 @@
     
     //頁面    
     }else if(isset($page[$request])){
+        //頁面是否需要權限
         if($page[$request]['needAuth'] && !AuthProcessing::check()){
-            Session::close();
+            // Session::close();
             header("Location: auth",true,302);
             exit;
         }
-        Session::close();
+        Session::close(); //頁面不會更改Session
         $route= $page[$request];
         $controller= $container->get($route['controller']);
         $controller->{$route['method']}();

@@ -218,3 +218,4 @@ export function closeItem(item){
     //商品數量、價格重置
     setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1);
 }
+

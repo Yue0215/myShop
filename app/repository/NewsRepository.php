@@ -31,9 +31,12 @@
             return $newsList;
         }
         private function buildNewsConditions($conditions){
+            if(empty($conditions)) return ['whereSql'=>'', 'type'=>'', 'params'=>[], 'limit'=>['sql'=>'','params'=>[]]];
             $whereCond= [];
+            $whereSql= '';
             $type= '';
             $params= [];
+            $limit= [];
             if(isset($conditions['id'])){
                 $whereCond[]= 'id=?';
                 $type.= 'i';
@@ -64,23 +67,31 @@
             //     }
             //     $type.= 's';
             // }
-            $whereSql= 'WHERE '.implode(' AND ',$whereCond);
-            $sql= "SELECT id,title,status,img_path,hashtag,content,launch_time FROM news $whereSql ORDER BY launch_time DESC";
-            // $result= $this->dblink->selectPlural($sql,$type,$params);
-            // $newsList= $this->transToNewsList($result);
-            return ['whereSql'=>$whereSql,'type'=>$type,'params'=>$params];
+            if(isset($conditions['limit'])){
+                if(is_array($conditions['limit'])){
+                    $limit= ['sql'=>'LIMIT ?,?','params'=>$conditions['limit']];
+                }else{
+                    $limit= ['sql'=>'LIMIT 0,?','params'=>[$conditions['limit']]];
+                }
+            }
+
+            if(!empty($whereCond)) $whereSql= 'WHERE '.implode(' AND ',$whereCond);
+            return ['whereSql'=>$whereSql, 'type'=>$type, 'params'=>$params, 'limit'=>$limit];
         }
         public function getNewsByConditions($conditions){
-            $query= $this->buildNewsConditions($conditions);
-            $sql= "SELECT id,title,status,img_path,hashtag,content,launch_time FROM news {$query['whereSql']} ORDER BY launch_time DESC";
-            $result= $this->dblink->selectPlural($sql,$query['type'],$query['params']);
-            $newsList= $this->transToNewsList($result);
+            // $query= $this->buildNewsConditions($conditions);
+            // $sql= "SELECT id,title,status,img_path,hashtag,content,launch_time FROM news {$query['whereSql']} ORDER BY launch_time DESC";
+            // $result= $this->dblink->selectPlural($sql,$query['type'],$query['params']);
+            // $newsList= $this->transToNewsList($result);
+            getListByConditions($conditions);
             return $newsList[0]??[];
         }
         public function getListByConditions($conditions){
             $query= $this->buildNewsConditions($conditions);
-            $sql= "SELECT id,title,status,img_path,hashtag,content,launch_time FROM news {$query['whereSql']} ORDER BY launch_time DESC";
-            $result= $this->dblink->selectPlural($sql,$query['type'],$query['params']);
+            // echo "sql= {$query['limit']['sql']}, params= ";
+            // var_dump($query['limit']['params']);
+            $sql= "SELECT id,title,status,img_path,hashtag,content,launch_time FROM news {$query['whereSql']} ORDER BY launch_time DESC {$query['limit']['sql']}";
+            $result= $this->dblink->selectPlural($sql, $query['type'].str_repeat('i',count($query['limit']['params'])), array_merge($query['params'],$query['limit']['params']));
             $newsList= $this->transToNewsList($result);
             return $newsList;
         }

@@ -1,7 +1,7 @@
 <?php
     $id= $productCard->get('id');
     $name= $productCard->get('name');
-    $imgs= $productCard->get('imgs');
+    $imgs= $productCard->get('imgs')??[DEFAULT_PRODUCT_IMG];
     $options= $productCard->get('productOptions');
     $priceRange= implode('-',$productCard->get('priceRange'));
     $firstAvailableOpt= $productCard->getFirstAvailableOption();
@@ -87,13 +87,13 @@ HTML;
                                     // $isFirst= true;
                                     if(!isset($firstAvailableOpt)){
                                         echo "<figure class='carousel-item h-100 w-100 text-center active'>
-                                                <img src='".ASSETS_BASE_PATH.($imgs[0] ?? 'img/defaults/productNoImg.jpg' )."' class='d-block h-100 m-auto' alt='{$name}商品照'>
+                                                <img src='".ASSETS_BASE_PATH.($imgs[0])."' class='d-block h-100 m-auto' alt='{$name}商品照'>
                                             </figure>";
                                     }else{
                                         $isFirst= true;
                                         foreach($options as $option){
                                             echo "<figure class='carousel-item h-100 w-100 text-center". (($option->get('id')===$firstAvailableOpt && $isFirst)?' active':'') ."'>
-                                                    <img src='".ASSETS_BASE_PATH.($option->get('imgs')[0] ?? $imgs[0] ?? 'img/defaults/productNoImg.jpg' )."' class='d-block h-100 m-auto' alt='{$option->get('name')}規格照'>
+                                                    <img src='".ASSETS_BASE_PATH.($option->get('imgs')[0] ?? $imgs[0])."' class='d-block h-100 m-auto' alt='{$option->get('name')}規格照'>
                                                 </figure>";
                                             if($option->get('id')===$firstAvailableOpt) $isFirst= false;
                                         }

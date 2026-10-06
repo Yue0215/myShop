@@ -5,6 +5,7 @@
 
     use Repository\MemberRepository;
     use Repository\ProductRepository;
+    use Repository\NewsRepository;
     use Repository\CartRepository;
 
     use Model\ViewData\MemberViewData;
@@ -14,10 +15,12 @@
     class AuthPageController{
         private MemberRepository $mr;
         private ProductRepository $pr;
+        private NewsRepository $nr;
         private CartRepository $cr;
-        public function __construct(MemberRepository $mr, ProductRepository $pr, CartRepository $cr){
+        public function __construct(MemberRepository $mr, ProductRepository $pr,NewsRepository $nr, CartRepository $cr){
             $this->mr= $mr;
             $this->pr= $pr;
+            $this->nr= $nr;
             $this->cr= $cr;
         }
         public function auth(){
@@ -28,13 +31,13 @@
         public function member(){
             $page= 'member';
             $data= MemberViewData::member(AuthProcessing::getId(),$this->mr,$this->pr,$this->cr);
-            Util::view($page,$data);
+            Util::view($page,$data,);
         }
         public function manager(){
             $page= 'manager';
-            $data= ManagerViewData::manager($this->mr,$this->pr);
+            $data= ManagerViewData::manager($editPart,$this->mr,$this->pr,$this->nr);
             // Util::view($page,$data,lite_navbar:true);
-            Util::view($page,$data);
+            Util::view($page,$data,lite_navbar:true);
         }
     }
 ?>

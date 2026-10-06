@@ -1,21 +1,23 @@
 <?php
     namespace Models;
     
-    require_once BASE_PATH.'/app/models/memberStatus.php';
+    use Models\memberStatus;
+
     class Member{
         private int $id;
         private string $account;
         private string $password;
         private memberStatus $status;
-        private string $statusChangeReason;
-        private string $img;
+        private ?string $statusChangeReason;
+        private ?string $img;
         private ?string $phone;
         private ?string $mail;
         private bool $isMailVerify;
         private ?\DateTime $birthday;
         private ?array $savedItems; //[productId]
         private ?array $cart; //[ productId=>[optionId=>quantity] ]
-        private ?string $pickInfo; //類別
+        private ?string $pickInfo; //待處理
+        private ?string $managerNote;
         private \DateTime $createdTime;
 
         public function __construct($data){
@@ -32,6 +34,7 @@
             $this->savedItems= $data['savedItems'];
             $this->cart= $data['cart'];
             $this->pickInfo= $data['pickInfo'];
+            $this->managerNote= $data['managerNote'];
             $this->createdTime= $data['createdTime'];
         }
         public function get($attr){

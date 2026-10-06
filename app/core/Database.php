@@ -23,6 +23,8 @@
         public function selectPlural($sql,$paramType=null,$param=null){
             // echo htmlspecialchars($sql)."<br>";
             $stmt= $this->link->prepare($sql);
+            // echo "param:<br>";
+            // var_dump($param);
             if(!empty($paramType) && !empty($param)){
                 if(is_array($param)){
                     $stmt->bind_param($paramType,...$param);

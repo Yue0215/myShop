@@ -12,7 +12,10 @@
         private string $ingredient;
         private int $price;
         private int $stock;
-        private \DateTime $launchTime;
+        private ?\DateTime $launchedTime;
+        private ?\DateTime $removedTime;
+        private \DateTime $createdTime;
+        private \DateTime $updatedTime;
         private array $imgs;
 
         public function __construct($data){
@@ -23,7 +26,11 @@
             $this->ingredient= $data['ingredient'];
             $this->price= $data['price'];
             $this->stock= $data['stock'];
-            $this->launchTime= $data['launchTime'];
+            // $this->launchTime= $data['launchTime'];
+            $this->launchedTime= $data['launchedTime'];
+            $this->removedTime= $data['removedTime'];
+            $this->createdTime= $data['createdTime'];
+            $this->updatedTime= $data['updatedTime'];
             $this->imgs= $data['imgs'];
         }
 
@@ -31,7 +38,7 @@
             if($this->$attr instanceof \BackedEnum){
                 return $this->$attr->value??'';
             }else if($this->$attr instanceof \DateTime){
-                return $this->$attr->format('Y-m-d');
+                return $this->$attr->format('Y-m-d  H:i:s');
             }else{
                 if(is_array($this->$attr)) return $this->$attr ?? [];
                 return $this->$attr ?? null;

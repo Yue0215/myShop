@@ -148,7 +148,7 @@ a:hover {
 .dropdown-item.active, .dropdown-item:active {
   background-color: var(--secondaryColor);
 }
-.itemOption .dropdown-toggle::after{
+.itemOption .dropdown-toggle::after, #manager .dropdown-toggle::after {
   content: none;
 }
 
@@ -686,13 +686,15 @@ textarea[name='address[]'] {
 .memberInfo.suspended {
   border-color: rgb(220, 53, 69);
 } */
-.memberInfo:hover .infoBack,.editItem:hover .editItemBack {
-  /* background-color: #503c32; */
-  
+/* .memberInfo:hover .infoBack,.editItem:hover .editItemBack, .productInfo:hover .infoBack {
+  visibility: visible;
+  opacity: 0.9;
+} */
+.memberInfo:hover .infoBack, .productInfo:hover .infoBack, .newsInfo:hover .infoBack {
   visibility: visible;
   opacity: 0.9;
 }
-.memberInfo .infoBack {
+.memberInfo .infoBack, .productInfo .infoBack, .newsInfo .infoBack {
   left: 0px ;
   top: 0px ;
   background-color: color-mix(in srgb, var(--primaryColor) 70%,  transparent) ;
@@ -702,20 +704,20 @@ textarea[name='address[]'] {
 
   transition: opacity 0.3s ease 0.05s;
 }
-.memberInfo .infoBack button {
+.memberInfo .infoBack button, .productInfo .infoBack button, .newsInfo .infoBack button {
   width: 25%;
   height: 25%;
 }
-.memberInfo .infoBack button:first-child {
+.memberInfo .infoBack button:first-child, .productInfo .infoBack button:first-child, .newsInfo .infoBack button:first-child {
   background-color:#0a9a05;
 }
-.memberInfo .infoBack button:nth-child(2) {
+.memberInfo .infoBack button:nth-child(2), .productInfo .infoBack button:nth-child(2), .newsInfo .infoBack button:nth-child(2) {
   background-color:#b6003b;
 }
-.memberInfo img.round-circle {
+/* .memberInfo img.round-circle {
   aspect-ratio:1/1;
-}
-.memberInfo .card-body>p {
+} */
+.memberInfo .card-body>p, .productInfo .card-body>p, .newsInfo .card-body>p {
   word-break:break-all;
 }
 [id^='memberInfoDetail'], [id^='delAccount'] {
@@ -729,5 +731,21 @@ textarea[name='address[]'] {
   
   object-fit: cover;
   aspect-ratio: 1/1;
-  clip-path: circle(50%);
+  /* clip-path: circle(50%); */
+}
+
+.productID~img, .newsID~img {
+  /* object-fit: cover; */
+  height: 15rem;
+}
+
+#memberInfoDetail th, #productInfoDetail th {
+  width: 5em;
+}
+#manager table {
+  border-collapse: separate;
+  border-spacing: 1rem;
+}
+button[data-bs-target='#productInfoDetail'] {
+  z-index: 1051;
 }

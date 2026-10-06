@@ -4,7 +4,8 @@
     use Support\Util;
     use Core\Database;
     use Models\Member;
-    require_once BASE_PATH.'/app/models/memberStatus.php';
+    use Models\MemberSimplified;
+    use Models\memberStatus;
 
     class MemberRepository{
         private $dblink;
@@ -21,15 +22,16 @@
                     'account'=> $m['account'],
                     'password'=> $m['password'],
                     'status'=> \Models\memberStatus::from($m['status']),
-                    'statusChangeReason'=> $m['status_change_reason']??'無資料',
+                    'statusChangeReason'=> $m['status_change_reason'],
                     'img'=> $m['img_path'],
                     'phone'=> $m['phone'],
-                    'mail'=> $m['mail']??'',
+                    'mail'=> $m['mail'],
                     'isMailVerify'=> $m['mail_verify']??false,
                     'birthday'=> (empty($m['birthday'])?null:new \DateTime($m['birthday'])),
                     'savedItems'=> json_decode($m['saved_item']??'[]',true),
                     'cart'=> json_decode($m['cart_item']??'[]',true),
-                    'pickInfo'=> $m['pick_info']??'', //待處理
+                    'pickInfo'=> $m['pick_info'], //待處理
+                    'managerNote'=> $m['manager_note'],
                     'createdTime'=> new \DateTime($m['created_time'])
                 ];
                 $member= new Member($data);
@@ -37,9 +39,25 @@
             }
             return $members;
         }
-        
+        private function transToSimplifiedMembers($memberData){
+            if(empty($memberData)) return [];
+            $simplifiedMembers= [];
+            foreach($memberData as $m){
+                $id= (int)$m['id'];
+                $data=[
+                    'id'=> $id,
+                    'account'=> $m['account'],
+                    'status'=> memberStatus::from($m['status']),
+                    'img'=> $m['img_path'],
+                ];
+                $member= new MemberSimplified($data);
+                $simplifiedMembers[$id]= $member;
+            }
+            return $simplifiedMembers;
+        }
+
         public function getById($id){
-            $sql= 'SELECT id,account,password,status,status_change_reason,img_path,phone,mail,mail_verify,birthday,saved_item,cart_item,pick_info,created_time FROM member WHERE id=?';
+            $sql= 'SELECT id,account,password,status,status_change_reason,img_path,phone,mail,mail_verify,birthday,saved_item,cart_item,pick_info,manager_note,created_time FROM member WHERE id=?';
             $result= $this->dblink->selectPlural($sql,'i',$id);
             $members= $this->transToMembers($result);
             return $members[$id]??null;
@@ -65,18 +83,19 @@
         }
 
         private function buildMemberInfo($data){
+            if(empty($data)) return [];
             $info= [];
-            $columns= ['account'=>'account','password'=>'password','status'=>'status','statusChangeReason'=>'status_change_reason','img'=>'img_path','phone'=>'phone','mail'=>'mail','mail_verify'=>'mailVerify','birthday'=>'birthday','savedItems'=>'saved_item','cart'=>'cart_item','pickInfo'=>'pick_info'];
+            $columns= ['account'=>'account','password'=>'password','status'=>'status','statusChangeReason'=>'status_change_reason','img'=>'img_path','phone'=>'phone','mail'=>'mail','mail_verify'=>'mailVerify','birthday'=>'birthday','savedItems'=>'saved_item','cart'=>'cart_item','pickInfo'=>'pick_info','managerNote'=>'manager_note'];
             foreach($columns as $name=>$column){
                 if(isset($data[$name])){
-                    $info[$column]= $data[$name];       
+                    $info[$column]= $data[$name]?:null;       
                 }
             }
             return $info;
         }
 
 
-        public function getListByConditions($conditions){
+        public function getManagerViewListByConditions($conditions){
             $info= $this->buildMemberInfo($conditions);
             $whereSql= (!empty($info)? 'WHERE '.implode('=?,',array_keys($info)).'=?':'');
             $sortSql= 'ORDER BY '.($conditions['sort']??'created_time');
@@ -86,7 +105,7 @@
             $result= $this->dblink->selectPlural($sql, str_repeat('s',count($info)), array_values($info));
             // $newsList= $this->transToMembers($result);
             // return $newsList;
-            return $result;
+            return $this->transToSimplifiedMembers($result);
         }
         public function save($id,$product){
             return $success;

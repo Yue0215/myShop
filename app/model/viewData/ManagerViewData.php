@@ -3,12 +3,14 @@
 
     use Repository\MemberRepository;
     use Repository\ProductRepository;
+    use Repository\NewsRepository;
 
     class ManagerViewData{
-        public static function manager(MemberRepository $mr,ProductRepository $pr){
-            $members= $mr->getListByConditions([]); //取得所有會員資料
-            $products= $pr->getListByConditions([]);
-            return ['members'=>$members,'products'=>$products];
+        public static function manager($editPart,MemberRepository $mr,ProductRepository $pr,NewsRepository $nr){
+            $members= $mr->getManagerViewListByConditions(['limit'=>24]); //取得所有會員資料
+            $productCards= $pr->getListByConditions(['limit'=>24]);
+            $newsList= $nr->getListByConditions(['limit'=>24]);
+            return ['members'=>$members,'productCards'=>$productCards,'newsList'=>$newsList];
         }
     }
 ?>

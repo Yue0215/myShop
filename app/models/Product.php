@@ -16,6 +16,8 @@
         private string $description;
         private array $imgs;
         private array $productOptions;
+        private \DateTime $createdTime;
+        private \DateTime $updatedTime;
 
         public function __construct($data){
             $this->id= $data['id'];
@@ -29,6 +31,8 @@
             $this->description= $data['description'];
             $this->imgs= $data['imgs'];
             $this->productOptions= $data['productOptions'];
+            $this->createdTime= $data['createdTime'];
+            $this->updatedTime= $data['updatedTime'];
         }
         public function get($attr){
             if($attr==='category'){
@@ -36,6 +40,8 @@
             }
             if($this->$attr instanceof \BackedEnum){
                 return $this->$attr->value??'';
+            }else if($this->$attr instanceof \DateTime){
+                return $this->$attr->format('Y-m-d');
             }else{
                 if(is_array($this->$attr)) return $this->$attr ?? [];
                 return $this->$attr ?: null;

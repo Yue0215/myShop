@@ -3,6 +3,7 @@ import * as Util from "./util.js";
 import * as Auth from "./auth.js";
 import * as Product from "./product.js";
 
+//會員相關操作
 //會員詳細資訊
 export async function showMemberInfo(memberId){
     try{
@@ -25,6 +26,60 @@ export async function showMemberInfo(memberId){
     }
 }
 
+//編輯會員備註
+export function editNote(noteField){
+    toggleNoteView(noteField,true);
+}
+//取消
+export function cancleEditNote(noteField){
+    noteField.reset();
+    toggleNoteView(noteField,false);
+}
+function toggleNoteView(noteField,editable){
+    noteField.querySelectorAll('button[data-action="confirmEditNote"],button[data-action="cancleEditNote"]').forEach((btn)=>btn.classList.toggle("hide",!editable));
+    noteField.querySelector('button[data-action="editNote"]').classList.toggle("hide",editable);
+    const note= noteField.querySelector('textarea#note');
+    note.readOnly= !editable;
+    if(editable){
+        note.classList.replace('form-control-plaintext','form-control');
+        note.focus();
+    }else{
+        note.classList.replace('form-control','form-control-plaintext');
+    }
+}
+
+//確認
+export async function confirmEditNote(noteField){
+    const form= new FormData(noteField);
+    const memberId= noteField.querySelector('button[data-action="confirmEditNote"]').dataset.memberid;
+    form.append('member',memberId);
+    form.append('type','editNote');
+    try{
+        const request= await fetch('/myShop/index?request=manager',{
+            method: "POST",
+            headers: {
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify(Object.fromEntries(form.entries()))
+        });
+        if(request.ok){
+            const response= await request.json();
+            // const response= await request.text();
+            // console.log(response);
+            
+            if(response.status===true){
+                toggleNoteView(noteField,false);
+                const note= noteField.querySelector('textarea#note');
+                note.defaultValue= note.value;
+            }else{
+                throw new Error();
+            }
+        }
+    }catch(e){
+        UI.error(e.stack);
+    }
+}
+
 //停權會員帳號
 export async function suspendMember(managerInfo){
     await manageMemberAccount(managerInfo,'suspendMember','已將會員停權');
@@ -43,6 +98,7 @@ export async function deleteMember(managerInfo){
 export async function resetMemberPassword(managerInfo){
     await manageMemberAccount(managerInfo,'resetMemberPassword','已重設會員密碼');
 }
+
 
 //會員帳號操作
 async function manageMemberAccount(managerInfo,action,promptTitle){
@@ -97,6 +153,29 @@ async function manageMemberAccount(managerInfo,action,promptTitle){
             }
         }
     }catch(e){
-        UI.error('Something wrong. Please check error log.');
+        UI.error(e.stack);
+    }
+}
+
+//商品相關操作
+//商品詳細資訊
+export async function showProductInfo(productId){
+    try{
+        const request= await fetch("/myShop/index?request=manager",{
+            method: "POST",
+            headers:{
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                type: 'fillProductInfo',
+                product: productId
+            })
+        });
+        if(!request.ok) throw new Error();
+        const response= await request.text();
+        return response;
+    }catch(e){
+        UI.error(e.stack);
+        return '';
     }
 }

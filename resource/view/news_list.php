@@ -20,7 +20,7 @@
         $title= Util::escape($news->get('title'));
         $hashtag= Util::escape($news->get('hashtag'));
         $content= Util::escape($news->get('content'));
-        $img= ASSETS_BASE_PATH.Util::escape($news->get('img'));
+        $img= NEWS_IMG_PATH.Util::escape($news->get('img'));
         $time= $news->get('launchTime');
         $newsPath= BASE_URL."/news/$id";
         echo <<<HTML

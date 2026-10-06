@@ -36,7 +36,9 @@
                     'manufacturer'=> $p['manufacturer']??'',
                     'description'=> $p['description']??'',
                     'imgs'=> array_filter($p['imgs'])??[],
-                    'productOptions'=> $productOptions
+                    'productOptions'=> $productOptions,
+                    'createdTime'=> new \DateTime($p['created_time']),
+                    'updatedTime'=> new \DateTime($p['updated_time'])
                 ];
                 $product= new Product($data);
                 $products[$productId]= $product;
@@ -73,7 +75,10 @@
                     'ingredient'=> $o['ingredient']??'',
                     'price'=> (int)$o['price'],
                     'stock'=> (int)$o['stock'],
-                    'launchTime'=> new \DateTime($o['launch_time']),
+                    'launchedTime'=> (!empty($o['launched_time'])? new \DateTime($o['launched_time']) : null),
+                    'removedTime'=> (!empty($o['removed_time'])? new \DateTime($o['removed_time']) : null),
+                    'createdTime'=> new \DateTime($o['created_time']),
+                    'updatedTime'=> new \DateTime($o['updated_time']),
                     'imgs'=> (!empty($optImgs[$o['id']])?array_filter($optImgs[$o['id']]):[])
                 ];
                 $productOptions[]= new ProductOption($data);
@@ -124,14 +129,14 @@
             if(empty($ids)) return [];
             $productNum= count($ids);
             $placeholder= implode(',',array_fill(0,$productNum,'?'));
-            $sql= "SELECT pm.id,pm.name,pm.search_words,pm.status,pm.category,pm.shipping_type,pm.origin,pm.manufacturer,pm.description,pi.path,pi.sort_order FROM product_main AS pm 
+            $sql= "SELECT pm.id,pm.name,pm.search_words,pm.status,pm.category,pm.shipping_type,pm.origin,pm.manufacturer,pm.description,pm.created_time,pm.updated_time,pi.path,pi.sort_order FROM product_main AS pm 
             LEFT JOIN product_img as pi ON pm.id=pi.product_id WHERE pm.id IN ($placeholder) ORDER BY FIELD(pm.id,$placeholder),pi.sort_order";
             $result= $this->dblink->selectPlural($sql,str_repeat('i',$productNum*2),array_merge($ids,$ids));
             
             if(empty($result)) return [];
             $productDatas= $this->groupProductRows($result);
 
-            $sql= "SELECT po.id,po.product_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,poi.path,poi.sort_order FROM product_option AS po 
+            $sql= "SELECT po.id,po.product_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launched_time,po.removed_time,po.created_time,po.updated_time,poi.path,poi.sort_order FROM product_option AS po 
             LEFT JOIN product_option_img AS poi ON po.id=poi.product_option_id WHERE po.product_id IN ($placeholder) ORDER BY FIELD(po.product_id,$placeholder),poi.sort_order,po.id";
             $result= $this->dblink->selectPlural($sql,str_repeat('i',$productNum*2),array_merge($ids,$ids));
             [$optData,$optImgs]= $this->groupProductOptionRows($result);
@@ -152,7 +157,7 @@
             if(!empty($result)){
                 // 整理商品查詢結果
                 $productData= $this->groupProductRows($result);
-                $sql= "SELECT po.id,po.product_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,poi.path FROM product_option AS po 
+                $sql= "SELECT po.id,po.product_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launched_time,po.removed_time,po.created_time,po.updated_time,poi.path FROM product_option AS po 
                 LEFT JOIN product_option_img AS poi ON po.id=poi.product_option_id WHERE product_id IN ($placeholder) ORDER BY FIELD(po.product_id,$placeholder),poi.sort_order,po.id";
                 $result= $this->dblink->selectPlural($sql,str_repeat('i',count($ids)*2),array_merge($ids,$ids));
                 [$optData,$optImgs]= $this->groupProductOptionRows($result);
@@ -161,33 +166,35 @@
             return [];
         }
 
-        public function getListBySearchWords($searchWords,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
-            return $this->getListByConditions(['searchWords'=>$keyword,'limit'=>$limit,'status'=>'上架中']);
-        }
+        // public function getListBySearchWords($searchWords,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
+        //     return $this->getListByConditions(['searchWords'=>$keyword,'limit'=>$limit,'status'=>'上架中']);
+        // }
         
-        public function getListByCategory($category,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
-            return $this->getListByConditions(['category'=>$category,'limit'=>$limit,'status'=>'上架中']);
-        }
+        // public function getListByCategory($category,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
+        //     return $this->getListByConditions(['category'=>$category,'limit'=>$limit,'status'=>'上架中']);
+        // }
 
-        public function getListByShippingType($shippingType,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
-            return $this->getListByConditions(['shippingType'=>$shippingType,'limit'=>$limit,'status'=>'上架中']);            
-        }
+        // public function getListByShippingType($shippingType,$limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
+        //     return $this->getListByConditions(['shippingType'=>$shippingType,'limit'=>$limit,'status'=>'上架中']);            
+        // }
 
-        public function getListByNewest($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
-            return $this->getListByConditions(['sort'=>'timeNto','limit'=>$limit,'status'=>'上架中']);            
-        }
+        // public function getListByNewest($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
+        //     return $this->getListByConditions(['sort'=>'timeNto','limit'=>$limit,'status'=>'上架中']);            
+        // }
 
-        public function getListByPrice($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE,$asc=false){
-            $sort= ($asc?'priceLth':'priceHtl');
-            return $this->getListByConditions(['sort'=>$sort,'limit'=>$limit,'status'=>'上架中']);            
-        }
+        // public function getListByPrice($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE,$asc=false){
+        //     $sort= ($asc?'priceLth':'priceHtl');
+        //     return $this->getListByConditions(['sort'=>$sort,'limit'=>$limit,'status'=>'上架中']);            
+        // }
 
 
         private function buildProductCondition($conditions){
+            if(empty($conditions)) return ['whereSql'=>'', 'type'=>'', 'params'=>[], 'limit'=>['sql'=>'','params'=>[]]];
             $whereCond= [];
             $whereSql= '';
             $type= '';
             $params= [];
+            $limit= [];
             if(isset($conditions['category'])){
                 if(str_contains($conditions['category'],',')){
                     $categories= explode(',',$conditions['category']); 
@@ -318,7 +325,7 @@
                 $placeholder= implode(',',array_fill(0,count($productIds),'?'));
 
                 // 依商品查詢結果查詢規格並整理
-                $sql= "SELECT po.id,po.product_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launch_time,poi.path FROM product_option AS po 
+                $sql= "SELECT po.id,po.product_id,po.option_name,po.status,po.size,po.ingredient,po.price,po.stock,po.launched_time,po.removed_time,po.created_time,po.updated_time,poi.path FROM product_option AS po 
                     LEFT JOIN product_option_img AS poi ON po.id=poi.product_option_id WHERE product_id IN ($placeholder) ORDER BY FIELD(po.product_id,$placeholder),poi.sort_order,po.id";
                 $result= $this->dblink->selectPlural($sql,str_repeat('i',count($productIds)*2),array_merge($productIds,$productIds));
                 [$optData,$optImgs]= $this->groupProductOptionRows($result);

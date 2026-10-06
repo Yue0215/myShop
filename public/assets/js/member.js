@@ -37,37 +37,52 @@ export async function logout(){
     });
 }
 
-//更改個人資料
-export function editPersonalInfo(target){
-    console.log('edit!');
-    const form= target.closest("form");
-    ( form.querySelectorAll(".showField") ).forEach((i)=>{
-        i.classList.toggle("hide",true);
-    });
+
+
+function toggleInfoView(form,editable){
+    form.querySelector('.changePassword').classList.toggle('hide',!editable);
     let isFirst= true;
-    ( form.querySelectorAll(".inputField") ).forEach((i)=>{
-        i.classList.toggle("hide",false);
-        if(isFirst){
-            i.focus();
-            isFirst= false;
+    ( form.querySelectorAll('.inputField') ).forEach((i)=>{
+        const inputElement= i.querySelector('input');
+        inputElement.readOnly= !editable;
+        if(editable){
+            inputElement.classList.replace('form-control-plaintext','form-control');
+            if(isFirst){
+                inputElement.focus();
+                isFirst= false;
+            }
+        }else{
+            inputElement.classList.remove("wrong");
+            i.querySelector('.prompt').textContent= "";
+            inputElement.classList.replace('form-control','form-control-plaintext');
         }
+        
     });
-    document.getElementById("editOpt").classList.toggle("hide",false);
-    target.classList.toggle("hide",true);
+    document.getElementById("editOptions").classList.toggle("hide",!editable);
+    form.querySelector('[data-action=editPersonalInfo]').classList.toggle("hide",editable);
+}
+//更改個人資料
+export function editPersonalInfo(form){
+    //切換顯示欄位與輸入欄位
+    toggleInfoView(form,true);
 }
 //取消
-export function cancelEdit(target){
-    document.getElementById("editOpt").classList.toggle("hide",true);
-    const form= target.closest("form");
+export function cancelEdit(form){
+    //還原表格內容+切換顯示
     form.reset();
-    form.querySelector("[data-action=editPersonalInfo]").classList.toggle("hide",false);
+    toggleInfoView(form, false);
     
-    ( form.querySelectorAll(".inputField") ).forEach((i)=>{
-        i.classList.toggle("hide",true);
-    });
-    ( form.querySelectorAll(".showField") ).forEach((i)=>{
-        i.classList.toggle("hide",false);
-    });
+    // form.querySelector("[data-action=editPersonalInfo]").classList.toggle("hide",false);
+    
+    // ( form.querySelectorAll(".inputField") ).forEach((i)=>{
+    //     // console.log(i.querySelector('input')??'nothing');
+    //     i.querySelector('input').classList.remove("wrong");
+    //     i.querySelector('.prompt').textContent= "";
+    //     i.classList.toggle("hide",true);
+    // });
+    // ( form.querySelectorAll(".showField") ).forEach((i)=>{
+    //     i.classList.toggle("hide",false);
+    // });
 }
 //刪除地址
 // export function delAddress(target){
@@ -102,48 +117,50 @@ export function cancelEdit(target){
         
 //     }
 // }
-//送出
-export async function submitEdit(target){
+
+//送出個人資料修改
+export async function confirmEdit(editForm){
+    const validity= Auth.inputCheck( editForm.querySelectorAll("input:not([type=hidden])") );
+    if(!validity) return;
+
     Swal.fire({
         title: "Are you sure?",
         icon: "question",
         showCancelButton: true,
-        // confirmButtonColor: "rgb(210, 90, 90)",
         confirmButtonText: "Yes"
     }).then(async (result) => {
-        if (result.isConfirmed) {
-            console.log('submit');
+        if (result.isConfirmed) {            
+            const form= new FormData(editForm);
+            form.append("type","editInfo");
             try{
-                const form= target.closest("form");
-                const validity= Auth.inputCheck( form.querySelectorAll("input") );
-                if(!validity) return;
-                // const form= new FormData(target.closest("form"));
-                // form.append("type","info");
-                // const request= await fetch('/myShop/index?request=editPersonalInfo',{
-                //     method: "POST",
-                //     headers: {
-                //         "Content-Type":"application/json"
-                //     },
-                //     body: JSON.stringify(Object.fromEntries(form.entries()))
-                // });
-                // if(request.ok){
-                //     const response= await request.json();
-                //     if(response.status===true){
-                //         Swal.fire({
-                //             title: "Edit success!",
-                //             icon: "success",
-                //             showConfirmButton: false,
-                //             timer: 1500
-                //         });
-                //     }else{
-                //         Swal.fire({
-                //             title: "Edit fail, please try again later.",
-                //             icon: "error",
-                //             showConfirmButton: false,
-                //             timer: 1500
-                //         });
-                //     }
-                // } 
+                const request= await fetch('/myShop/index?request=member',{
+                    method: "POST",
+                    headers: {
+                        "Content-Type":"application/json"
+                    },
+                    body: JSON.stringify(Object.fromEntries(form.entries()))
+                });
+                if(request.ok){
+                    const response= await request.json();
+                    if(response.status===true){
+                        Swal.fire({
+                            title: "Edit success!",
+                            icon: "success",
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+                        toggleInfoView(editForm, false);
+                        document.getElementById('memberName').textContent= form.get('account');
+
+                    }else{
+                        Swal.fire({
+                            title: "Edit fail, please try again later.",
+                            icon: "error",
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+                    }
+                } 
             }catch(e){
                 UI.error(e.stack);
             }
@@ -154,9 +171,12 @@ export async function submitEdit(target){
 export async function changePassword(info){
     const validity= Auth.inputCheck( info.querySelectorAll("input:not([type=hidden])") );
     if(!validity) return;
+    //新密碼與舊密碼相同
+    if(info.querySelector('#oldPassword').value === info.querySelector('#newPassword').value){
+        Auth.prompt(info.querySelector('#newPassword'),'新密碼不可與舊密碼相同');
+        return;
+    }
     const form= new FormData(info);
-    const member= document.querySelector("label[for='account']~.showField .memberInfoValue").textContent;
-    form.append('member',member);
     form.append('type','changePassword');
     
     try{
@@ -174,16 +194,18 @@ export async function changePassword(info){
             if(response.status===true){
                 bootstrap.Modal.getOrCreateInstance(info.closest('.modal')).hide();
                 // console.log(2234);
-                Swal.fire({
-                    title: "密碼更改成功!",
-                    icon: "success",
-                    showConfirmButton: false,
-                    timer: 1500
-                });
+                setTimeout(()=>{
+                    Swal.fire({
+                        title: "密碼更改成功!",
+                        icon: "success",
+                        showConfirmButton: false,
+                        timer: 1500
+                    })
+                },300);
             }else{
                 // console.log(`type= ${response.type}`);
                 if(response.type==='wrongPwd'){
-                    Auth.prompt(document.querySelector('#oldPwd'),'密碼錯誤');
+                    Auth.prompt(document.querySelector('#oldPassword'),'密碼錯誤');
                 }else{
                     throw new Error();
                 }

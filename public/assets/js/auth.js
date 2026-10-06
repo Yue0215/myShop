@@ -68,6 +68,7 @@ export function prompt(target,content){
 }
 //輸入欄位檢查
 export function inputCheck(inputs){
+    console.log(inputs);
     let pwd= '', validity= true;
     inputs.forEach((i)=>{
         if(i.validity.valueMissing){
@@ -125,6 +126,11 @@ export async function loginSubmit(loginForm){
                     //不存在此帳號
                     case "notExists":
                         prompt(account,"帳號不存在");
+                        break;
+                    //帳號輸入錯誤(管理者)
+                    case "wrongAccount":
+                        console.log('帳號錯誤');
+                        prompt(account,"帳號錯誤");
                         break;
                     //密碼錯誤
                     case "wrongPwd":

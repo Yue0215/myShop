@@ -112,13 +112,13 @@ async function clickInMember(action, target){
             Member.logout();
             break;
         case 'editPersonalInfo':
-            Member.editPersonalInfo(target);
+            Member.editPersonalInfo(target.closest('form'));
             break;
-        case 'submitEdit':
-            Member.submitEdit(target);
+        case 'confirmEdit':
+            Member.confirmEdit(target.closest('form'));
             break;
         case 'cancelEdit':
-            Member.cancelEdit(target);
+            Member.cancelEdit(target.closest('form'));
             break;
         case 'addAddress':
             Member.addAddress(target);
@@ -146,8 +146,20 @@ async function clickInManager(action, target){
             // console.log('dsafdsa');
             Manager.suspendMember(target.closest('form'));
             break;
+        case 'activateMember':
+            Manager.activateMember(target.closest('form'));
+            break;
         case 'resetMemberPassword':
             Manager.resetMemberPassword(target.closest('form'));
+            break;
+        case 'editNote':
+            Manager.editNote(target.closest('form'));
+            break;
+        case 'cancleEditNote':
+            Manager.cancleEditNote(target.closest('form'));
+            break;
+        case 'confirmEditNote':
+            Manager.confirmEditNote(target.closest('form'));
             break;
         case 'logout':
             localStorage.clear();

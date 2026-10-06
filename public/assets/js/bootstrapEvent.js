@@ -23,14 +23,18 @@ document.getElementById('memberInfoDetail')?.addEventListener('show.bs.modal',as
     }
     const memberId= e.relatedTarget.dataset.memberid;
     const modalContent= document.querySelector("#memberInfoDetail .modal-content");
-    modalContent.innerHTML= await Manager.showMemberInfo(memberId);
+    const result= await Manager.showMemberInfo(memberId);
+    if(result===null){
+        e.preventDefault();
+        return;
+    }
+    modalContent.innerHTML= result;
     //初始化popover
     modalContent.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (popover) {
         new bootstrap.Popover(popover, {
             container: this
         });
     }, this);
-
 });
 // 註銷/停權/啟用/重設密碼視窗
 document.querySelectorAll('.manageMemberAccount').forEach(function(element){
@@ -42,8 +46,18 @@ document.querySelectorAll('.manageMemberAccount').forEach(function(element){
 
 //管理者頁面商品資訊
 document.getElementById('productInfoDetail')?.addEventListener('show.bs.modal',async function(e){
-    const productId= 1;
-    await fillProductInfo(productId);
+    if(!e.relatedTarget?.dataset.productid){ 
+        e.preventDefault();
+        return;
+    }
+    const productId= e.relatedTarget?.dataset.productid;
+    const modalContent= document.querySelector("#productInfoDetail .modal-content");
+    const result= await Manager.showProductInfo(productId);
+    if(result===null){
+        e.preventDefault();
+        return;
+    }
+    modalContent.innerHTML= result;
 });
 
 

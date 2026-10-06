@@ -4,7 +4,7 @@
     $title= Util::escape($news->get('title'));
     $hashtag= Util::escape($news->get('hashtag'));
     $content= nl2br(Util::escape($news->get('content')));
-    $img= ASSETS_BASE_PATH.Util::escape($news->get('img'));
+    $img= NEWS_IMG_PATH.Util::escape($news->get('img'));
     $time= $news->get('launchTime');
 ?>
 
