@@ -31,6 +31,7 @@
         '/member' => ['controller'=>AuthPageController::class, 'method'=>'member', 'needAuth'=>true],
         '/manager' => ['controller'=>AuthPageController::class, 'method'=>'manager', 'needAuth'=>true],
         '/cart' => ['controller'=>CartPageController::class, 'method'=>'index', 'needAuth'=>false],
+        '/order_check' => ['controller'=>CartPageController::class, 'method'=>'orderCheck', 'needAuth'=>true],
         '/news' => ['controller'=>NewsPageController::class, 'method'=>'index', 'needAuth'=>false],
         '/shopping_notes' => ['controller'=>StaticPageController::class, 'method'=>'shoppingNotes', 'needAuth'=>false],
         '/about_us' => ['controller'=>StaticPageController::class, 'method'=>'aboutUs', 'needAuth'=>false],

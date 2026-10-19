@@ -35,7 +35,7 @@
         }
         public function manager(){
             $page= 'manager';
-            $data= ManagerViewData::manager($editPart,$this->mr,$this->pr,$this->nr);
+            $data= ManagerViewData::manager($_GET['editPart']??'',$this->mr,$this->pr,$this->nr);
             // Util::view($page,$data,lite_navbar:true);
             Util::view($page,$data,lite_navbar:true);
         }

@@ -179,3 +179,59 @@ export async function showProductInfo(productId){
         return '';
     }
 }
+
+function toggleOptionInfoView(form,editable){
+    form.querySelector('button[data-action="editOptionInfo"]').classList.toggle('hide',editable);
+    form.querySelector('.editOption').classList.toggle('hide',!editable);
+    let isFirst= true;
+    ( form.querySelectorAll('.inputField') ).forEach((i)=>{
+        const inputElement= i.querySelector('input,textarea,select');
+        if(!inputElement) return;
+        if(inputElement.tagName==='INPUT' || inputElement.tagName==='TEXTAREA'){
+            inputElement.readOnly= !editable;
+        }else if(inputElement.tagName==='SELECT'){
+            inputElement.disabled= !editable;
+        }
+        if(editable){
+            inputElement.classList.replace('form-control-plaintext','form-control');
+            if(isFirst){
+                inputElement.focus();
+                isFirst= false;
+            }
+        }else{
+            inputElement.classList.remove("wrong");
+            i.querySelector('.prompt').textContent= "";
+            inputElement.classList.replace('form-control','form-control-plaintext');
+        }
+    });
+
+}
+//編輯商品規格資訊
+export function editOptionInfo(optionInfo){
+    toggleOptionInfoView(optionInfo,true);
+}
+export function cancleEditOption(optionInfo){
+    toggleOptionInfoView(optionInfo,false);
+}
+export async function confirmEditOption(optionInfo){
+    toggleOptionInfoView(optionInfo,false);
+    
+}
+export async function addNewOption(optionList){
+    try{
+        const request= await fetch("/myShop/index?request=manager",{
+            method: "POST",
+            headers:{
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                type: 'addNewOption',
+            })
+        });
+        if(!request.ok) throw new Error();
+        const response= await request.text();
+        optionList.insertAdjacentHTML('beforeend',response);
+    }catch(e){
+        UI.error(e.stack);
+    }
+}

@@ -37,9 +37,9 @@ async function syncCart(type,willRedirect,clearStorage){
             }else if(type==='saveCartW'){
                 syncnowCart('w');
             }
-            // if(clearStorage){
-            //     localStorage.removeItem("cart");
-            // }
+            if(clearStorage){
+                localStorage.removeItem("cart");
+            }
             if(willRedirect){
                 window.location.href= "/myShop/cart";
             }

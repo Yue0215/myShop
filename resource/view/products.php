@@ -12,7 +12,8 @@
                 <?php
                     foreach(PRODUCT_CLASS as $c){
                         $href= ($c==='全部商品'?BASE_URL.'/products':BASE_URL."/products?category=$c");
-                        echo "<li class='list-group-item classSet p-0". (($c===$title)?' active':'') ."'>
+                        $status= ($c===$title?' active':'');
+                        echo "<li class='list-group-item classSet p-0$status'>
                                 <a href='$href' class='d-inline-block w-100 p-2 ps-4 fs-5 fw-bold'>
                                     $c
                                 </a>

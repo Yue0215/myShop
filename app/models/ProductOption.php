@@ -45,6 +45,10 @@
             }
         }
 
+        public function getAvailableStatus(){
+           return array_column(productStatus::cases(),'value');
+        }
+
         public function hasImg(){
             return !empty($this->imgs);
         }

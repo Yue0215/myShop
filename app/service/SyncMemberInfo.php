@@ -25,7 +25,7 @@
         } 
         public function cart($cart){
             if(AuthProcessing::check() && AuthProcessing::getRole()=== 'member'){
-                $this->mr->updateInfo(AuthProcessing::getId(),['cart'=>json_encode($cart)]);
+                $this->mr->updateInfoById(AuthProcessing::getId(),['cart'=>json_encode($cart)]);
                 AuthProcessing::extendAuth('member');
             }else{
                 AuthProcessing::extendAuth('visitor');

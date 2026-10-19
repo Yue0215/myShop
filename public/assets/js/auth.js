@@ -58,6 +58,7 @@ export function togglePwdStatus(target){
 
 //資訊錯誤提示
 export function prompt(target,content){
+    console.log(target);
     if(content===""){
         target.classList.remove("wrong");
     }else{
@@ -68,7 +69,6 @@ export function prompt(target,content){
 }
 //輸入欄位檢查
 export function inputCheck(inputs){
-    console.log(inputs);
     let pwd= '', validity= true;
     inputs.forEach((i)=>{
         if(i.validity.valueMissing){

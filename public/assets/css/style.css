@@ -109,6 +109,10 @@ img {
   border: none;
   box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
 }
+.form-select:focus {
+  border-color: var(--primaryColor);
+  box-shadow: 0 0 0 0.25rem rgba(84, 60, 38, 0.5);
+}
 
 /*超連結*/
 a {
@@ -132,6 +136,32 @@ a:hover {
   right: 0.5em;
   --bs-btn-close-focus-shadow: none;
   z-index: 1;
+}
+
+/*列表群組*/
+.list-group {
+  /* --bs-list-group-color: var(--bs-body-color);
+  --bs-list-group-bg: var(--bs-body-bg);
+  --bs-list-group-border-color: var(--bs-border-color);
+  --bs-list-group-border-width: var(--bs-border-width);
+  --bs-list-group-border-radius: var(--bs-border-radius);
+  --bs-list-group-item-padding-x: 1rem;
+  --bs-list-group-item-padding-y: 0.5rem;
+  --bs-list-group-action-color: var(--bs-secondary-color);
+  --bs-list-group-action-hover-color: var(--bs-emphasis-color);
+  --bs-list-group-action-hover-bg: var(--bs-tertiary-bg);
+  --bs-list-group-action-active-color: var(--bs-body-color);
+  --bs-list-group-action-active-bg: var(--bs-secondary-bg);
+  --bs-list-group-disabled-color: var(--bs-secondary-color);
+  --bs-list-group-disabled-bg: var(--bs-body-bg);
+  --bs-list-group-active-color: #fff; */
+  --bs-list-group-active-bg: transparent;
+  --bs-list-group-active-border-color: transparent;
+  /* display: flex;
+  flex-direction: column;
+  padding-left: 0;
+  margin-bottom: 0;
+  border-radius: var(--bs-list-group-border-radius); */
 }
 
 /*下拉選單*/
@@ -523,7 +553,8 @@ option:hover {
   /* content: " ꕤ "; */
   content: "\A564";
 }
-.classSet.active a {
+/* 連同管理者頁面一起設定 */
+.classSet.active a,.editPart.active a {
   color: var(--secondaryColor);
   background-color: color-mix(in srgb, var(--primaryColor) 80%, gray 20%);
   border: none;
@@ -723,7 +754,7 @@ textarea[name='address[]'] {
 [id^='memberInfoDetail'], [id^='delAccount'] {
   z-index: 1090;
 }
-#memberInfoDetail img {
+#memberInfoDetail img, #productInfoDetail img, #productOptionsInfoDetail img  {
   width:7rem;
 }
 .memberID~img {
@@ -735,8 +766,10 @@ textarea[name='address[]'] {
 }
 
 .productID~img, .newsID~img {
-  /* object-fit: cover; */
   height: 15rem;
+}
+.newsID~img {
+  object-fit: cover;
 }
 
 #memberInfoDetail th, #productInfoDetail th {

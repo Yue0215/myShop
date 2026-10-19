@@ -1,5 +1,6 @@
 import * as UI from "./ui.js";
 import * as Cart from "./cart.js";
+import * as Order from "./order.js";
 import * as Product from "./product.js";
 import * as Auth from "./auth.js";
 import * as Member from "./member.js";
@@ -40,8 +41,15 @@ function clickInCart(action, target){
         case 'removeItem':
             Cart.removeItem(target);
             break;
-        case 'checkOut':
-            Auth.checkStatus('bill_list');
+        default:
+    }
+}
+
+//訂單點擊事件路由
+function clickInOrder(action, target){
+    switch(action){
+        case 'submitOrder':
+            Order.submitOrder(target.form);
             break;
         default:
     }
@@ -161,6 +169,18 @@ async function clickInManager(action, target){
         case 'confirmEditNote':
             Manager.confirmEditNote(target.closest('form'));
             break;
+        case 'addNewOption':
+            Manager.addNewOption((target.closest('.modal-body')).querySelector('.d-flex'));
+            break;
+        case 'editOptionInfo':
+            Manager.editOptionInfo(target.closest('form'));
+            break;
+        case 'cancleEditOption':
+            Manager.cancleEditOption(target.closest('form'));
+            break;
+        case 'confirmEditOption':
+            Manager.confirmEditOption(target.closest('form'));
+            break;
         case 'logout':
             localStorage.clear();
             Member.logout();
@@ -176,6 +196,9 @@ export async function clickAction(action, target){
     switch(page){
         case 'cart':
             clickInCart(action, target);
+            break;
+        case 'order_check':
+            clickInOrder(action, target);
             break;
         case 'home':
         case 'products':

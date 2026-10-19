@@ -15,5 +15,10 @@
             $data= CartViewData::cart($this->cr);
             Util::view($page,$data);
         }
+        public function orderCheck(){
+            $page= 'order_check';
+            $data= CartViewData::cart($this->cr);
+            Util::view($page,$data);
+        }
     }
 ?>

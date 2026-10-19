@@ -93,7 +93,69 @@
             }
             return $info;
         }
+        // private function buildMemberInfo($conditions){
+        //     if(empty($conditions)) return ['whereSql'=>'', 'type'=>'', 'params'=>[], 'limit'=>['sql'=>'','params'=>[]]];
+        //     $whereCond= [];
+        //     $whereSql= '';
+        //     $type= '';
+        //     $params= [];
+        //     $limit= [];
+        //     if(isset($conditions['category'])){
+        //         if(str_contains($conditions['category'],',')){
+        //             $categories= explode(',',$conditions['category']); 
+        //             $num= count($categories);
+        //             $whereCond[]= 'category IN ('. implode(',',array_fill(0,$num,'?')) .')';
+        //             $type.= str_repeat('s',$num);
+        //             $params= array_merge($params,$categories);
+        //         }else{
+        //             $whereCond[]= 'category=?';
+        //             $type.= 's';
+        //             $params[]= $conditions['category'];
+        //         }
+        //     }else if(isset($conditions['relevant'])){
+        //         $search_words= $this->dblink->selectOne('SELECT search_words FROM product_main WHERE id=?','i',(int)$conditions['relevant'])['search_words'];
+        //         $whereCond[]= 'MATCH(search_words) AGAINST(?)';
+        //         $params[]= $search_words;
 
+        //         $whereCond[]= 'id!=?';
+        //         $params[]= (int)$conditions['relevant'];
+        //         $type.= 'si';
+        //     }else if(isset($conditions['searchWords'])){
+        //         if(mb_strlen($conditions['searchWords'],'UTF-8')<3){
+        //             $whereCond[]= 'search_words LIKE ?';
+        //             $params[]= "%{$conditions['searchWords']}%";
+        //         }else{
+        //             $whereCond[]= 'MATCH(search_words) AGAINST(?)';
+        //             $params[]= implode(' ',JiebaService::cutForSearch($conditions['searchWords']));
+        //         }
+        //         $type.= 's';
+        //     }
+
+        //     if(isset($conditions['status'])){
+        //         $whereCond[]= 'status=?';
+        //         $type.= 's';
+        //         $params[]= $conditions['status'];
+        //     } 
+             
+        //     if(isset($conditions['shippingType'])){
+        //         $whereCond[]= 'shipping_type=?';
+        //         $type.= 's';
+        //         $params[]= $conditions['shippingType'];
+        //     } 
+            
+        //     if(isset($conditions['limit'])){
+        //         if(is_array($conditions['limit'])){
+        //             $limit= ['sql'=>'LIMIT ?,?','params'=>$conditions['limit']];
+        //         }else{
+        //             $limit= ['sql'=>'LIMIT 0,?','params'=>[$conditions['limit']]];
+        //         }
+        //     }else{
+        //         $limit= ['sql'=>'LIMIT 0,?','params'=>[PRODUCTS_NUMBER_PER_OVERVIEW_PAGE]];
+        //     }
+
+        //     if(!empty($whereCond)) $whereSql= 'WHERE '.implode(' AND ',$whereCond);
+        //     return ['whereSql'=>$whereSql, 'type'=>$type, 'params'=>$params, 'limit'=>$limit];
+        // }
 
         public function getManagerViewListByConditions($conditions){
             $info= $this->buildMemberInfo($conditions);

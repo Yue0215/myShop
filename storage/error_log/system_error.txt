@@ -1,0 +1,112 @@
+2026-10-19 10:03:53 AM
+[PHP ERROR]Using ${var} in strings is deprecated, use {$var} instead in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  67
+2026-10-19 10:03:53 AM
+[PHP ERROR]Undefined variable $prefix in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  66
+2026-10-19 10:03:53 AM
+[PHP ERROR]Undefined variable $PRODUCT_OPTION_INFO in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  67
+2026-10-19 10:03:53 AM
+[PHP ERROR]Trying to access array offset on value of type null in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  67
+2026-10-19 10:03:53 AM
+[PHP ERROR]Using ${var} in strings is deprecated, use {$var} instead in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  67
+2026-10-19 10:03:53 AM
+[PHP ERROR]Undefined variable $PRODUCT_OPTION_INFO in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  67
+2026-10-19 10:03:53 AM
+[PHP ERROR]Trying to access array offset on value of type null in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  67
+2026-10-19 10:29:40 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 10:29:40 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 10:29:40 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 10:29:40 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 10:29:40 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 10:29:40 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 10:29:40 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 10:29:40 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:17:55 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:17:55 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:17:55 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:17:55 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:17:55 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:17:55 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:17:55 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:17:55 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:19:58 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:19:58 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:19:58 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:19:58 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:19:58 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:19:58 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:19:58 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:19:58 AM
+[PHP ERROR]Undefined variable $borderColor in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardCover.php:  2
+2026-10-19 11:44:36 AM
+[PHP ERROR]Undefined variable $allStatus in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  48
+2026-10-19 11:44:36 AM
+[PHP ERROR]foreach() argument must be of type array|object, null given in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  48
+2026-10-19 11:44:36 AM
+[PHP ERROR]Undefined variable $optionPrice in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:44:36 AM
+[PHP ERROR]Undefined variable $optionStock in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:44:36 AM
+[PHP ERROR]Undefined variable $optionId in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  74
+2026-10-19 11:46:04 AM
+[PHP ERROR]Undefined variable $allStatus in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  48
+2026-10-19 11:46:04 AM
+[PHP ERROR]foreach() argument must be of type array|object, null given in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  48
+2026-10-19 11:46:04 AM
+[PHP ERROR]Undefined variable $optionPrice in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:46:04 AM
+[PHP ERROR]Undefined variable $optionStock in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:46:04 AM
+[PHP ERROR]Undefined variable $optionId in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  74
+2026-10-19 11:48:18 AM
+[PHP ERROR]Undefined variable $optionPrice in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:48:18 AM
+[PHP ERROR]Undefined variable $optionStock in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:48:18 AM
+[PHP ERROR]Undefined variable $optionId in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  74
+2026-10-19 11:49:11 AM
+[PHP ERROR]Undefined variable $optionPrice in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:49:11 AM
+[PHP ERROR]Undefined variable $optionStock in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:49:11 AM
+[PHP ERROR]Undefined variable $optionId in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  74
+2026-10-19 11:52:04 AM
+[PHP ERROR]Undefined variable $optionPrice in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:52:04 AM
+[PHP ERROR]Undefined variable $optionStock in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:52:04 AM
+[PHP ERROR]Undefined variable $optionId in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  74
+2026-10-19 11:52:05 AM
+[PHP ERROR]Undefined variable $optionPrice in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:52:05 AM
+[PHP ERROR]Undefined variable $optionStock in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:52:05 AM
+[PHP ERROR]Undefined variable $optionId in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  74
+2026-10-19 11:52:09 AM
+[PHP ERROR]Undefined variable $optionPrice in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:52:09 AM
+[PHP ERROR]Undefined variable $optionStock in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  38
+2026-10-19 11:52:09 AM
+[PHP ERROR]Undefined variable $optionId in C:\xampp\htdocs\myShop\resource\view\component\managerView\productOptionsInfo.php:  74
