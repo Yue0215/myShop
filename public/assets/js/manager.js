@@ -3,9 +3,8 @@ import * as Util from "./util.js";
 import * as Auth from "./auth.js";
 import * as Product from "./product.js";
 
-//會員相關操作
-//會員詳細資訊
-export async function showMemberInfo(memberId){
+//會員、商品、最新消息資料顯示
+export async function showInfo(type,id){
     try{
         const request= await fetch("/myShop/index?request=manager",{
             method: "POST",
@@ -13,8 +12,9 @@ export async function showMemberInfo(memberId){
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                type: 'fillMemberInfo',
-                member: memberId
+                type: 'fillInfo',
+                contentType: type,
+                id: id
             })
         });
         if(!request.ok) throw new Error();
@@ -25,6 +25,28 @@ export async function showMemberInfo(memberId){
         return '';
     }
 }
+//會員相關操作
+//會員詳細資訊
+// export async function showMemberInfo(memberId){
+//     try{
+//         const request= await fetch("/myShop/index?request=manager",{
+//             method: "POST",
+//             headers:{
+//                 "Content-Type": "application/json"
+//             },
+//             body: JSON.stringify({
+//                 type: 'fillInfo',
+//                 id: memberId
+//             })
+//         });
+//         if(!request.ok) throw new Error();
+//         const response= await request.text();
+//         return response;
+//     }catch(e){
+//         UI.error(e.stack);
+//         return '';
+//     }
+// }
 
 //編輯會員備註
 export function editNote(noteField){
@@ -66,7 +88,6 @@ export async function confirmEditNote(noteField){
             const response= await request.json();
             // const response= await request.text();
             // console.log(response);
-            
             if(response.status===true){
                 toggleNoteView(noteField,false);
                 const note= noteField.querySelector('textarea#note');
@@ -158,30 +179,14 @@ async function manageMemberAccount(managerInfo,action,promptTitle){
 }
 
 //商品相關操作
-//商品詳細資訊
-export async function showProductInfo(productId){
-    try{
-        const request= await fetch("/myShop/index?request=manager",{
-            method: "POST",
-            headers:{
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                type: 'fillProductInfo',
-                product: productId
-            })
-        });
-        if(!request.ok) throw new Error();
-        const response= await request.text();
-        return response;
-    }catch(e){
-        UI.error(e.stack);
-        return '';
-    }
+export function editInfo(info){
+    console.log(123);
+    toggleProductInfoView(info,true);
 }
 
-function toggleOptionInfoView(form,editable){
-    form.querySelector('button[data-action="editOptionInfo"]').classList.toggle('hide',editable);
+
+function toggleProductInfoView(form,editable){
+    form.querySelector('button[data-action="editInfo"]').classList.toggle('hide',editable);
     form.querySelector('.editOption').classList.toggle('hide',!editable);
     let isFirst= true;
     ( form.querySelectorAll('.inputField') ).forEach((i)=>{
@@ -204,34 +209,51 @@ function toggleOptionInfoView(form,editable){
             inputElement.classList.replace('form-control','form-control-plaintext');
         }
     });
+    
+    
+    //照片欄位
+    form.querySelector('#noImg')?.classList.toggle('hide',editable);
+    ( form.querySelectorAll('button[data-action="delImg"]') )?.forEach((i)=>{ i.classList.toggle('hide',!editable); });
+    form.querySelector('input[type="file"]').classList.toggle('hide',!editable);
+    //搜尋關鍵字欄位
+    ( form.querySelectorAll('button[data-action="delSearchWord"]') )?.forEach((i)=>{         
+        i.closest('div').classList.toggle('mx-2',editable);
+        i.classList.toggle('hide',!editable); 
+    });
+}
 
-}
+//規格
 //編輯商品規格資訊
-export function editOptionInfo(optionInfo){
-    toggleOptionInfoView(optionInfo,true);
-}
+// export function editOptionInfo(optionInfo){
+//     toggleProductInfoView(optionInfo,true);
+// }
 export function cancleEditOption(optionInfo){
-    toggleOptionInfoView(optionInfo,false);
+    optionInfo.reset();
+    toggleProductInfoView(optionInfo,false);
 }
 export async function confirmEditOption(optionInfo){
-    toggleOptionInfoView(optionInfo,false);
-    
-}
-export async function addNewOption(optionList){
+    const validity= Auth.inputCheck( optionInfo.querySelectorAll("input,textarea") );
+    if(!validity) return;
+    toggleProductInfoView(optionInfo,false);
+    const form= new FormData(optionInfo);
+    form.append('type','editOption');
     try{
         const request= await fetch("/myShop/index?request=manager",{
             method: "POST",
             headers:{
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                type: 'addNewOption',
-            })
+            body: JSON.stringify(Object.fromEntries(form.entries()))
         });
         if(!request.ok) throw new Error();
-        const response= await request.text();
-        optionList.insertAdjacentHTML('beforeend',response);
+        const response= await request.json();
+        //修改時間紀錄
     }catch(e){
         UI.error(e.stack);
     }
+}
+//新增規格
+export function addNewOption(optionList){
+    const newOption= document.getElementById('newOption').content.cloneNode(true);
+    optionList.appendChild(newOption);
 }

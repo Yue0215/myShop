@@ -77,6 +77,9 @@ export function inputCheck(inputs){
         }else if(i.validity.typeMismatch || i.validity.patternMismatch || i.validity.tooShort){
             prompt(i,"請輸入正確格式資料");
             validity= false;
+        }else if(i.validity.rangeUnderflow || i.validity.rangeOverflow){
+            prompt(i,"請輸入正確範圍資料");
+            validity= false;
         }else if(i.name=="passwordCheck" && i.value!==pwd){
             prompt(i,"與密碼不相同");
             validity= false;

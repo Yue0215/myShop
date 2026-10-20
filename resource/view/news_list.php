@@ -21,7 +21,7 @@
         $hashtag= Util::escape($news->get('hashtag'));
         $content= Util::escape($news->get('content'));
         $img= NEWS_IMG_PATH.Util::escape($news->get('img'));
-        $time= $news->get('launchTime');
+        $time= ($news->get('launchTime')).split('')[0];
         $newsPath= BASE_URL."/news/$id";
         echo <<<HTML
         <article class="col d-flex align-items-stretch mb-4">

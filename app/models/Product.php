@@ -7,7 +7,7 @@
     class Product{
         private int $id;
         private string $name;
-        private string $searchWords;
+        private array $searchWords;
         private productStatus $status;
         private array $categories;
         private ShippingType $shippingType;
@@ -41,7 +41,7 @@
             if($this->$attr instanceof \BackedEnum){
                 return $this->$attr->value??'';
             }else if($this->$attr instanceof \DateTime){
-                return $this->$attr->format('Y-m-d');
+                return $this->$attr->format('Y-m-d H:i:s');
             }else{
                 if(is_array($this->$attr)) return $this->$attr ?? [];
                 return $this->$attr ?: null;
@@ -65,7 +65,15 @@
             }
             return null;
         }
-
+        public function getAllStatusOptions(){
+            return array_column(productStatus::cases(),'value');
+        }
+        public function getAllCategoryOptions(){
+            return array_column(Category::cases(),'value');
+        }
+        public function getAllShippingTypeOptions(){
+            return array_column(ShippingType::cases(),'value');
+        }
         public function editAttribute(){
         }
         public function addOption(){

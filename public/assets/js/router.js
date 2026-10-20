@@ -170,7 +170,10 @@ async function clickInManager(action, target){
             Manager.confirmEditNote(target.closest('form'));
             break;
         case 'addNewOption':
-            Manager.addNewOption((target.closest('.modal-body')).querySelector('.d-flex'));
+            Manager.addNewOption((target.closest('.modal-body')).querySelector('.row'));
+            break;
+        case 'editInfo':
+            Manager.editInfo(target.closest('form'));
             break;
         case 'editOptionInfo':
             Manager.editOptionInfo(target.closest('form'));

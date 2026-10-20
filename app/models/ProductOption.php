@@ -45,7 +45,7 @@
             }
         }
 
-        public function getAvailableStatus(){
+        public function getAllStatusOptions(){
            return array_column(productStatus::cases(),'value');
         }
 

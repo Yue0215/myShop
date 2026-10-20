@@ -360,6 +360,12 @@ caption {
   margin: 0 auto;
 }
 
+/* 下拉選單 */
+#manager .form-select:disabled {
+  --bs-form-select-bg-img: none;
+  padding-left: 0rem;
+}
+
 /*最新消息、商品滑鼠懸停效果*/
 .news,.item {
   transition: transform 0.5s;
@@ -754,8 +760,11 @@ textarea[name='address[]'] {
 [id^='memberInfoDetail'], [id^='delAccount'] {
   z-index: 1090;
 }
-#memberInfoDetail img, #productInfoDetail img, #productOptionsInfoDetail img  {
+#memberInfoDetail img, #productInfoDetail img, #productOptionsInfoDetail img {
   width:7rem;
+}
+#newsInfoDetail img {
+  width:15rem;
 }
 .memberID~img {
   /* width: 70%; */
@@ -781,4 +790,16 @@ textarea[name='address[]'] {
 }
 button[data-bs-target='#productInfoDetail'] {
   z-index: 1051;
+}
+/* .optionInfo {
+  max-width: 75%;
+  min-width: 33%;
+} */
+#manager select:disabled {
+  background-color: transparent;
+  border: none;
+}
+button[data-action="delSearchWord"] {
+  top: 50%;
+  left: -1rem;
 }

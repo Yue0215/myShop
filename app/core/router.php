@@ -71,7 +71,7 @@
         //頁面是否需要權限
         if($page[$request]['needAuth'] && !AuthProcessing::check()){
             // Session::close();
-            header("Location: auth",true,302);
+            header("Location: auth",true);
             exit;
         }
         Session::close(); //頁面不會更改Session

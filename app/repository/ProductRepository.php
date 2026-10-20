@@ -28,7 +28,7 @@
                 $data=[
                     'id'=> $productId,
                     'name'=> $p['name'],
-                    'searchWords'=> $p['search_words']??'',
+                    'searchWords'=> explode(' ',$p['search_words']??''),
                     'status'=> \Models\productStatus::from($p['status']),
                     'categories'=> $categories,
                     'shippingType'=> \Models\ShippingType::from($p['shipping_type']),

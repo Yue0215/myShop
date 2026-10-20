@@ -11,9 +11,6 @@
     $createdTime= $member->get('createdTime');
 ?>
 
-
-
-            <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" data-action="closeItem" aria-label="Close"></button> -->
 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 <div class="modal-body pt-3">
     <table class="w-100 table table-borderless">
@@ -23,7 +20,7 @@
             // const MEMBER_INFO= ['ID'=>'id','帳號狀態'=>'status','頭貼'=>'img','帳號'=>'account','生日'=>'birthday','聯絡號碼'=>'phone','信箱'=>'mail','聯絡地址'=>'address','建立時間'=>'createdTime'];
             foreach(MEMBER_INFO as $k=>$v){
                 echo "<tr>
-                        <th class='h5 fw-bold'>$k</th>
+                        <th class='h-100 fs-5 fw-bold'>$k</th>
                         <td class='text-start ps-5'>";
                 if($k==='頭貼'){
                     echo "<img src='$img' alt='$k' class='rounded-2'>";

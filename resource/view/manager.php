@@ -116,7 +116,7 @@
                             // $priceRange= implode('-',$productCard->get('priceRange'));
                             require BASE_PATH.'/resource/view/component/managerView/newsCardCover.php';
                         }
-                        // require BASE_PATH.'/resource/view/component/managerView/manageProduct.php';
+                        require BASE_PATH.'/resource/view/component/managerView/manageNews.php';
                     }else if($editPart==='order'){
 
                     }

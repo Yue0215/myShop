@@ -6,13 +6,17 @@
     use Http\Session;
     use Repository\MemberRepository;
     use Repository\ProductRepository;
+    use Repository\NewsRepository;
 
     class ManagerActionController{
         private MemberRepository $mr;
         private ProductRepository $pr;
-        public function __construct(MemberRepository $mr,ProductRepository $pr){
+        private NewsRepository $nr;
+
+        public function __construct(MemberRepository $mr,ProductRepository $pr,NewsRepository $nr){
             $this->mr= $mr;
             $this->pr= $pr;
+            $this->nr= $nr;
         }
         private function managerCheck($pwd){
             if($pwd===MANAGER_PASSWORD){
@@ -21,12 +25,39 @@
                 return json_encode(['status'=>false,'type'=>'wrongPwd']);
             }
         }
-        public function fillMemberInfo($param){
-            $id= (int)$param['member'];
-            $member= $this->mr->getById($id);
+        public function fillInfo($param){
+            $type= $param['contentType'];
+            $id= (int)$param['id'];
+            switch($type){
+                case 'member':
+                    $member= $this->mr->getById($id);
+                    require_once BASE_PATH.'/resource/view/component/managerView/memberCardContent.php';
+                    break;
+                case 'product':
+                    $product= $this->pr->getById($id);
+                    require_once BASE_PATH.'/resource/view/component/managerView/productCardContent.php';
+                    break;
+                case 'news':
+                    $news= $this->nr->getById($id);
+                    require_once BASE_PATH.'/resource/view/component/managerView/NewsCardContent.php';
+                    break;
+            }
+            
             // if(!empty($data)) extract($data,EXTR_SKIP);
-            require_once BASE_PATH.'/resource/view/component/managerView/memberCardContent.php';
+            
         }
+        // public function fillMemberInfo($param){
+        //     $id= (int)$param['member'];
+        //     $member= $this->mr->getById($id);
+        //     // if(!empty($data)) extract($data,EXTR_SKIP);
+        //     require_once BASE_PATH.'/resource/view/component/managerView/memberCardContent.php';
+        // }
+        // public function fillProductInfo($param){
+        //     $id= (int)$param['product'];
+        //     $product= $this->pr->getById($id);
+        //     // if(!empty($data)) extract($data,EXTR_SKIP);
+        //     require_once BASE_PATH.'/resource/view/component/managerView/productCardContent.php';
+        // }
         public function editNote($param){
             $result= $this->mr->updateInfoById($param['member'],['managerNote'=>$param['note']]);
             echo json_encode(['status'=>($result?true:false)]);
@@ -58,12 +89,7 @@
             }
 
         }
-        public function fillProductInfo($param){
-            $id= (int)$param['product'];
-            $product= $this->pr->getById($id);
-            // if(!empty($data)) extract($data,EXTR_SKIP);
-            require_once BASE_PATH.'/resource/view/component/managerView/productCardContent.php';
-        }
+        
         // public function manageProductInfo($param){
         //     $action= $param['action'];
         //     $check= $this->managerCheck($param['password']);
@@ -118,10 +144,10 @@
         //     }
 
         // }
-        public function addNewOption(){
-            $allStatus= ['尚未上架','上架中','臨時下架','永久下架'];
-            require_once BASE_PATH.'/resource/view/component/managerView/productOptionsInfo.php';
-        }
+        // public function addNewOption(){
+        //     $allStatus= ['尚未上架','上架中','臨時下架','永久下架'];
+        //     require_once BASE_PATH.'/resource/view/component/managerView/productOptionsInfo.php';
+        // }
     }
 
 ?>

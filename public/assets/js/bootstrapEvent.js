@@ -15,7 +15,6 @@ document.querySelectorAll('.itemInfo.popItem')?.forEach((v)=>v.addEventListener(
 //管理者頁面會員操作
 
 //會員資訊詳情(從會員按鈕點擊或從重設密碼/帳號狀態取消)
-// let memberId;
 document.getElementById('memberInfoDetail')?.addEventListener('show.bs.modal',async function(e){
     if(!e.relatedTarget?.dataset.memberid){ 
         e.preventDefault();
@@ -23,7 +22,7 @@ document.getElementById('memberInfoDetail')?.addEventListener('show.bs.modal',as
     }
     const memberId= e.relatedTarget.dataset.memberid;
     const modalContent= document.querySelector("#memberInfoDetail .modal-content");
-    const result= await Manager.showMemberInfo(memberId);
+    const result= await Manager.showInfo('member',memberId);
     if(result===null){
         e.preventDefault();
         return;
@@ -52,7 +51,7 @@ document.getElementById('productInfoDetail')?.addEventListener('show.bs.modal',a
     }
     const productId= e.relatedTarget?.dataset.productid;
     const modalContent= document.querySelector("#productInfoDetail .modal-content");
-    const result= await Manager.showProductInfo(productId);
+    const result= await Manager.showInfo('product',productId);
     if(result===null){
         e.preventDefault();
         return;
@@ -78,3 +77,17 @@ function closeItem(item){
     Product.setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1);
 }
 
+document.getElementById('newsInfoDetail')?.addEventListener('show.bs.modal',async function(e){
+    if(!e.relatedTarget?.dataset.newsid){ 
+        e.preventDefault();
+        return;
+    }
+    const newsId= e.relatedTarget.dataset.newsid;
+    const modalContent= document.querySelector("#newsInfoDetail .modal-content");
+    const result= await Manager.showInfo('news',newsId);
+    if(result===null){
+        e.preventDefault();
+        return;
+    }
+    modalContent.innerHTML= result;
+});
