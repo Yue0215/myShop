@@ -178,7 +178,7 @@ a:hover {
 .dropdown-item.active, .dropdown-item:active {
   background-color: var(--secondaryColor);
 }
-.itemOption .dropdown-toggle::after, #manager .dropdown-toggle::after {
+.itemOption .dropdown-toggle::after, #system_management .dropdown-toggle::after {
   content: none;
 }
 
@@ -247,11 +247,11 @@ caption {
 }
 
 /*邊框*/
-#manager .border-primary {
+#system_management .border-primary {
   border-color: color-mix(in srgb, var(--primaryColor) 70%, gray 30%) !important;
   /* border-color: var(--primaryColor) !important; */
 }
-#manager .border-secondary {
+#system_management .border-secondary {
   /* border-color: rgba(var(--secondaryColor), var(--bs-border-opacity)) !important; */
   border-color: var(--secondaryColor) !important;
 }
@@ -361,7 +361,7 @@ caption {
 }
 
 /* 下拉選單 */
-#manager .form-select:disabled {
+#system_management .form-select:disabled {
   --bs-form-select-bg-img: none;
   padding-left: 0rem;
 }
@@ -784,7 +784,7 @@ textarea[name='address[]'] {
 #memberInfoDetail th, #productInfoDetail th {
   width: 5em;
 }
-#manager table {
+#system_management table {
   border-collapse: separate;
   border-spacing: 1rem;
 }
@@ -795,7 +795,7 @@ button[data-bs-target='#productInfoDetail'] {
   max-width: 75%;
   min-width: 33%;
 } */
-#manager select:disabled {
+#system_management select:disabled {
   background-color: transparent;
   border: none;
 }

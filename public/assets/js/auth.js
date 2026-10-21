@@ -118,7 +118,7 @@ export async function loginSubmit(loginForm){
                     showConfirmButton: false,
                     timer: 1500
                 });
-                localStorage.setItem("nowCart",response.nowCart);
+                localStorage.setItem("nowCart",response.nowCart??[]);
                 if(response.role==='manager'){
                     window.setTimeout(()=>{ window.location.href= "/myShop/manager"; },1500);
                 }else{

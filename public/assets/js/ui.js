@@ -103,8 +103,8 @@ export async function pageChange(target){
     }else{
         params.set('page',goal);
     }
-    
-    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
+    const searchParams= ( !(params.toString())?'':`?${params.toString()}` );
+    const url= `${window.location.href.split('?')[0]}${searchParams}`;
     await fetchAndSelect(url);
 }
 //商品排序

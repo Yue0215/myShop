@@ -766,3 +766,139 @@
 [UNCAUGHT]mysqli_sql_exception: Unknown column 'launch_time' in 'field list' in C:\xampp\htdocs\myShop\app\core\Database.php:  25
 2026-10-20 13:59:36 PM
 [PHP ERROR]foreach() argument must be of type array|object, string given in C:\xampp\htdocs\myShop\resource\view\component\managerView\newsCardContent.php:  50
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 14:59:49 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:17:05 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:17:06 PM
+[UNCAUGHT]ArgumentCountError: Too few arguments to function Model\ViewData\ManagerViewData::manager(), 0 passed in C:\xampp\htdocs\myShop\app\controller\page\AuthPageController.php on line 38 and exactly 1 expected in C:\xampp\htdocs\myShop\app\model\viewData\ManagerViewData.php:  9
+2026-10-20 15:23:13 PM
+[UNCAUGHT]TypeError: Model\ViewData\ManagerViewData::manager(): Argument #1 ($mr) must be of type Repository\MemberRepository, string given, called in C:\xampp\htdocs\myShop\app\controller\page\AuthPageController.php on line 44 in C:\xampp\htdocs\myShop\app\model\viewData\ManagerViewData.php:  9
+2026-10-20 15:24:18 PM
+[PHP ERROR]require(C:\xampp\htdocs\myShop/resource/view/component/managerView/memberCardCover.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\myShop\resource\view\system_management.php:  90
+2026-10-20 15:24:18 PM
+[UNCAUGHT]Error: Failed opening required 'C:\xampp\htdocs\myShop/resource/view/component/managerView/memberCardCover.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\myShop\resource\view\system_management.php:  90
+2026-10-20 15:25:08 PM
+[PHP ERROR]require(C:\xampp\htdocs\myShop/resource/view/component/systemManagement/memberCardCover.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\myShop\resource\view\system_management.php:  90
+2026-10-20 15:25:08 PM
+[UNCAUGHT]Error: Failed opening required 'C:\xampp\htdocs\myShop/resource/view/component/systemManagement/memberCardCover.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\myShop\resource\view\system_management.php:  90
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:26:57 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  30
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  32
+2026-10-20 15:41:25 PM
+[PHP ERROR]Undefined property: Models\News::$launchTime in C:\xampp\htdocs\myShop\app\models\News.php:  35
+2026-10-20 15:43:28 PM
+[UNCAUGHT]Error: Call to undefined function split() in C:\xampp\htdocs\myShop\resource\view\home.php:  38
+2026-10-20 15:55:20 PM
+[PHP ERROR]require_once(C:\xampp\htdocs\myShop/resource/view/component/managerView/productCardContent.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\myShop\app\controller\action\ManagerActionController.php:  38
+2026-10-20 15:55:20 PM
+[UNCAUGHT]Error: Failed opening required 'C:\xampp\htdocs\myShop/resource/view/component/managerView/productCardContent.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\myShop\app\controller\action\ManagerActionController.php:  38
+2026-10-20 15:56:18 PM
+[PHP ERROR]require_once(C:\xampp\htdocs\myShop/resource/view/component/managerView/productCardContent.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\myShop\app\controller\action\ManagerActionController.php:  38
+2026-10-20 15:56:18 PM
+[UNCAUGHT]Error: Failed opening required 'C:\xampp\htdocs\myShop/resource/view/component/managerView/productCardContent.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\myShop\app\controller\action\ManagerActionController.php:  38
+2026-10-20 15:56:55 PM
+[PHP ERROR]require_once(C:\xampp\htdocs\myShop/resource/view/component/managerView/productCardContent.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\myShop\app\controller\action\ManagerActionController.php:  38
+2026-10-20 15:56:55 PM
+[UNCAUGHT]Error: Failed opening required 'C:\xampp\htdocs\myShop/resource/view/component/managerView/productCardContent.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\myShop\app\controller\action\ManagerActionController.php:  38
+2026-10-21 10:01:37 AM
+[PHP ERROR]require_once(C:\xampp\htdocs\myShop/system_management/dropdownOption.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\myShop\resource\view\system_management.php:  74
+2026-10-21 10:01:37 AM
+[UNCAUGHT]Error: Failed opening required 'C:\xampp\htdocs\myShop/system_management/dropdownOption.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\myShop\resource\view\system_management.php:  74
+2026-10-21 10:02:23 AM
+[PHP ERROR]require_once(C:\xampp\htdocs\myShop/resource/view/system_management/dropdownOption.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\myShop\resource\view\system_management.php:  74
+2026-10-21 10:02:23 AM
+[UNCAUGHT]Error: Failed opening required 'C:\xampp\htdocs\myShop/resource/view/system_management/dropdownOption.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\myShop\resource\view\system_management.php:  74
+2026-10-21 14:53:47 PM
+[PHP ERROR]Undefined array key 0 in C:\xampp\htdocs\myShop\resource\view\component\productCard.php:  96
+2026-10-21 14:54:07 PM
+[PHP ERROR]Undefined array key 0 in C:\xampp\htdocs\myShop\resource\view\component\productCard.php:  96
+2026-10-21 14:56:30 PM
+[PHP ERROR]Undefined array key 0 in C:\xampp\htdocs\myShop\resource\view\component\productCard.php:  96

@@ -1,12 +1,12 @@
 <?php
     namespace Models;
 
-    use Models\memberStatus;
+    use Models\MemberStatus;
 
     class MemberSimplified{
         private int $id;
         private string $account;
-        private memberStatus $status;
+        private MemberStatus $status;
         private ?string $img;
 
         public function __construct($data){

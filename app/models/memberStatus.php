@@ -1,8 +1,8 @@
 <?php
     namespace Models;
-    enum memberStatus: string{
-        case active= '使用中';
-        case suspended= '已停權';
-        case deleted= '已註銷';
+    enum MemberStatus: string{
+        case ACTIVE= '使用中';
+        case SUSPENDED= '已停權';
+        case DELETED= '已註銷';
     }
 ?>

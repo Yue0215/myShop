@@ -7,7 +7,7 @@
     class ProductOption{
         private int $id;
         private string $name;
-        private productStatus $status;
+        private ProductStatus $status;
         private string $size;
         private string $ingredient;
         private int $price;
@@ -46,7 +46,7 @@
         }
 
         public function getAllStatusOptions(){
-           return array_column(productStatus::cases(),'value');
+           return array_column(ProductStatus::cases(),'value');
         }
 
         public function hasImg(){

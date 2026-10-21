@@ -31,15 +31,15 @@
             switch($type){
                 case 'member':
                     $member= $this->mr->getById($id);
-                    require_once BASE_PATH.'/resource/view/component/managerView/memberCardContent.php';
+                    require_once BASE_PATH.'/resource/view/component/systemManagement/memberCardContent.php';
                     break;
                 case 'product':
                     $product= $this->pr->getById($id);
-                    require_once BASE_PATH.'/resource/view/component/managerView/productCardContent.php';
+                    require_once BASE_PATH.'/resource/view/component/systemManagement/productCardContent.php';
                     break;
                 case 'news':
                     $news= $this->nr->getById($id);
-                    require_once BASE_PATH.'/resource/view/component/managerView/NewsCardContent.php';
+                    require_once BASE_PATH.'/resource/view/component/systemManagement/NewsCardContent.php';
                     break;
             }
             
@@ -50,13 +50,13 @@
         //     $id= (int)$param['member'];
         //     $member= $this->mr->getById($id);
         //     // if(!empty($data)) extract($data,EXTR_SKIP);
-        //     require_once BASE_PATH.'/resource/view/component/managerView/memberCardContent.php';
+        //     require_once BASE_PATH.'/resource/view/component/systemManagement/memberCardContent.php';
         // }
         // public function fillProductInfo($param){
         //     $id= (int)$param['product'];
         //     $product= $this->pr->getById($id);
         //     // if(!empty($data)) extract($data,EXTR_SKIP);
-        //     require_once BASE_PATH.'/resource/view/component/managerView/productCardContent.php';
+        //     require_once BASE_PATH.'/resource/view/component/systemManagement/productCardContent.php';
         // }
         public function editNote($param){
             $result= $this->mr->updateInfoById($param['member'],['managerNote'=>$param['note']]);
@@ -89,7 +89,10 @@
             }
 
         }
-        
+        public function editOption($param){ echo json_encode(['status'=>false]); }
+        public function editNews($param){ echo json_encode(['status'=>false]); }
+
+
         // public function manageProductInfo($param){
         //     $action= $param['action'];
         //     $check= $this->managerCheck($param['password']);
@@ -146,7 +149,7 @@
         // }
         // public function addNewOption(){
         //     $allStatus= ['尚未上架','上架中','臨時下架','永久下架'];
-        //     require_once BASE_PATH.'/resource/view/component/managerView/productOptionsInfo.php';
+        //     require_once BASE_PATH.'/resource/view/component/systemManagement/productOptionsInfo.php';
         // }
     }
 

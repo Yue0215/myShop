@@ -29,7 +29,7 @@
                     'id'=> $productId,
                     'name'=> $p['name'],
                     'searchWords'=> explode(' ',$p['search_words']??''),
-                    'status'=> \Models\productStatus::from($p['status']),
+                    'status'=> \Models\ProductStatus::from($p['status']),
                     'categories'=> $categories,
                     'shippingType'=> \Models\ShippingType::from($p['shipping_type']),
                     'origin'=> $p['origin']??'',
@@ -54,7 +54,7 @@
                 $data=[
                     'id'=> (int)$p['id'],
                     'name'=> $p['name'],
-                    'status'=> \Models\productStatus::from($p['status']),
+                    'status'=> \Models\ProductStatus::from($p['status']),
                     'priceRange'=> array_unique([min($priceArray),max($priceArray)]),
                     'imgs'=> (!empty($p['imgs'])? array_filter($p['imgs']):[]),
                     'productOptions'=> $productOptions
@@ -70,7 +70,7 @@
                 $data=[
                     'id'=> (int)$o['id'],
                     'name'=> $o['option_name'],
-                    'status'=> \Models\productStatus::from($o['status']),
+                    'status'=> \Models\ProductStatus::from($o['status']),
                     'size'=> $o['size']??'',
                     'ingredient'=> $o['ingredient']??'',
                     'price'=> (int)$o['price'],

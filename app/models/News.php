@@ -5,7 +5,7 @@
     class News{
         private int $id;
         private string $title;
-        private newsStatus $status;
+        private NewsStatus $status;
         private string $img;
         private string $hashtag;
         private string $content;
@@ -37,7 +37,7 @@
             }
         }
         public function getAllStatus(){
-            return array_column(newsStatus::cases(),'value');
+            return array_column(NewsStatus::cases(),'value');
         }
     }
 ?>

@@ -5,7 +5,7 @@
     use Core\Database;
     use Models\Member;
     use Models\MemberSimplified;
-    use Models\memberStatus;
+    use Models\MemberStatus;
 
     class MemberRepository{
         private $dblink;
@@ -21,7 +21,7 @@
                     'id'=> $id,
                     'account'=> $m['account'],
                     'password'=> $m['password'],
-                    'status'=> \Models\memberStatus::from($m['status']),
+                    'status'=> \Models\MemberStatus::from($m['status']),
                     'statusChangeReason'=> $m['status_change_reason'],
                     'img'=> $m['img_path'],
                     'phone'=> $m['phone'],
@@ -47,7 +47,7 @@
                 $data=[
                     'id'=> $id,
                     'account'=> $m['account'],
-                    'status'=> memberStatus::from($m['status']),
+                    'status'=> MemberStatus::from($m['status']),
                     'img'=> $m['img_path'],
                 ];
                 $member= new MemberSimplified($data);

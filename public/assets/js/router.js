@@ -184,6 +184,10 @@ async function clickInManager(action, target){
         case 'confirmEditOption':
             Manager.confirmEditOption(target.closest('form'));
             break;
+        case 'confirmEditNews':
+            
+            Manager.confirmEditNews(target.closest('form'));
+            break;
         case 'logout':
             localStorage.clear();
             Member.logout();
@@ -215,6 +219,7 @@ export async function clickAction(action, target){
             await clickInMember(action, target);
             break;
         case 'manager':
+        case 'system_management':
             await clickInManager(action, target);
             break;
         default:

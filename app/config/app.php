@@ -28,7 +28,7 @@
 
 
     //管理者相關設定
-    const MEMBER_INFO= ['ID'=>'id','帳號'=>'account','帳號狀態'=>'status','頭貼'=>'img','密碼'=>'password','生日'=>'birthday','聯絡號碼'=>'phone','信箱'=>'mail','聯絡地址'=>'address','建立時間'=>'createdTime','備註'=>'managerNote','註冊時間'=>'createdTime'];
+    const MEMBER_INFO= ['ID'=>'id','帳號'=>'account','帳號狀態'=>'status','頭貼'=>'img','密碼'=>'password','生日'=>'birthday','聯絡號碼'=>'phone','信箱'=>'mail','聯絡地址'=>'address','註冊時間'=>'createdTime','備註'=>'managerNote'];
     // const MEMBER_INFO= ['ID'=>'id','帳號狀態'=>'status','頭貼'=>'img','帳號'=>'account','生日'=>'birthday','聯絡號碼'=>'phone','信箱'=>'mail','聯絡地址'=>'address','建立時間'=>'createdTime','備註'=>'managerNote'];
     const PRODUCT_INFO= ['ID'=>'id','名稱'=>'name','商品狀態'=>'status','商品照'=>'imgs','搜尋關鍵字'=>'searchWords','商品分類'=>'category','規格'=>'productOptions','寄送方式'=>'shippingType','產地'=>'origin','商品說明'=>'description','建立時間'=>'createdTime','更新時間'=>'updatedTime'];
     const PRODUCT_OPTION_INFO= ['規格名稱'=>'optionName','規格狀態'=>'optionStatus','規格照片'=>'optionImgs','尺寸'=>'optionSize','成分'=>'optionIngredient','價格'=>'optionPrice','庫存數量'=>'optionStock','上架時間'=>'optionLaunchedTime','下架時間'=>'optionRemovedTime','建立時間'=>'optionCreatedTime','更新時間'=>'optionUpdatedTime'];

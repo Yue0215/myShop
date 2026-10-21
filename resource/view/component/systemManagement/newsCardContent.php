@@ -16,7 +16,7 @@
 <div class="modal-body pt-3">
     <form class="">
         <table class="w-100 table table-borderless">
-            <caption class="fs-2 fw-bold mb-2">商品資料</caption>
+            <caption class="fs-2 fw-bold mb-2">公告資料</caption>
             <tbody class="w-100">
             <?php
                 // const NEWS_INFO= ['ID'=>'id','標題'=>'title','狀態'=>'status','照片'=>'img','標籤'=>'hashtag','內容'=>'content','發布時間'=>'launchedTime','下架時間'=>'removedTime','建立時間'=>'createdTime','更新時間'=>'updatedTime'];
@@ -49,7 +49,7 @@ HTML;
                         }else{
                             $path= ${NEWS_INFO[$k]};
                             echo <<<HTML
-                            <div class="position-relative p-1">
+                            <div class="position-relative p-1 newsImg">
                                 <button type="button" class="btn position-absolute top-0 end-0 p-1 hide" data-action="delImg">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="color-mix(in srgb,red 50%,pink)" class="bi bi-x-circle-fill" viewBox="0 0 16 16">
                                         <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/>

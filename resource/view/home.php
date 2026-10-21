@@ -35,7 +35,7 @@
                             $title= Util::escape($news->get('title'));
                             $content=Util::escape($news->get('content'));
                             $img= NEWS_IMG_PATH.Util::escape($news->get('img'));
-                            $time= $news->get('launchTime');
+                            $time= explode(' ',$news->get('launchedTime'))[0];
                             $newsPath= BASE_URL."/news/$id";
 
                             echo <<<HTML

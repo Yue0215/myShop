@@ -7,7 +7,7 @@
     class ProductCard{
         private int $id;
         private string $name;
-        private productStatus $status;
+        private ProductStatus $status;
         private array $imgs;
         private array $priceRange;
         private array $productOptions;

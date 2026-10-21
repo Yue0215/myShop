@@ -57,7 +57,7 @@ function syncnowCart(type='a'){
     //更新目前購物車商品數
     const cartItems= ((!localStorage.getItem("cart"))? [] : JSON.parse(localStorage.getItem("cart")));
     let nowCart= ((!localStorage.getItem("nowCart"))? [] : JSON.parse(localStorage.getItem("nowCart")));
-    console.log(`nowCart= ${nowCart}`);
+    console.log(`nowCart= ${localStorage.getItem("nowCart")}`);
     if(type==='a' && cartItems.length>0){
         cartItems.forEach((info)=>{
             // console.log(`info= ${info}`);

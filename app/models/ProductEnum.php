@@ -1,25 +1,25 @@
 <?php
     namespace Models;
-    enum productStatus: string{
-        case NotYet= '尚未上架';
-        case On= '上架中';
-        case TemOff= '臨時下架';
-        case Off= '永久下架';
+    enum ProductStatus: string{
+        case NOT_YET= '尚未上架';
+        case ON= '上架中';
+        case TEM_OFF= '臨時下架';
+        case OFF= '永久下架';
     }
     enum Category: string{
-        case Powders= '烘焙用粉';
-        case Sugar= '烘焙用糖';
-        case Dairy= '乳製品';
-        case Chocolate= '巧克力';
-        case Additives= '食品添加劑';
-        case Tools= '烘焙工具';
-        case Molds= '烘焙模具';
-        case Packagings= '包裝材料';
-        case Others= '其他烘焙原料';
+        case POWDERS= '烘焙用粉';
+        case SUGAR= '烘焙用糖';
+        case DAIRY= '乳製品';
+        case CHOCOLATE= '巧克力';
+        case ADDITIVES= '食品添加劑';
+        case TOOLS= '烘焙工具';
+        case MOLDS= '烘焙模具';
+        case PACKAGINGS= '包裝材料';
+        case OTHERS= '其他烘焙原料';
     }
     enum ShippingType: string{
-        case Normal= '一般配送(常溫配送)';
-        case Refrigeration= '冷藏配送';
-        case Freezing= '冷凍配送';
+        case NORMAL= '一般配送(常溫配送)';
+        case REFRIGERATION= '冷藏配送';
+        case FREEZING= '冷凍配送';
     }
 ?>

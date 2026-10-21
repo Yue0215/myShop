@@ -19,7 +19,7 @@
                 $newsId= (int)$n['id'];
                 $data=[
                     'id'=> $newsId,
-                    'status'=> \Models\newsStatus::from($n['status']),
+                    'status'=> \Models\NewsStatus::from($n['status']),
                     'title'=> $n['title'],
                     'hashtag'=> $n['hashtag'],
                     'content'=> $n['content'],

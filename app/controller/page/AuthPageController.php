@@ -24,7 +24,7 @@
             $this->cr= $cr;
         }
         public function auth(){
-            if(AuthProcessing::check()) $this->{AuthProcessing::getRole()}();
+            // if(AuthProcessing::check()) $this->{AuthProcessing::getRole()}();
             $page= 'auth';
             Util::view($page,lite_navbar:true);
         }
@@ -35,7 +35,13 @@
         }
         public function manager(){
             $page= 'manager';
-            $data= ManagerViewData::manager($_GET['editPart']??'',$this->mr,$this->pr,$this->nr);
+            $data= ManagerViewData::manager($this->mr);
+            // Util::view($page,$data,lite_navbar:true);
+            Util::view($page,$data);
+        }
+        public function systemManagement(){
+            $page= 'system_management';
+            $data= ManagerViewData::systemManagement($_GET['editPart']??'',$this->mr,$this->pr,$this->nr);
             // Util::view($page,$data,lite_navbar:true);
             Util::view($page,$data,lite_navbar:true);
         }

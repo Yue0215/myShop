@@ -29,6 +29,9 @@
                     <img src="<?=$img?>" id="memberImg" class="rounded-circle" alt="會員照片">
                 </button>
                 <p class="h3 my-3 fw-bold" id="memberName"><?=$account?></p>
+                <div class="w-100 text-center">
+                    <button type="button" class="btn btn-secondary fw-bold fs-5" data-action="logout">logout</button>
+                </div>
             </div>
             <div class="col-12 col-lg-9 rounded-2">
                 <ul class="nav nav-pills nav-fill" role="tablist">
@@ -299,9 +302,6 @@
                 
             </div>
         </div>
-    </div>
-    <div class="w-100 text-center">
-        <button type="button" class="btn btn-primary fw-bold fs-5" data-action="logout">logout</button>
     </div>
 </main>
 

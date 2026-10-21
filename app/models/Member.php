@@ -1,13 +1,13 @@
 <?php
     namespace Models;
     
-    use Models\memberStatus;
+    use Models\MemberStatus;
 
     class Member{
         private int $id;
         private string $account;
         private string $password;
-        private memberStatus $status;
+        private MemberStatus $status;
         private ?string $statusChangeReason;
         private ?string $img;
         private ?string $phone;

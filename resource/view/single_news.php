@@ -5,7 +5,7 @@
     $hashtag= Util::escape($news->get('hashtag'));
     $content= nl2br(Util::escape($news->get('content')));
     $img= NEWS_IMG_PATH.Util::escape($news->get('img'));
-    $time= $news->get('launchTime');
+    $time= explode(' ',$news->get('launchedTime'))[0];
 ?>
 
 <nav aria-label="breadcrumb">

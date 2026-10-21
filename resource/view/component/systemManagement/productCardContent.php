@@ -149,7 +149,7 @@ HTML;
                             $optionRemovedTime= $option->get('removedTime');
                             $optionCreatedTime= $option->get('createdTime');
                             $optionUpdatedTime= $option->get('updatedTime');
-                            require BASE_PATH.'/resource/view/component/managerView/productOptionsInfo.php';
+                            require BASE_PATH.'/resource/view/component/systemManagement/productOptionsInfo.php';
                         }
                     ?>
                     </div>
@@ -157,7 +157,7 @@ HTML;
                     <?php
                         $optionId= $optionName= $optionStatus= $optionImgs= $optionSize= $optionIngredient= $optionPrice= $optionStock= $optionLaunchedTime= $optionRemovedTime= $optionCreatedTime= $optionUpdatedTime= null;
                         $allStatus= ['尚未上架','上架中','臨時下架','永久下架'];
-                        require BASE_PATH.'/resource/view/component/managerView/productOptionsInfo.php'; 
+                        require BASE_PATH.'/resource/view/component/systemManagement/productOptionsInfo.php'; 
                     ?>
                     </template>
                     <div class="w-100 text-end">

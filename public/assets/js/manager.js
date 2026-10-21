@@ -180,12 +180,11 @@ async function manageMemberAccount(managerInfo,action,promptTitle){
 
 //商品相關操作
 export function editInfo(info){
-    console.log(123);
-    toggleProductInfoView(info,true);
+    toggleInfoView(info,true);
 }
 
 
-function toggleProductInfoView(form,editable){
+function toggleInfoView(form,editable){
     form.querySelector('button[data-action="editInfo"]').classList.toggle('hide',editable);
     form.querySelector('.editOption').classList.toggle('hide',!editable);
     let isFirst= true;
@@ -229,12 +228,12 @@ function toggleProductInfoView(form,editable){
 // }
 export function cancleEditOption(optionInfo){
     optionInfo.reset();
-    toggleProductInfoView(optionInfo,false);
+    toggleInfoView(optionInfo,false);
 }
 export async function confirmEditOption(optionInfo){
     const validity= Auth.inputCheck( optionInfo.querySelectorAll("input,textarea") );
     if(!validity) return;
-    toggleProductInfoView(optionInfo,false);
+    toggleInfoView(optionInfo,false);
     const form= new FormData(optionInfo);
     form.append('type','editOption');
     try{
@@ -246,7 +245,8 @@ export async function confirmEditOption(optionInfo){
             body: JSON.stringify(Object.fromEntries(form.entries()))
         });
         if(!request.ok) throw new Error();
-        const response= await request.json();
+        const response= await request.text();
+        console.log(`result= ${response}`);
         //修改時間紀錄
     }catch(e){
         UI.error(e.stack);
@@ -256,4 +256,36 @@ export async function confirmEditOption(optionInfo){
 export function addNewOption(optionList){
     const newOption= document.getElementById('newOption').content.cloneNode(true);
     optionList.appendChild(newOption);
+}
+
+//公告相關操作
+export async function confirmEditNews(newsInfo){
+    const validity= Auth.inputCheck( newsInfo.querySelectorAll("input,textarea,select") );
+    if(!validity) return;
+    //照片欄位檢查
+    if(newsInfo.querySelectorAll('.newsImg').length<1){
+        const inputField= newsInfo.querySelector('.newsImg~.inputField');
+        inputField.querySelector('input').classList.add('wrong');
+        inputField.querySelector('.prompt').textContent= '至少需要一張照片';
+        return;
+    }
+    toggleInfoView(newsInfo,false);
+    const form= new FormData(newsInfo);
+    form.append('type','editNews');
+    try{
+        const request= await fetch("/myShop/index?request=manager",{
+            method: "POST",
+            headers:{
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(Object.fromEntries(form.entries()))
+        });
+        if(!request.ok) throw new Error();
+        const response= await request.text();
+        console.log(`result= ${response}`);
+        //修改時間紀錄
+    }catch(e){
+        UI.error(e.stack);
+    }
+
 }

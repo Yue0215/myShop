@@ -17,15 +17,18 @@
                 }
                 echo "<data class='w-100 text-end border-bottom border-2 mb-3 mt-5 fs-5 fw-bold priText' id='totalPrice' value='$totalPrice'>總金額 TWD $totalPrice</data>";
             }else{
+                $path= BASE_URL.'/products';
                 echo "<div class='col'>
-                        <p class='ms-3'>No Info</p>
+                        <p class='ms-3 fs-5'>目前購物車沒有商品</p>
+                        <a href='$path' class='btn btn-primary ms-3 my-3' role='button'>點我逛逛 !</a>
                     </div>";
             }
         ?>
     </div>
     <template id="noCart">
         <div class="col">
-            <p class='ms-3'>No Info</p>
+            <p class='ms-3 fs-5'>目前購物車沒有商品</p>
+            <a href="<?=BASE_URL ?>/products" class="btn btn-primary ms-3 my-3" role="button">點我逛逛 !</a>
         </div>
     </template>
 </main>

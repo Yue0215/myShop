@@ -6,7 +6,10 @@
     use Repository\NewsRepository;
 
     class ManagerViewData{
-        public static function manager($editPart,MemberRepository $mr,ProductRepository $pr,NewsRepository $nr){
+        public static function manager(MemberRepository $mr){
+            return [];
+        }
+        public static function systemManagement($editPart,MemberRepository $mr,ProductRepository $pr,NewsRepository $nr){
             $pageContent= '';
             switch($editPart){
                 case 'member':

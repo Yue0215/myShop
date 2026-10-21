@@ -8,7 +8,7 @@
         private int $id;
         private string $name;
         private array $searchWords;
-        private productStatus $status;
+        private ProductStatus $status;
         private array $categories;
         private ShippingType $shippingType;
         private string $origin;
@@ -66,7 +66,7 @@
             return null;
         }
         public function getAllStatusOptions(){
-            return array_column(productStatus::cases(),'value');
+            return array_column(ProductStatus::cases(),'value');
         }
         public function getAllCategoryOptions(){
             return array_column(Category::cases(),'value');
