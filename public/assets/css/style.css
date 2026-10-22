@@ -176,6 +176,7 @@ a:hover {
   background-color: var(--secondaryColor);
 }
 .dropdown-item.active, .dropdown-item:active {
+  color: var(--primaryColor);
   background-color: var(--secondaryColor);
 }
 .itemOption .dropdown-toggle::after, #system_management .dropdown-toggle::after {
@@ -432,7 +433,7 @@ time{
   }
 }
 
-.dropdown-item[data-action='sortProducts'].active, .dropdown-item[data-action='sortProducts']:active {
+.dropdown-item[data-action='sortProducts'].active, .dropdown-item[data-action='sort'].active {
   background-color: color-mix(in srgb, var(--primaryColor) 70%, gray 30%);
   color: var(--secondaryColor);
 }

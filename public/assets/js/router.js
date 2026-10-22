@@ -77,16 +77,16 @@ async function clickInProduct(action, target){
             Product.imgChange(target);
             break;
         case 'pageChange':
-            UI.pageChange(target);
+            Product.pageChange(target);
             break;
         case 'sortProducts':
-            UI.sortProducts(target);
+            Product.sortProducts(target);
             break;
         case 'filterProducts':
-            UI.filterProducts(target);
+            Product.filterProducts(target);
             break;
         case 'searchReset':
-            UI.searchReset(target);
+            Product.searchReset(target);
             break;
         default:
 
@@ -147,6 +147,12 @@ async function clickInMember(action, target){
 async function clickInManager(action, target){
     // Auth.checkStatus(); //檢查登入時效
     switch(action){
+        case 'sort':
+            Manager.sort(target);
+            break;
+        case 'filterMembers':
+            Manager.filterMembers(target);
+            break;
         case 'deleteMember':
             Manager.deleteMember(target.closest('form'));
             break;
@@ -169,6 +175,9 @@ async function clickInManager(action, target){
         case 'confirmEditNote':
             Manager.confirmEditNote(target.closest('form'));
             break;
+        case 'filterProducts':
+            Manager.filterProducts(target);
+            break;
         case 'addNewOption':
             Manager.addNewOption((target.closest('.modal-body')).querySelector('.row'));
             break;
@@ -185,7 +194,6 @@ async function clickInManager(action, target){
             Manager.confirmEditOption(target.closest('form'));
             break;
         case 'confirmEditNews':
-            
             Manager.confirmEditNews(target.closest('form'));
             break;
         case 'logout':

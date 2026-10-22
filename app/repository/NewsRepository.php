@@ -41,17 +41,11 @@
             return $newsList[$id]??null;
         }
         private function buildNewsConditions($conditions){
-            if(empty($conditions)) return ['whereSql'=>'', 'type'=>'', 'params'=>[], 'limit'=>['sql'=>'','params'=>[]]];
+            if(empty($conditions)) return ['conditionSql'=>'', 'type'=>'', 'params'=>[]];
             $whereCond= [];
-            $whereSql= '';
+            $conditionSql= '';
             $type= '';
             $params= [];
-            $limit= ['sql'=>'','params'=>[]];
-            if(isset($conditions['id'])){
-                $whereCond[]= 'id=?';
-                $type.= 'i';
-                $params[]= $conditions['id'];                
-            }
             if(isset($conditions['status'])){
                 if(is_array($conditions['status'])){
                     $num= count($conditions['status']);
@@ -77,16 +71,34 @@
             //     }
             //     $type.= 's';
             // }
+            $order= '';
+            if(isset($conditions['sortby'])){
+                $order= match($conditions['sortby']){
+                    'ctimeNto'=> 'ORDER BY created_time DESC',
+                    'ctimeOtn'=> 'ORDER BY created_time',
+                    'ltimeNto'=> 'ORDER BY launched_time DESC',
+                    'ltimeOtn'=> 'ORDER BY launched_time'
+                };
+            }else{
+                $order= 'ORDER BY launched_time DESC';
+            }
+
+            $limit= '';
             if(isset($conditions['limit'])){
                 if(is_array($conditions['limit'])){
-                    $limit= ['sql'=>'LIMIT ?,?','params'=>$conditions['limit']];
+                    $limit= 'LIMIT ?,?';
+                    $type.= 'ii';
+                    $params= array_merge($params,$conditions['limit']);                    
                 }else{
-                    $limit= ['sql'=>'LIMIT 0,?','params'=>[$conditions['limit']]];
+                    $limit= 'LIMIT 0,?';
+                    $type.= 'i';
+                    $params[]= $conditions['limit'];
                 }
             }
 
-            if(!empty($whereCond)) $whereSql= 'WHERE '.implode(' AND ',$whereCond);
-            return ['whereSql'=>$whereSql, 'type'=>$type, 'params'=>$params, 'limit'=>$limit];
+            if(!empty($whereCond)) $conditionSql= 'WHERE '.implode(' AND ',$whereCond);
+            $conditionSql.= ' '.$order.' '.$limit;
+            return ['conditionSql'=>$conditionSql, 'type'=>$type, 'params'=>$params];
         }
         public function getNewsByConditions($conditions){
             $newsList= $this->getListByConditions($conditions);
@@ -96,8 +108,8 @@
             $query= $this->buildNewsConditions($conditions);
             // echo "sql= {$query['limit']['sql']}, params= ";
             // var_dump($query['limit']['params']);
-            $sql= "SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news {$query['whereSql']} ORDER BY launched_time DESC {$query['limit']['sql']}";
-            $result= $this->dblink->selectPlural($sql, $query['type'].str_repeat('i',count($query['limit']['params'])), array_merge($query['params'],$query['limit']['params']));
+            $sql= "SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news {$query['conditionSql']}";
+            $result= $this->dblink->selectPlural($sql, $query['type'], $query['params']);
             $newsList= $this->transToNewsList($result);
             return $newsList;
         }

@@ -32,7 +32,7 @@
                             foreach($imgs as $img){
                                 $img= Util::escape($img);
                                 echo "<figure class='carousel-item w-100 h-100". ($isFirst?' active':'') ."'>
-                                        <img src='".ASSETS_BASE_PATH."{$img}' class='d-block w-75 m-auto detailImg' alt='{$name}商品照'>
+                                        <img src='".PRODUCT_IMG_PATH."{$img}' class='d-block w-75 m-auto detailImg' alt='{$name}商品照'>
                                     </figure>";
                                 $isFirst= false;
                             }
@@ -44,7 +44,7 @@
                                     $img= Util::escape($img);
                                     $optName= Util::escape($option->get('name'));
                                     echo "<figure class='carousel-item h-100 w-100". ($isActive?' active':'') ."'>
-                                            <img src='".ASSETS_BASE_PATH."{$img}' class='d-block w-75 m-auto detailImg' alt='{$optName}規格照'>
+                                            <img src='".PRODUCT_IMG_PATH."{$img}' class='d-block w-75 m-auto detailImg' alt='{$optName}規格照'>
                                         </figure>";
                                     if($isActive) $isFirst= false;
                                 }
@@ -59,7 +59,7 @@
                             $isFirst= (!isset($firstAvailableOpt) || !$product->getOptionById($firstAvailableOpt)->hasImg());
                             foreach($imgs as $img){
                                 echo "<button type='button' data-bs-target='#itemCarousel{$id}_2' data-bs-slide-to='$index' class='btn m-1 p-0". ($isFirst?" active' aria-current='true":'') ."' aria-label='{$name}商品照{$index}' data-action='imgChange'>
-                                        <img src='".ASSETS_BASE_PATH."{$img}' class='mx-1' alt='{$name}商品照'>
+                                        <img src='".PRODUCT_IMG_PATH."{$img}' class='mx-1' alt='{$name}商品照'>
                                     </button>";
                                 $index++;
                                 $isFirst= false;
@@ -72,7 +72,7 @@
                                     $isActive= ($option->get('id')===$firstAvailableOpt && $isOptionFirst);
                                     $img= Util::escape($img);
                                     echo "<button type='button' data-bs-target='#itemCarousel{$id}_2' data-bs-slide-to='$index' class='btn m-1 p-0". ($isActive?" active' aria-current='true":'') ."' aria-label='{$name}商品照{$index}' data-optionid='{$option->get('id')}' data-action='imgChange'>
-                                            <img src='".ASSETS_BASE_PATH."{$img}' class='mx-1' alt='{$name}商品照'>
+                                            <img src='".PRODUCT_IMG_PATH."{$img}' class='mx-1' alt='{$name}商品照'>
                                         </button>";
                                     if($isOptionFirst){
                                         $optionImgIndex[$option->get('id')]= $index;

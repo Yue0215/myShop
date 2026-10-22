@@ -23,6 +23,7 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
         ),
         'M' =>
         array (
+            'Models\\ManagerView\\' => 19,
             'Models\\' => 7,
             'Model\\ViewData\\' => 15,
             'Model\\' => 6,
@@ -55,6 +56,10 @@ class ComposerStaticInitacea5b2e87682a90fd2892eb98c981e6
         'Repository\\' =>
         array (
             0 => __DIR__ . '/../..' . '/app/repository',
+        ),
+        'Models\\ManagerView\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/models/managerView',
         ),
         'Models\\' =>
         array (

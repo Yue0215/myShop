@@ -25,6 +25,16 @@ export async function showInfo(type,id){
         return '';
     }
 }
+//排序
+export async function sort(target){    
+    const sort= target.closest("[data-action]").dataset.sortby;
+    if(!sort) return;
+    const params= new URLSearchParams(window.location.search);
+    params.set('sortby',sort);
+    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
+    console.log(url);
+    await UI.fetchAndUpdate(url,".content");
+}
 //會員相關操作
 //會員詳細資訊
 // export async function showMemberInfo(memberId){
@@ -178,7 +188,48 @@ async function manageMemberAccount(managerInfo,action,promptTitle){
     }
 }
 
+export async function filterMembers(target){
+    const filter= target.closest("[data-action]").dataset.filter;
+    if(!filter) return;
+    const params= new URLSearchParams(window.location.search);
+    switch(filter){
+        case 'status':
+            const form= target.closest('form');
+            const statusOptions= new FormData(form);
+            // console.log(statusOptions.getAll('status[]'));
+            if(statusOptions.getAll('status[]').length===0) return;
+            params.set('status',(statusOptions.getAll('status[]')).join(','));
+            
+            break;
+        default:
+    }
+    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
+    // console.log(`url= ${url}`);
+    await UI.fetchAndUpdate(url,".content");
+}
+
 //商品相關操作
+//商品篩選
+export async function filterProducts(target){
+    const filter= target.closest("[data-action]").dataset.filter;
+    if(!filter) return;
+    const params= new URLSearchParams(window.location.search);
+    switch(filter){
+        case 'priceRange':
+            const form= target.closest('form');
+            const priceRange= new FormData(form);
+            if(priceRange.get('minPrice')=='' && priceRange.get('maxPrice')=='') return;
+            if(priceRange.get('minPrice')!=='') params.set('min',priceRange.get('minPrice'));
+            if(priceRange.get('maxPrice')!=='') params.set('max',priceRange.get('maxPrice'));
+            form.reset();
+            break;
+        default:
+    }
+    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
+    await UI.fetchAndUpdate(url,".content");
+}
+
+
 export function editInfo(info){
     toggleInfoView(info,true);
 }

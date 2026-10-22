@@ -21,7 +21,7 @@
                     'id'=> $id,
                     'account'=> $m['account'],
                     'password'=> $m['password'],
-                    'status'=> \Models\MemberStatus::from($m['status']),
+                    'status'=> MemberStatus::from($m['status']),
                     'statusChangeReason'=> $m['status_change_reason'],
                     'img'=> $m['img_path'],
                     'phone'=> $m['phone'],
@@ -93,78 +93,79 @@
             }
             return $info;
         }
-        // private function buildMemberInfo($conditions){
-        //     if(empty($conditions)) return ['whereSql'=>'', 'type'=>'', 'params'=>[], 'limit'=>['sql'=>'','params'=>[]]];
-        //     $whereCond= [];
-        //     $whereSql= '';
-        //     $type= '';
-        //     $params= [];
-        //     $limit= [];
-        //     if(isset($conditions['category'])){
-        //         if(str_contains($conditions['category'],',')){
-        //             $categories= explode(',',$conditions['category']); 
-        //             $num= count($categories);
-        //             $whereCond[]= 'category IN ('. implode(',',array_fill(0,$num,'?')) .')';
-        //             $type.= str_repeat('s',$num);
-        //             $params= array_merge($params,$categories);
-        //         }else{
-        //             $whereCond[]= 'category=?';
-        //             $type.= 's';
-        //             $params[]= $conditions['category'];
-        //         }
-        //     }else if(isset($conditions['relevant'])){
-        //         $search_words= $this->dblink->selectOne('SELECT search_words FROM product_main WHERE id=?','i',(int)$conditions['relevant'])['search_words'];
-        //         $whereCond[]= 'MATCH(search_words) AGAINST(?)';
-        //         $params[]= $search_words;
 
-        //         $whereCond[]= 'id!=?';
-        //         $params[]= (int)$conditions['relevant'];
-        //         $type.= 'si';
-        //     }else if(isset($conditions['searchWords'])){
-        //         if(mb_strlen($conditions['searchWords'],'UTF-8')<3){
-        //             $whereCond[]= 'search_words LIKE ?';
-        //             $params[]= "%{$conditions['searchWords']}%";
-        //         }else{
-        //             $whereCond[]= 'MATCH(search_words) AGAINST(?)';
-        //             $params[]= implode(' ',JiebaService::cutForSearch($conditions['searchWords']));
-        //         }
-        //         $type.= 's';
-        //     }
+        private function buildMemberCondition($conditions){
+            if(empty($conditions)) return ['conditionSql'=>'', 'type'=>'', 'params'=>[]];
+            $whereCond= [];
+            $conditionSql= '';
+            $type= '';
+            $params= [];
+            // if(isset($conditions['category'])){
+            //     $categories= explode(',',$conditions['category']); 
+            //     $num= count($categories);
+            //     $whereCond[]= 'category IN ('. implode(',',array_fill(0,$num,'?')) .')';
+            //     $type.= str_repeat('s',$num);
+            //     $params= array_merge($params,$categories);
+            // }else if(isset($conditions['relevant'])){
+            //     $search_words= $this->dblink->selectOne('SELECT search_words FROM product_main WHERE id=?','i',(int)$conditions['relevant'])['search_words'];
+            //     $whereCond[]= 'MATCH(search_words) AGAINST(?)';
+            //     $params[]= $search_words;
 
-        //     if(isset($conditions['status'])){
-        //         $whereCond[]= 'status=?';
-        //         $type.= 's';
-        //         $params[]= $conditions['status'];
-        //     } 
-             
-        //     if(isset($conditions['shippingType'])){
-        //         $whereCond[]= 'shipping_type=?';
-        //         $type.= 's';
-        //         $params[]= $conditions['shippingType'];
-        //     } 
-            
-        //     if(isset($conditions['limit'])){
-        //         if(is_array($conditions['limit'])){
-        //             $limit= ['sql'=>'LIMIT ?,?','params'=>$conditions['limit']];
-        //         }else{
-        //             $limit= ['sql'=>'LIMIT 0,?','params'=>[$conditions['limit']]];
-        //         }
-        //     }else{
-        //         $limit= ['sql'=>'LIMIT 0,?','params'=>[PRODUCTS_NUMBER_PER_OVERVIEW_PAGE]];
-        //     }
+            //     $whereCond[]= 'id!=?';
+            //     $params[]= (int)$conditions['relevant'];
+            //     $type.= 'si';
+            // }else if(isset($conditions['searchWords'])){
+            //     if(mb_strlen($conditions['searchWords'],'UTF-8')<3){
+            //         $whereCond[]= 'search_words LIKE ?';
+            //         $params[]= "%{$conditions['searchWords']}%";
+            //     }else{
+            //         $whereCond[]= 'MATCH(search_words) AGAINST(?)';
+            //         $params[]= implode(' ',JiebaService::cutForSearch($conditions['searchWords']));
+            //     }
+            //     $type.= 's';
+            // }
 
-        //     if(!empty($whereCond)) $whereSql= 'WHERE '.implode(' AND ',$whereCond);
-        //     return ['whereSql'=>$whereSql, 'type'=>$type, 'params'=>$params, 'limit'=>$limit];
-        // }
+            if(isset($conditions['status'])){
+                $num= count($conditions['status']);
+                $whereCond[]= 'status IN ('. implode(',',array_fill(0,$num,'?')) .')';
+                $type.= str_repeat('s',$num);
+                $status= array_map(fn($name)=>constant( MemberStatus::class.'::'.strtoupper($name) )->value, $conditions['status']);
+                $params= array_merge($params,$status);
+            }
+
+            $order= '';
+            if(isset($conditions['sortby'])){
+                $order= match($conditions['sortby']){
+                    'timeNto'=> 'ORDER BY created_time DESC',
+                    'timeOtn'=> 'ORDER BY created_time'
+                };
+            }
+
+            $limit= '';
+            if(isset($conditions['limit'])){
+                if(is_array($conditions['limit'])){
+                    $limit= 'LIMIT ?,?';
+                    $type.= 'ii';
+                }else{
+                    $limit= 'LIMIT 0,?';
+                    $type.= 'i';
+                }
+                $params[]= $conditions['limit'];
+            }
+
+            if(!empty($whereCond)) $conditionSql= 'WHERE '.implode(' AND ',$whereCond);
+            $conditionSql.= ' '.$order.' '.$limit;
+            return ['conditionSql'=>$conditionSql, 'type'=>$type, 'params'=>$params];
+        }
 
         public function getManagerViewListByConditions($conditions){
-            $info= $this->buildMemberInfo($conditions);
-            $whereSql= (!empty($info)? 'WHERE '.implode('=?,',array_keys($info)).'=?':'');
-            $sortSql= 'ORDER BY '.($conditions['sort']??'created_time');
+            $query= $this->buildMemberCondition($conditions);
+            // $whereSql= (!empty($info)? 'WHERE '.implode('=?,',array_keys($info)).'=?':'');
+            // $sortSql= 'ORDER BY '.($conditions['sort']??'created_time');
 
             // $sql= "SELECT id,account,status,status_change_reason,img_path,phone,mail,mail_verify,birthday,saved_item,cart_item,pick_info,created_time FROM member $whereSql $sortSql";
-            $sql= "SELECT id,account,img_path,status FROM member $whereSql $sortSql";
-            $result= $this->dblink->selectPlural($sql, str_repeat('s',count($info)), array_values($info));
+            $sql= "SELECT id,account,img_path,status FROM member {$query['conditionSql']}";
+            $result= $this->dblink->selectPlural($sql, $query['type'], $query['params']);
             // $newsList= $this->transToMembers($result);
             // return $newsList;
             return $this->transToSimplifiedMembers($result);

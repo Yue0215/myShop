@@ -45,7 +45,7 @@ HTML;
                         $value= ${PRODUCT_INFO[$k]}??'';
                         echo <<<HTML
                         <div class="inputField">
-                            <textarea class="form-control-plaintext w-100" id="$v" name="$v" rows="15" required readonly>$value</textarea>
+                            <textarea class="form-control-plaintext w-100" id="$v" name="$v" rows="10" required readonly>$value</textarea>
                             <div class="text-end prompt"></div>
                         </div>
 HTML;

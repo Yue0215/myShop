@@ -1,23 +1,27 @@
 <?php
     if($editPart==='member'){
+        $status= (empty($_GET['status'])?['active','suspended','deleted']:explode(',',$_GET['status']));
+        $activeBtn= (in_array('active',$status)?'checked':'');
+        $suspendedBtn= (in_array('suspended',$status)?'checked':'');
+        $deletedBtn= (in_array('deleted',$status)?'checked':'');
         echo <<<HTML
             <li class="p-0">
                 <div class="dropdown-item filter">
                     <p class="fs-5 mb-0">帳號狀態</p>
                     <form class="d-flex justify-content-around align-items-center">
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="ACTIVE" value="ACTIVE">
-                            <label class="form-check-label" for="ACTIVE">使用中</label>
+                            <input class="form-check-input" type="checkbox" id="active" name="status[]" value="active" $activeBtn>
+                            <label class="form-check-label" for="active">使用中</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="SUSPENDED" value="SUSPENDED">
-                            <label class="form-check-label" for="SUSPENDED">已停用</label>
+                            <input class="form-check-input" type="checkbox" id="suspended" name="status[]" value="suspended" $suspendedBtn>
+                            <label class="form-check-label" for="suspended">已停用</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="DELETED" value="DELETED">
-                            <label class="form-check-label" for="DELETED">已註銷</label>
+                            <input class="form-check-input" type="checkbox" id="deleted" name="status[]" value="deleted" $deletedBtn>
+                            <label class="form-check-label" for="deleted">已註銷</label>
                         </div>
-                        <button type="button" class="btn btn-secondary ms-1" data-action="filterProducts" data-filter="priceRange">
+                        <button type="button" class="btn btn-secondary ms-1" data-action="filterMembers" data-filter="status">
                             go
                         </button>
                     </form>
@@ -31,22 +35,22 @@ HTML;
                     <p class="fs-5 mb-0">商品狀態</p>
                     <form class="d-flex justify-content-start align-items-center">
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="NOT_YET" value="NOT_YET">
-                            <label class="form-check-label" for="NOT_YET">尚未上架</label>
+                            <input class="form-check-input" type="checkbox" id="not_yet" value="not_yet">
+                            <label class="form-check-label" for="not_yet">尚未上架</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="ON" value="ON">
-                            <label class="form-check-label" for="ON">上架中</label>
+                            <input class="form-check-input" type="checkbox" id="on" value="on">
+                            <label class="form-check-label" for="on">上架中</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="TEM_OFF" value="TEM_OFF">
-                            <label class="form-check-label" for="TEM_OFF">臨時下架</label>
+                            <input class="form-check-input" type="checkbox" id="tem_off" value="tem_off">
+                            <label class="form-check-label" for="tem_off">臨時下架</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="OFF" value="OFF">
-                            <label class="form-check-label" for="OFF">永久下架</label>
+                            <input class="form-check-input" type="checkbox" id="off" value="off">
+                            <label class="form-check-label" for="off">永久下架</label>
                         </div>
-                        <button type="button" class="btn btn-secondary ms-1" data-action="filterProducts" data-filter="priceRange">
+                        <button type="button" class="btn btn-secondary ms-1" data-action="filterProducts" data-filter="status">
                             go
                         </button>
                     </form>

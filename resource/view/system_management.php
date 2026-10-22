@@ -1,3 +1,9 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb mx-2 fs-5">
+        <li class="breadcrumb-item"><a href="<?=BASE_URL?>/manager">Manager</a></li>
+        <li class="breadcrumb-item active" aria-current="page">System Management</li>
+    </ol>
+</nav>
 <main>
     <!--網站資料-->
     <div class="container-md mt-3">
@@ -25,54 +31,66 @@
                 ?>
                 </ul>
             </div>
-            <div class="mt-3 px-3">
+            <div class="mt-3 px-3 content">
                 <!--搜尋、篩選-->
-                <div class="my-3 w-100 d-flex justify-content-end">
-                    <!--排序-->
-                    <div class="dropdown">
-                        <button class="btn dropdown-toggle px-1" type="button" id="itemSortter" data-bs-toggle="dropdown" aria-expanded="false">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="color-mix(in srgb,var(--primaryColor) 80%,gray 20%)" class="bi bi-sort-down" viewBox="0 0 16 16">
-                            <path d="M3.5 2.5a.5.5 0 0 0-1 0v8.793l-1.146-1.147a.5.5 0 0 0-.708.708l2 1.999.007.007a.497.497 0 0 0 .7-.006l2-2a.5.5 0 0 0-.707-.708L3.5 11.293zm3.5 1a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5M7.5 6a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z"/>
-                            </svg>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="itemSortter">
-                            <?php
-                                $sortBy= match($editPart){
-                                    'member'=> ['timeNto'=>'時間-最近註冊','timeOtn'=>'時間-最早註冊'],
-                                    'product'=> PRODUCTS_SORT_BY,
-                                    'news'=> ['timeNto'=>'時間-最近發布','timeOtn'=>'時間-最早發布'],
-                                    'order'=> []
-                                };
-                                $sortAction= match($editPart){
-                                    'member'=> 'sortMember',
-                                    'product'=> 'sortProducts',
-                                    'news'=> 'sortNews',
-                                    'order'=> 'sortOrder'
-                                };
-                                // PRODUCTS_SORT_BY= ['timeNto'=>'時間-較新上市','priceLth'=>'價格-從低到高','priceHtl'=>'價格-從高到低'];
-                                $sort= ($_GET['sort'])??'';
-                                foreach($sortBy as $k=>$v){
-                                    $isActive= ($k===$sort)?' active':'';
-                                    echo "<li class='p-0'>
-                                            <button type='button' class='btn dropdown-item w-100 h-100 fs-5$isActive' data-action='$sortAction' data-sort='$k'>
-                                                $v
-                                            </button>
-                                        </li>";
-                                }
-                            ?>
-                        </ul>
+                <div class="my-3 w-100 d-flex justify-content-between">
+                    <div>
+                    <?php
+                        if($editPart==='product'){
+                            echo "<button type='button' class='btn btn-secondary fs-5 fw-bold'>新增商品</button>";
+                        }else if($editPart==='news'){
+                            echo "<button type='button' class='btn btn-secondary fs-5 fw-bold'>新增公告</button>";
+                        }
+                    ?>
                     </div>
-                    <!--篩選-->
-                    <div class="dropdown">
-                        <button class="btn dropdown-toggle px-1" type="button" id="itemFilter" data-bs-toggle="dropdown" aria-expanded="false">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="color-mix(in srgb,var(--primaryColor) 80%,gray 20%)" class="bi bi-funnel-fill" viewBox="0 0 16 16">
-                            <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5z"/>
-                            </svg>
-                        </button>
-                        <ul class="dropdown-menu" aria-labelledby="itemFilter">
-                            <!-- 指定價格區間 -->
-                            <?php require_once BASE_PATH.'/resource/view/component/systemManagement/dropdownOption.php'; ?>
-                        </ul>
+                    
+                    <div class="d-flex">
+                        <!--排序-->
+                        <div class="dropdown">
+                            <button class="btn dropdown-toggle px-1" type="button" id="itemSortter" data-bs-toggle="dropdown" aria-expanded="false">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="color-mix(in srgb,var(--primaryColor) 80%,gray 20%)" class="bi bi-sort-down" viewBox="0 0 16 16">
+                                <path d="M3.5 2.5a.5.5 0 0 0-1 0v8.793l-1.146-1.147a.5.5 0 0 0-.708.708l2 1.999.007.007a.497.497 0 0 0 .7-.006l2-2a.5.5 0 0 0-.707-.708L3.5 11.293zm3.5 1a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5M7.5 6a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z"/>
+                                </svg>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="itemSortter">
+                                <?php
+                                    $sortBy= match($editPart){
+                                        'member'=> ['timeNto'=>'時間-最近註冊','timeOtn'=>'時間-較早註冊'],
+                                        'product'=> PRODUCTS_SORT_BY,
+                                        'news'=> ['ctimeNto'=>'時間-最近建立','ctimeOtn'=>'時間-較早建立','ltimeNto'=>'時間-最近發布','ltimeOtn'=>'時間-較早發布'],
+                                        'order'=> []
+                                    };
+                                    // $sortAction= match($editPart){
+                                    //     'member'=> 'sortMembers',
+                                    //     'product'=> 'sortProducts',
+                                    //     'news'=> 'sortNews',
+                                    //     'order'=> 'sortOrders'
+                                    // };
+                                    // PRODUCTS_SORT_BY= ['timeNto'=>'時間-較新上市','priceLth'=>'價格-從低到高','priceHtl'=>'價格-從高到低'];
+                                    $sortby= ($_GET['sortby'])??'';
+                                    foreach($sortBy as $k=>$v){
+                                        $isActive= ($k===$sortby)?' active':'';
+                                        echo "<li class='p-0'>
+                                                <button type='button' class='btn dropdown-item w-100 h-100 fs-5$isActive' data-action='sort' data-sortby='$k'>
+                                                    $v
+                                                </button>
+                                            </li>";
+                                    }
+                                ?>
+                            </ul>
+                        </div>
+                        <!--篩選-->
+                        <div class="dropdown">
+                            <button class="btn dropdown-toggle px-1" type="button" id="itemFilter" data-bs-toggle="dropdown" aria-expanded="false">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="color-mix(in srgb,var(--primaryColor) 80%,gray 20%)" class="bi bi-funnel-fill" viewBox="0 0 16 16">
+                                <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5z"/>
+                                </svg>
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="itemFilter">
+                                <!-- 指定價格區間 -->
+                                <?php require_once BASE_PATH.'/resource/view/component/systemManagement/filterOption.php'; ?>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 

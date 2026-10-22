@@ -9,6 +9,7 @@ return array(
     'Support\\' => array($baseDir . '/app/support'),
     'Service\\' => array($baseDir . '/app/service'),
     'Repository\\' => array($baseDir . '/app/repository'),
+    'Models\\ManagerView\\' => array($baseDir . '/app/models/managerView'),
     'Models\\' => array($baseDir . '/app/models'),
     'Model\\ViewData\\' => array($baseDir . '/app/model/viewData'),
     'Model\\' => array($baseDir . '/app/model'),

@@ -17,24 +17,6 @@ export function setOptionData(info,optPrice,optStock,nowQuantity){
     quantity.value= q;
 }
 
-// 監聽modal隱藏後事件(關閉購物車視窗後重置內容)
-// export function closeItem(item){
-//     const option= item.querySelector(".itemOption>button:not(:disabled)");
-//     //商品照重置
-//     ( item.querySelectorAll(".carousel-item") ).forEach((i)=>{
-//         i.classList.toggle("active", false);
-//     });
-//     const slide= Number(option.getAttribute('data-bs-slide-to'))+1;
-//     item.querySelector(`.carousel-item:nth-child(${slide})`).classList.toggle('active', true);
-//     //商品選項重置
-//     ( item.querySelectorAll("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']") ).forEach((i)=>{
-//         i.classList.toggle("active", false);
-//     });
-//     item.querySelector("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']").classList.toggle('active', true);
-//     //商品數量、價格重置
-//     setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1)
-// }
-
 let saving= false;
 //商品收藏鍵
 export function saveItem(target){
@@ -219,3 +201,47 @@ export function closeItem(item){
     setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1);
 }
 
+//商品項頁面切換
+export async function pageChange(target){
+    const goal= target.closest("[data-action]").dataset.goal;
+    if(!goal || Number(goal)<1) return;
+    const params= new URLSearchParams(window.location.search);
+    if(goal==1){
+        params.delete('page');
+    }else{
+        params.set('page',goal);
+    }
+    const searchParams= ( !(params.toString())?'':`?${params.toString()}` );
+    const url= `${window.location.href.split('?')[0]}${searchParams}`;
+    await UI.fetchAndUpdate(url,"main.container .row");
+}
+//商品排序
+export async function sortProducts(target){
+    const sort= target.closest("[data-action]").dataset.sortby;
+    if(!sort) return;
+    const params= new URLSearchParams(window.location.search);
+    params.set('sortby',sort);
+    params.delete('page');
+    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
+    await UI.fetchAndUpdate(url,"main.container .row");
+}
+//商品篩選
+export async function filterProducts(target){
+    const filter= target.closest("[data-action]").dataset.filter;
+    if(!filter) return;
+    const params= new URLSearchParams(window.location.search);
+    switch(filter){
+        case 'priceRange':
+            const form= target.closest('form');
+            const priceRange= new FormData(form);
+            if(priceRange.get('minPrice')=='' && priceRange.get('maxPrice')=='') return;
+            if(priceRange.get('minPrice')!=='') params.set('min',priceRange.get('minPrice'));
+            if(priceRange.get('maxPrice')!=='') params.set('max',priceRange.get('maxPrice'));
+            form.reset();
+            break;
+        default:
+    }
+    params.delete('page');
+    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
+    await UI.fetchAndUpdate(url,"main.container .row");
+}

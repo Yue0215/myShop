@@ -37,11 +37,11 @@
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="itemSortter">
                             <?php
-                                $sort= ($_GET['sort'])??'';
+                                $sortby= ($_GET['sortby'])??'';
                                 foreach(PRODUCTS_SORT_BY as $k=>$v){
-                                    $isActive= ($k===$sort)?' active':'';
+                                    $isActive= ($k===$sortby)?' active':'';
                                     echo "<li class='p-0'>
-                                            <button type='button' class='btn dropdown-item w-100 h-100 fs-5$isActive' data-action='sortProducts' data-sort='$k'>
+                                            <button type='button' class='btn dropdown-item w-100 h-100 fs-5$isActive' data-action='sortProducts' data-sortby='$k'>
                                                 $v
                                             </button>
                                         </li>";

@@ -18,7 +18,7 @@
 
     //商品相關設定
     const PRODUCT_CLASS= ['全部商品', '烘焙用粉', '烘焙用糖', '乳製品', '巧克力', '其他烘焙原料', '食品添加劑','烘焙工具','烘焙模具','包裝材料'];
-    const PRODUCTS_SORT_BY= ['timeNto'=>'時間-較新上市','priceLth'=>'價格-從低到高','priceHtl'=>'價格-從高到低'];
+    const PRODUCTS_SORT_BY= ['timeNto'=>'時間-較新上市','timeOtn'=>'時間-較早上市','priceLth'=>'價格-從低到高','priceHtl'=>'價格-從高到低'];
     const PAGE_LINK_WINDOW= 1;
     const PRODUCTS_NUMBER_PER_PAGE= 20;
     const PRODUCTS_NUMBER_PER_OVERVIEW_PAGE= 12;

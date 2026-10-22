@@ -6,3 +6,483 @@ cart=  1
 cart=  
 2026-08-28 16:43:02 PM
 cart=  
+2026-10-22 09:59:26 AM
+Array
+2026-10-22 10:00:45 AM
+{"editPart":"member"}
+2026-10-22 10:02:08 AM
+{"editPart":"member"}
+2026-10-22 10:02:11 AM
+{"editPart":"member","status":"DELETED"}
+2026-10-22 10:03:40 AM
+{"editPart":"member","status":"DELETED"}
+2026-10-22 10:03:42 AM
+{"editPart":"member","status":"DELETED"}
+2026-10-22 10:05:10 AM
+{"editPart":"member","status":"DELETED"}
+2026-10-22 10:05:10 AM
+{"limit":24}
+2026-10-22 10:05:12 AM
+{"editPart":"member","status":"DELETED"}
+2026-10-22 10:05:12 AM
+{"limit":24}
+2026-10-22 10:06:35 AM
+{"editPart":"member","status":"DELETED"}
+2026-10-22 10:06:35 AM
+["DELETED"]
+2026-10-22 10:06:35 AM
+{"limit":24}
+2026-10-22 10:06:39 AM
+{"editPart":"member","status":"DELETED"}
+2026-10-22 10:06:39 AM
+["DELETED"]
+2026-10-22 10:06:39 AM
+{"limit":24}
+2026-10-22 10:07:10 AM
+{"editPart":"member","status":"DELETED"}
+2026-10-22 10:07:10 AM
+{"status":["DELETED"],"limit":24}
+2026-10-22 10:07:15 AM
+{"editPart":"member"}
+2026-10-22 10:07:15 AM
+{"limit":24}
+2026-10-22 10:07:18 AM
+{"editPart":"member","status":"DELETED"}
+2026-10-22 10:07:18 AM
+{"status":["DELETED"],"limit":24}
+2026-10-22 10:09:25 AM
+SELECT id,account,img_path,status FROM member WHERE status IN (?)LIMIT 0,?
+2026-10-22 10:09:33 AM
+SELECT id,account,img_path,status FROM member WHERE status IN (?)LIMIT 0,?
+2026-10-22 10:09:40 AM
+SELECT id,account,img_path,status FROM member WHERE status IN (?)LIMIT 0,?
+2026-10-22 10:23:05 AM
+["\u4f7f\u7528\u4e2d",24]
+2026-10-22 10:23:17 AM
+["\u5df2\u505c\u6b0a",24]
+2026-10-22 10:23:21 AM
+["\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:23:25 AM
+["\u4f7f\u7528\u4e2d,\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:23:37 AM
+["\u4f7f\u7528\u4e2d",24]
+2026-10-22 10:23:48 AM
+["\u4f7f\u7528\u4e2d,\u5df2\u505c\u6b0a",24]
+2026-10-22 10:24:44 AM
+[24]
+2026-10-22 10:27:03 AM
+[24]
+2026-10-22 10:28:02 AM
+[24]
+2026-10-22 10:31:21 AM
+[24]
+2026-10-22 10:31:25 AM
+["\u4f7f\u7528\u4e2d",24]
+2026-10-22 10:32:37 AM
+[24]
+2026-10-22 10:32:41 AM
+["\u4f7f\u7528\u4e2d",24]
+2026-10-22 10:32:46 AM
+["\u4f7f\u7528\u4e2d,\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:32:50 AM
+["\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:37:08 AM
+{"editPart":"member","status":"deleted"}
+2026-10-22 10:37:08 AM
+["\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:37:13 AM
+{"editPart":"member","status":"active,suspended"}
+2026-10-22 10:37:13 AM
+["\u4f7f\u7528\u4e2d,\u5df2\u505c\u6b0a",24]
+2026-10-22 10:38:06 AM
+{"status":["deleted"],"limit":24}
+2026-10-22 10:38:06 AM
+["\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:38:10 AM
+{"status":["active","deleted"],"limit":24}
+2026-10-22 10:38:10 AM
+["\u4f7f\u7528\u4e2d,\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:40:18 AM
+sql= WHERE status IN (?)LIMIT 0,?, type= si, params= ["\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:40:27 AM
+sql= WHERE status IN (?,?)LIMIT 0,?, type= ssi, params= ["\u4f7f\u7528\u4e2d,\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:41:56 AM
+sql= WHERE status IN (?)LIMIT 0,?, type= si, params= ["\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:42:00 AM
+sql= WHERE status IN (?,?)LIMIT 0,?, type= ssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:42:13 AM
+sql= WHERE status IN (?)LIMIT 0,?, type= si, params= ["\u4f7f\u7528\u4e2d",24]
+2026-10-22 10:42:17 AM
+sql= WHERE status IN (?,?)LIMIT 0,?, type= ssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u505c\u6b0a",24]
+2026-10-22 10:43:38 AM
+sql= WHERE status IN (?,?)LIMIT 0,?, type= ssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u505c\u6b0a",24]
+2026-10-22 10:43:43 AM
+sql= WHERE status IN (?,?)LIMIT 0,?, type= ssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:43:45 AM
+sql= WHERE status IN (?)LIMIT 0,?, type= si, params= ["\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:45:03 AM
+sql= WHERE status IN (?,?,?)LIMIT 0,?, type= sssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u505c\u6b0a","\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:47:04 AM
+sql= WHERE status IN (?,?,?)LIMIT 0,?, type= sssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u505c\u6b0a","\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:49:56 AM
+sql= WHERE status IN (?,?,?)LIMIT 0,?, type= sssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u505c\u6b0a","\u5df2\u8a3b\u92b7",24]
+2026-10-22 10:50:12 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 10:50:49 AM
+sql= WHERE status IN (?)LIMIT 0,?, type= si, params= ["\u5df2\u8a3b\u92b7",24]
+2026-10-22 11:07:54 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:07:56 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:08:01 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:08:06 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:08:10 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:12:56 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:13:45 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:14:37 AM
+{"sort":"timeOtn"}
+2026-10-22 11:14:37 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:15:08 AM
+[]
+2026-10-22 11:15:08 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:15:09 AM
+{"sortby":"timeNto"}
+2026-10-22 11:15:09 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:15:41 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:16:14 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:16:25 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:16:28 AM
+sql= LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:20:05 AM
+conditions= 
+2026-10-22 11:20:37 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:20:37 AM
+sql= ORDER BY MAX(created_time) DESCLIMIT 0,?, type= i, params= [24]
+2026-10-22 11:21:11 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:21:11 AM
+sql= ORDER BY MAX(created_time) DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:21:33 AM
+conditions= {"limit":24}
+2026-10-22 11:21:33 AM
+sql=  LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:21:35 AM
+conditions= {"sortby":"timeOtn","limit":24}
+2026-10-22 11:21:35 AM
+sql= ORDER BY MIN(created_time) LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:21:38 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:21:38 AM
+sql= ORDER BY MAX(created_time) DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:22:13 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:22:13 AM
+sql= ORDER BY MAX(created_time) DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:22:18 AM
+conditions= {"limit":24}
+2026-10-22 11:22:18 AM
+sql=  LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:29:16 AM
+conditions= {"limit":24}
+2026-10-22 11:29:16 AM
+sql=   LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:29:18 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:29:18 AM
+sql=  ORDER BY MAX(created_time) DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:30:28 AM
+conditions= {"limit":24}
+2026-10-22 11:30:28 AM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:30:30 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:30:30 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY MAX(created_time) DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:34:16 AM
+conditions= {"limit":24}
+2026-10-22 11:34:16 AM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:34:18 AM
+conditions= {"sortby":"timeOtn","limit":24}
+2026-10-22 11:34:18 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:34:20 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:34:20 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:35:06 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:35:06 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:44:24 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:44:24 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:44:27 AM
+conditions= {"sortby":"timeOtn","limit":24}
+2026-10-22 11:44:27 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:45:51 AM
+conditions= {"sortby":"timeOtn","limit":24}
+2026-10-22 11:45:51 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:45:58 AM
+conditions= {"status":["active","deleted"],"sortby":"timeOtn","limit":24}
+2026-10-22 11:45:58 AM
+sql= SELECT id,account,img_path,status FROM member WHERE status IN (?,?) ORDER BY created_time LIMIT 0,?, type= ssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u8a3b\u92b7",24]
+2026-10-22 11:50:08 AM
+conditions= {"status":["active","deleted"],"sortby":"timeOtn","limit":24}
+2026-10-22 11:50:08 AM
+sql= SELECT id,account,img_path,status FROM member WHERE status IN (?,?) ORDER BY created_time LIMIT 0,?, type= ssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u8a3b\u92b7",24]
+2026-10-22 11:50:14 AM
+conditions= {"status":["active","deleted"],"sortby":"timeNto","limit":24}
+2026-10-22 11:50:14 AM
+sql= SELECT id,account,img_path,status FROM member WHERE status IN (?,?) ORDER BY created_time DESC LIMIT 0,?, type= ssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u8a3b\u92b7",24]
+2026-10-22 11:50:18 AM
+conditions= {"status":["deleted"],"sortby":"timeNto","limit":24}
+2026-10-22 11:50:18 AM
+sql= SELECT id,account,img_path,status FROM member WHERE status IN (?) ORDER BY created_time DESC LIMIT 0,?, type= si, params= ["\u5df2\u8a3b\u92b7",24]
+2026-10-22 11:50:28 AM
+conditions= {"limit":24}
+2026-10-22 11:50:28 AM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:50:29 AM
+conditions= {"sortby":"timeOtn","limit":24}
+2026-10-22 11:50:29 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:50:32 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:50:32 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:50:42 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:50:42 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:51:30 AM
+conditions= {"sortby":"timeNto","limit":24}
+2026-10-22 11:51:30 AM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:51:37 AM
+conditions= {"status":["active","deleted"],"sortby":"timeNto","limit":24}
+2026-10-22 11:51:37 AM
+sql= SELECT id,account,img_path,status FROM member WHERE status IN (?,?) ORDER BY created_time DESC LIMIT 0,?, type= ssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u8a3b\u92b7",24]
+2026-10-22 11:51:43 AM
+conditions= {"status":["active","deleted"],"sortby":"timeOtn","limit":24}
+2026-10-22 11:51:43 AM
+sql= SELECT id,account,img_path,status FROM member WHERE status IN (?,?) ORDER BY created_time LIMIT 0,?, type= ssi, params= ["\u4f7f\u7528\u4e2d","\u5df2\u8a3b\u92b7",24]
+2026-10-22 11:51:49 AM
+conditions= {"limit":24}
+2026-10-22 11:51:49 AM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:52:16 AM
+conditions= {"limit":24}
+2026-10-22 11:52:16 AM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:57:48 AM
+conditions= {"limit":24}
+2026-10-22 11:57:48 AM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:59:39 AM
+conditions= {"limit":24}
+2026-10-22 11:59:39 AM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 11:59:59 AM
+conditions= {"limit":24}
+2026-10-22 11:59:59 AM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 12:00:16 PM
+conditions= {"limit":24}
+2026-10-22 12:00:16 PM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 12:00:31 PM
+conditions= {"limit":24}
+2026-10-22 12:00:31 PM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:19:40 PM
+conditions= {"limit":24}
+2026-10-22 13:19:40 PM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:29:11 PM
+{"editPart":"product"}
+2026-10-22 13:29:58 PM
+{"editPart":"product"}
+2026-10-22 13:30:55 PM
+{"editPart":"product"}
+2026-10-22 13:30:58 PM
+{"editPart":"product","sortby":"timeNto"}
+2026-10-22 13:31:05 PM
+{"editPart":"product","sortby":"priceLth"}
+2026-10-22 13:31:50 PM
+{"editPart":"product","sortby":"priceHtl"}
+2026-10-22 13:32:36 PM
+{"limit":40}
+2026-10-22 13:32:39 PM
+{"sortby":"priceLth","limit":40}
+2026-10-22 13:35:47 PM
+{"sortby":"priceHtl","limit":40}
+2026-10-22 13:38:00 PM
+{"sortby":"priceHtl","limit":40}
+2026-10-22 13:38:04 PM
+{"sortby":"timeNto","limit":40}
+2026-10-22 13:38:07 PM
+{"sortby":"priceLth","limit":40}
+2026-10-22 13:39:53 PM
+{"sortby":"priceLth","limit":40}
+2026-10-22 13:39:56 PM
+{"sortby":"timeOtn","limit":40}
+2026-10-22 13:40:01 PM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:40:04 PM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:40:07 PM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:40:10 PM
+{"limit":40}
+2026-10-22 13:42:33 PM
+{"limit":40}
+2026-10-22 13:42:37 PM
+{"sortby":"timeOtn","limit":40}
+2026-10-22 13:42:42 PM
+{"sortby":"priceHtl","limit":40}
+2026-10-22 13:43:13 PM
+{"sortby":"timeOtn","limit":40}
+2026-10-22 13:44:26 PM
+{"sortby":"timeOtn","limit":40}
+2026-10-22 13:44:28 PM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:44:30 PM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:44:33 PM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:44:40 PM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:45:01 PM
+sql= SELECT id,account,img_path,status FROM member  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:45:07 PM
+{"limit":40}
+2026-10-22 13:47:04 PM
+{"limit":40}
+2026-10-22 13:47:06 PM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:47:09 PM
+{"limit":40}
+2026-10-22 13:51:48 PM
+{"limit":24}
+2026-10-22 13:52:09 PM
+{"limit":24}
+2026-10-22 13:52:12 PM
+{"limit":40}
+2026-10-22 13:52:43 PM
+{"limit":40}
+2026-10-22 13:53:18 PM
+{"limit":40}
+2026-10-22 13:53:19 PM
+{"limit":24}
+2026-10-22 13:53:25 PM
+{"limit":40}
+2026-10-22 13:53:29 PM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 13:53:40 PM
+{"limit":24}
+2026-10-22 13:53:44 PM
+{"limit":40}
+2026-10-22 13:54:03 PM
+{"limit":40}
+2026-10-22 13:54:05 PM
+{"limit":24}
+2026-10-22 13:54:09 PM
+{"limit":40}
+2026-10-22 13:54:10 PM
+{"limit":24}
+2026-10-22 13:54:19 PM
+{"limit":24}
+2026-10-22 13:54:20 PM
+{"limit":40}
+2026-10-22 13:54:25 PM
+{"limit":24}
+2026-10-22 13:54:28 PM
+{"limit":40}
+2026-10-22 13:58:11 PM
+{"limit":40}
+2026-10-22 14:02:04 PM
+{"limit":40}
+2026-10-22 14:04:16 PM
+{"limit":40}
+2026-10-22 14:04:52 PM
+{"limit":24}
+2026-10-22 14:04:54 PM
+{"limit":40}
+2026-10-22 14:04:56 PM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 14:04:57 PM
+{"limit":24}
+2026-10-22 14:12:49 PM
+{"limit":24}
+2026-10-22 14:13:55 PM
+{"limit":24}
+2026-10-22 14:16:11 PM
+sql= SELECT id,account,img_path,status FROM member   LIMIT 0,?, type= i, params= [24]
+2026-10-22 14:16:13 PM
+{"limit":40}
+2026-10-22 14:16:15 PM
+{"limit":24}
+2026-10-22 14:18:12 PM
+{"limit":24}
+2026-10-22 14:18:12 PM
+sql= SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news  ORDER BY launched_time DESC LIMIT 0,?, type= , params= [24]
+2026-10-22 14:18:49 PM
+{"limit":24}
+2026-10-22 14:18:49 PM
+sql= SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news  ORDER BY launched_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 14:18:59 PM
+{"sortby":"timeNto","limit":24}
+2026-10-22 14:18:59 PM
+sql= SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news  ORDER BY created_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 14:19:02 PM
+{"sortby":"timeOtn","limit":24}
+2026-10-22 14:19:02 PM
+sql= SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 14:20:53 PM
+{"sortby":"timeOtn","limit":24}
+2026-10-22 14:20:59 PM
+{"limit":24}
+2026-10-22 14:20:59 PM
+sql= SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news  ORDER BY launched_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 14:21:05 PM
+{"sortby":"ctimeOtn","limit":24}
+2026-10-22 14:21:05 PM
+sql= SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 14:21:10 PM
+{"sortby":"ltimeNto","limit":24}
+2026-10-22 14:21:10 PM
+sql= SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news  ORDER BY launched_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 14:21:13 PM
+{"sortby":"ctimeOtn","limit":24}
+2026-10-22 14:21:13 PM
+sql= SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news  ORDER BY created_time LIMIT 0,?, type= i, params= [24]
+2026-10-22 14:21:18 PM
+{"limit":40}
+2026-10-22 14:21:21 PM
+{"limit":24}
+2026-10-22 14:21:21 PM
+sql= SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news  ORDER BY launched_time DESC LIMIT 0,?, type= i, params= [24]
+2026-10-22 14:21:54 PM
+{"limit":40}
+2026-10-22 14:22:02 PM
+{"limit":40}
+2026-10-22 14:22:11 PM
+{"limit":24}
+2026-10-22 14:22:11 PM
+sql= SELECT id,title,status,img_path,hashtag,content,launched_time,removed_time,created_time,updated_time FROM news  ORDER BY launched_time DESC LIMIT 0,?, type= i, params= [24]

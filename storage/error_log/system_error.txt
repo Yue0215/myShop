@@ -902,3 +902,83 @@
 [PHP ERROR]Undefined array key 0 in C:\xampp\htdocs\myShop\resource\view\component\productCard.php:  96
 2026-10-21 14:56:30 PM
 [PHP ERROR]Undefined array key 0 in C:\xampp\htdocs\myShop\resource\view\component\productCard.php:  96
+2026-10-22 09:21:43 AM
+[PHP ERROR]Undefined array key "conditionSQL" in C:\xampp\htdocs\myShop\app\repository\MemberRepository.php:  170
+2026-10-22 09:21:43 AM
+[UNCAUGHT]ArgumentCountError: The number of variables must match the number of parameters in the prepared statement in C:\xampp\htdocs\myShop\app\core\Database.php:  30
+2026-10-22 09:58:33 AM
+[UNCAUGHT]Error: Class "Model\ViewData\Util" not found in C:\xampp\htdocs\myShop\app\model\viewData\ManagerViewData.php:  14
+2026-10-22 09:59:26 AM
+[PHP ERROR]Array to string conversion in C:\xampp\htdocs\myShop\app\support\Util.php:  15
+2026-10-22 10:07:10 AM
+[PHP ERROR]Undefined variable $condition in C:\xampp\htdocs\myShop\app\model\viewData\ManagerViewData.php:  27
+2026-10-22 10:07:15 AM
+[PHP ERROR]Undefined variable $condition in C:\xampp\htdocs\myShop\app\model\viewData\ManagerViewData.php:  27
+2026-10-22 10:07:18 AM
+[PHP ERROR]Undefined variable $condition in C:\xampp\htdocs\myShop\app\model\viewData\ManagerViewData.php:  27
+2026-10-22 10:13:07 AM
+[UNCAUGHT]ValueError: "ACTIVE" is not a valid backing value for enum Models\MemberStatus in C:\xampp\htdocs\myShop\app\repository\MemberRepository.php:  132
+2026-10-22 10:18:54 AM
+[UNCAUGHT]Error: Class "MemberStatus" not found in C:\xampp\htdocs\myShop\app\repository\MemberRepository.php:  132
+2026-10-22 10:19:35 AM
+[UNCAUGHT]Error: Class "MemberStatus" not found in C:\xampp\htdocs\myShop\app\repository\MemberRepository.php:  132
+2026-10-22 10:20:55 AM
+[UNCAUGHT]Error: Access to undeclared static property Models\MemberStatus::$name in C:\xampp\htdocs\myShop\app\repository\MemberRepository.php:  132
+2026-10-22 10:22:16 AM
+[UNCAUGHT]Error: Class "MemberStatus" not found in C:\xampp\htdocs\myShop\app\repository\MemberRepository.php:  132
+2026-10-22 10:23:25 AM
+[UNCAUGHT]ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\myShop\app\core\Database.php:  30
+2026-10-22 10:23:48 AM
+[UNCAUGHT]ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\myShop\app\core\Database.php:  30
+2026-10-22 10:27:07 AM
+[UNCAUGHT]Error: Undefined constant Models\MemberStatus::active in C:\xampp\htdocs\myShop\app\repository\MemberRepository.php:  132
+2026-10-22 10:28:06 AM
+[UNCAUGHT]Error: Undefined constant Models\MemberStatus::active in C:\xampp\htdocs\myShop\app\repository\MemberRepository.php:  132
+2026-10-22 10:32:46 AM
+[UNCAUGHT]ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\myShop\app\core\Database.php:  30
+2026-10-22 10:37:13 AM
+[UNCAUGHT]ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\myShop\app\core\Database.php:  30
+2026-10-22 10:38:10 AM
+[UNCAUGHT]ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\myShop\app\core\Database.php:  30
+2026-10-22 10:40:27 AM
+[UNCAUGHT]ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\myShop\app\core\Database.php:  30
+2026-10-22 10:53:12 AM
+[UNCAUGHT]TypeError: count(): Argument #1 ($value) must be of type Countable|array, string given in C:\xampp\htdocs\myShop\app\repository\ProductRepository.php:  224
+2026-10-22 10:59:50 AM
+[PHP ERROR]Undefined array key 0 in C:\xampp\htdocs\myShop\resource\view\component\productCard.php:  96
+2026-10-22 10:59:59 AM
+[PHP ERROR]Undefined array key 0 in C:\xampp\htdocs\myShop\resource\view\component\productCard.php:  96
+2026-10-22 11:20:05 AM
+[UNCAUGHT]mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DESCLIMIT 0,?' at line 1 in C:\xampp\htdocs\myShop\app\core\Database.php:  25
+2026-10-22 11:20:37 AM
+[UNCAUGHT]mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DESCLIMIT 0,?' at line 1 in C:\xampp\htdocs\myShop\app\core\Database.php:  25
+2026-10-22 11:50:28 AM
+[PHP ERROR]Undefined array key "status" in C:\xampp\htdocs\myShop\resource\view\component\systemManagement\filterOption.php:  3
+2026-10-22 11:50:28 AM
+[PHP ERROR]explode(): Passing null to parameter #2 ($string) of type string is deprecated in C:\xampp\htdocs\myShop\resource\view\component\systemManagement\filterOption.php:  3
+2026-10-22 11:50:29 AM
+[PHP ERROR]Undefined array key "status" in C:\xampp\htdocs\myShop\resource\view\component\systemManagement\filterOption.php:  3
+2026-10-22 11:50:29 AM
+[PHP ERROR]explode(): Passing null to parameter #2 ($string) of type string is deprecated in C:\xampp\htdocs\myShop\resource\view\component\systemManagement\filterOption.php:  3
+2026-10-22 11:50:32 AM
+[PHP ERROR]Undefined array key "status" in C:\xampp\htdocs\myShop\resource\view\component\systemManagement\filterOption.php:  3
+2026-10-22 11:50:32 AM
+[PHP ERROR]explode(): Passing null to parameter #2 ($string) of type string is deprecated in C:\xampp\htdocs\myShop\resource\view\component\systemManagement\filterOption.php:  3
+2026-10-22 11:50:42 AM
+[PHP ERROR]Undefined array key "status" in C:\xampp\htdocs\myShop\resource\view\component\systemManagement\filterOption.php:  3
+2026-10-22 11:50:42 AM
+[PHP ERROR]explode(): Passing null to parameter #2 ($string) of type string is deprecated in C:\xampp\htdocs\myShop\resource\view\component\systemManagement\filterOption.php:  3
+2026-10-22 13:37:53 PM
+[PHP ERROR]Undefined array key 0 in C:\xampp\htdocs\myShop\resource\view\component\productCard.php:  96
+2026-10-22 14:12:49 PM
+[UNCAUGHT]TypeError: array_merge(): Argument #2 must be of type array, int given in C:\xampp\htdocs\myShop\app\repository\NewsRepository.php:  91
+2026-10-22 14:13:55 PM
+[UNCAUGHT]mysqli_sql_exception: No data supplied for parameters in prepared statement in C:\xampp\htdocs\myShop\app\core\Database.php:  38
+2026-10-22 14:16:15 PM
+[UNCAUGHT]mysqli_sql_exception: No data supplied for parameters in prepared statement in C:\xampp\htdocs\myShop\app\core\Database.php:  38
+2026-10-22 14:18:12 PM
+[UNCAUGHT]mysqli_sql_exception: No data supplied for parameters in prepared statement in C:\xampp\htdocs\myShop\app\core\Database.php:  38
+2026-10-22 14:20:53 PM
+[UNCAUGHT]UnhandledMatchError: Unhandled match case 'timeOtn' in C:\xampp\htdocs\myShop\app\repository\NewsRepository.php:  76
+2026-10-22 14:28:02 PM
+[PHP ERROR]Undefined array key 0 in C:\xampp\htdocs\myShop\resource\view\component\productCard.php:  96

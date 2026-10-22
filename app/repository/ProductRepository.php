@@ -35,7 +35,8 @@
                     'origin'=> $p['origin']??'',
                     'manufacturer'=> $p['manufacturer']??'',
                     'description'=> $p['description']??'',
-                    'imgs'=> array_filter($p['imgs'])??[],
+                    // 'imgs'=> array_filter($p['imgs']??[]),
+                    'imgs'=> array_fill(0,count(array_filter($p['imgs']??[])),'no_img.jpg'),
                     'productOptions'=> $productOptions,
                     'createdTime'=> new \DateTime($p['created_time']),
                     'updatedTime'=> new \DateTime($p['updated_time'])
@@ -56,7 +57,8 @@
                     'name'=> $p['name'],
                     'status'=> \Models\ProductStatus::from($p['status']),
                     'priceRange'=> array_unique([min($priceArray),max($priceArray)]),
-                    'imgs'=> (!empty($p['imgs'])? array_filter($p['imgs']):[]),
+                    // 'imgs'=> array_filter($p['imgs']??[]),
+                    'imgs'=> array_fill(0,count(array_filter($p['imgs']??[])),'no_img.jpg'),
                     'productOptions'=> $productOptions
                 ];
                 $productCards[]= new ProductCard($data);
@@ -79,7 +81,8 @@
                     'removedTime'=> (!empty($o['removed_time'])? new \DateTime($o['removed_time']) : null),
                     'createdTime'=> new \DateTime($o['created_time']),
                     'updatedTime'=> new \DateTime($o['updated_time']),
-                    'imgs'=> (!empty($optImgs[$o['id']])?array_filter($optImgs[$o['id']]):[])
+                    // 'imgs'=> array_filter($optImgs[$o['id']]??[])
+                    'imgs'=> array_fill(0,count(array_filter($optImgs[$o['id']]??[])),'no_img.jpg'),
                 ];
                 $productOptions[]= new ProductOption($data);
             }
@@ -179,7 +182,7 @@
         // }
 
         public function getListByNewest($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
-            return $this->getListByConditions(['sort'=>'timeNto','limit'=>$limit,'status'=>'上架中']);            
+            return $this->getListByConditions(['sortby'=>'timeNto','limit'=>$limit,'status'=>'上架中']);            
         }
 
         // public function getListByPrice($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE,$asc=false){
@@ -196,17 +199,11 @@
             $params= [];
             $limit= [];
             if(isset($conditions['category'])){
-                if(str_contains($conditions['category'],',')){
-                    $categories= explode(',',$conditions['category']); 
-                    $num= count($categories);
-                    $whereCond[]= 'category IN ('. implode(',',array_fill(0,$num,'?')) .')';
-                    $type.= str_repeat('s',$num);
-                    $params= array_merge($params,$categories);
-                }else{
-                    $whereCond[]= 'category=?';
-                    $type.= 's';
-                    $params[]= $conditions['category'];
-                }
+                $categories= explode(',',$conditions['category']); 
+                $num= count($categories);
+                $whereCond[]= 'category IN ('. implode(',',array_fill(0,$num,'?')) .')';
+                $type.= str_repeat('s',$num);
+                $params= array_merge($params,$categories);
             }else if(isset($conditions['relevant'])){
                 $search_words= $this->dblink->selectOne('SELECT search_words FROM product_main WHERE id=?','i',(int)$conditions['relevant'])['search_words'];
                 $whereCond[]= 'MATCH(search_words) AGAINST(?)';
@@ -227,9 +224,16 @@
             }
 
             if(isset($conditions['status'])){
-                $whereCond[]= 'status=?';
-                $type.= 's';
-                $params[]= $conditions['status'];
+                if(is_array($conditions['status'])){
+                    $num= count($conditions['status']);
+                    $cond[]= 'status IN ('. implode(',',array_fill(0,$num,'?')) .')';
+                    $type.= str_repeat('s',$num);
+                    $params[]= implode(',',$conditions['status']);
+                }else{
+                    $whereCond[]= 'status=?';
+                    $type.= 's';
+                    $params[]= $conditions['status'];
+                }
             } 
              
             if(isset($conditions['shippingType'])){
@@ -268,11 +272,15 @@
             }
             $column= '';
             $order= '';
-            if(isset($conditions['sort'])){
-                switch($conditions['sort']){
+            if(isset($conditions['sortby'])){
+                switch($conditions['sortby']){
                     case 'timeNto':
                         $column= 'MAX(launched_time)';
                         $order= 'ORDER BY MAX(launched_time) DESC';
+                        break;
+                    case 'timeOtn':
+                        $column= 'MIN(launched_time)';
+                        $order= 'ORDER BY MIN(launched_time)';
                         break;
                     case 'priceLth':
                         $column= 'MIN(price)';
@@ -295,7 +303,7 @@
             $query= $this->buildProductCondition($conditions);
             $result= [];
             
-            if(isset($conditions['priceRange']) || isset($conditions['sort'])){
+            if(isset($conditions['priceRange']) || isset($conditions['sortby'])){
                 $productIds= $this->filterFirstByOption($conditions);
                 if(empty($productIds)) return [];
                 $placeholder= implode(',',array_fill(0,count($productIds),'?'));
@@ -336,7 +344,7 @@
            return [];
         }
         public function countByConditions($conditions){
-            $conditions= array_filter($conditions,fn($k)=>($k!=='sort' && $k!=='limit'),ARRAY_FILTER_USE_KEY);
+            $conditions= array_filter($conditions,fn($k)=>($k!=='sortby' && $k!=='limit'),ARRAY_FILTER_USE_KEY);
             $query= $this->buildProductCondition($conditions);
             $result= 0;
             

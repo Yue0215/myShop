@@ -71,8 +71,9 @@ export function searchReset(target){
     })
 }
 
-//商品篩選/排序
-async function fetchAndSelect(url){
+//替換頁面內容(篩選/排序)
+export async function fetchAndUpdate(url,position){
+    console.log(`url= ${url}, position= ${position}`);
     if(typeof url!=='string') return;
     try{
         const request= await fetch(url);
@@ -83,7 +84,8 @@ async function fetchAndSelect(url){
         if(request.ok){
             const response= await request.text();
             const newHTML= new DOMParser().parseFromString(response,'text/html');
-            document.querySelector("main.container .row").innerHTML= newHTML.querySelector("main.container .row").innerHTML;
+            const c= newHTML.querySelector(position).innerHTML??'wrong';
+            document.querySelector(position).innerHTML= c;
             window.scrollTo(0,0);
             history.pushState(null,"",url);
         }
@@ -92,49 +94,4 @@ async function fetchAndSelect(url){
         error();
     }
     
-}
-//商品項頁面切換
-export async function pageChange(target){
-    const goal= target.closest("[data-action]").dataset.goal;
-    if(!goal || Number(goal)<1) return;
-    const params= new URLSearchParams(window.location.search);
-    if(goal==1){
-        params.delete('page');
-    }else{
-        params.set('page',goal);
-    }
-    const searchParams= ( !(params.toString())?'':`?${params.toString()}` );
-    const url= `${window.location.href.split('?')[0]}${searchParams}`;
-    await fetchAndSelect(url);
-}
-//商品排序
-export async function sortProducts(target){
-    const sort= target.closest("[data-action]").dataset.sort;
-    if(!sort) return;
-    const params= new URLSearchParams(window.location.search);
-    params.set('sort',sort);
-    params.delete('page');
-    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
-    await fetchAndSelect(url);
-    
-}
-//商品篩選
-export async function filterProducts(target){
-    const filter= target.closest("[data-action]").dataset.filter;
-    if(!filter) return;
-    const params= new URLSearchParams(window.location.search);
-    switch(filter){
-        case 'priceRange':
-            const form= target.closest('form');
-            const priceRange= new FormData(form);
-            if(priceRange.get('minPrice')=='' && priceRange.get('maxPrice')=='') return;
-            if(priceRange.get('minPrice')!=='') params.set('min',priceRange.get('minPrice'));
-            if(priceRange.get('maxPrice')!=='') params.set('max',priceRange.get('maxPrice'));
-            form.reset();
-            break;
-        default:
-    }
-    params.delete('page');
-    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
-    await fetchAndSelect(url);
 }

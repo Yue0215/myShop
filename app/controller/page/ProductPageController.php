@@ -42,8 +42,8 @@
                 if(isset($_GET['max'])) $priceRange[]= $_GET['max'];
                 $conditions['priceRange']= $priceRange;
             }
-            if(isset($_GET['sort'])){
-                $conditions['sort']= $_GET['sort'];
+            if(isset($_GET['sortby'])){
+                $conditions['sortby']= $_GET['sortby'];
             }
             if($pageNum!=1){
                 $offset= ($pageNum-1)*PRODUCTS_NUMBER_PER_PAGE;
