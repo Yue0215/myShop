@@ -58,7 +58,7 @@ export function togglePwdStatus(target){
 
 //資訊錯誤提示
 export function prompt(target,content){
-    console.log(target);
+    // console.log(target);
     if(content===""){
         target.classList.remove("wrong");
     }else{

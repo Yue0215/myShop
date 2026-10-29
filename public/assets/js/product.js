@@ -99,7 +99,7 @@ export async function addCart(target){
     if(document.body.id==='home' || document.body.id==='products'){
         const itemId= [itemInfo.id.match("itemCart(\\d+)")[1], itemInfo.querySelector("[data-action='itemChange'].active").dataset.id].toString();
         const quantity= itemInfo.querySelector(".quantity").value;
-        console.log(`save quantity: ${quantity}`);
+        // console.log(`save quantity: ${quantity}`);
         c.push({item:itemId, quantity:quantity});
     }else if(document.body.id==='single_product'){
         const itemId= [itemInfo.dataset.id, itemInfo.querySelector('.itemOption>button.active').dataset.id].toString();

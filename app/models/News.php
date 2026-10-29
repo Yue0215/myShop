@@ -2,6 +2,8 @@
     namespace Models;
     require_once 'NewsEnum.php';
     
+    use Support\Util;
+
     class News{
         private int $id;
         private string $title;
@@ -36,8 +38,14 @@
                 return $this->$attr ?? null;
             }
         }
-        public function getAllStatus(){
-            return array_column(NewsStatus::cases(),'value');
+        public function getAllAvailableStatus($nowStatus){
+            $allStatus= array_column(NewsStatus::cases(),'value','name');
+            // Util::record('test','allStatus= '.json_encode($allStatus)."\n now= $nowStatus");
+            if(NewsStatus::from($nowStatus)->name!=='NOT_YET'){
+                unset($allStatus['NOT_YET']);
+            }
+            return array_values($allStatus);
+            // return [];
         }
     }
 ?>

@@ -60,11 +60,15 @@
             exit;
         }
         $controller= $container->get($action[$requestParam]['controller']);
-        $param= json_decode(file_get_contents('php://input'), true);
-        $method= $param['type'];
-        // echo "type= $method";
-        $controller->$method($param);
-        
+        if(str_contains($_SERVER['CONTENT_TYPE'],'multipart/form-data')){
+            $method= $_POST['type'];
+            $controller->$method();
+        }else{
+            $param= json_decode(file_get_contents('php://input'), true);
+            $method= $param['type'];
+            // echo "type= $method";
+            $controller->$method($param);
+        }
         // require_once BASE_PATH.'/app/controller/action/'.$_GET['request'].'ActionController.php';
     
     //頁面    
@@ -73,6 +77,10 @@
         if($page[$request]['needAuth'] && !AuthProcessing::check()){
             // Session::close();
             header("Location: auth",true);
+            exit;
+        }else if($request==='/auth' && AuthProcessing::check()){
+            $role= AuthProcessing::getRole();
+            header("Location: $role",true);
             exit;
         }
         Session::close(); //頁面不會更改Session

@@ -63,18 +63,17 @@
             return $members[$id]??null;
         }
 
-        
         public function updateInfoById($memberId,$data){
-            $info= $this->buildMemberInfo($data);
+            $info= $this->filterColumns($data);
             if(empty($info)) return;
             $columns= implode('=?,',array_keys($info)).'=?';
             $sql= "UPDATE member SET $columns WHERE id=?";
             // echo "sql= $sql";
-            return ($this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$memberId]))===1)?true:false;
+            return ($this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$memberId]))===1);
 
         }
         public function addNewMember($data){
-            $info= $this->buildMemberInfo($data);
+            $info= $this->filterColumns($data);
             if(empty($info)) return;
             $columns= implode(',',array_keys($info));
             $placeholder= implode(',',array_fill(0,count($info),'?'));
@@ -82,7 +81,7 @@
             return ($this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$memberId]))===1)?true:false;
         }
 
-        private function buildMemberInfo($data){
+        private function filterColumns($data){
             if(empty($data)) return [];
             $info= [];
             $columns= ['account'=>'account','password'=>'password','status'=>'status','statusChangeReason'=>'status_change_reason','img'=>'img_path','phone'=>'phone','mail'=>'mail','mail_verify'=>'mailVerify','birthday'=>'birthday','savedItems'=>'saved_item','cart'=>'cart_item','pickInfo'=>'pick_info','managerNote'=>'manager_note'];

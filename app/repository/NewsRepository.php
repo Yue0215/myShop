@@ -114,6 +114,41 @@
             return $newsList;
         }
 
+        private function filterColumns($data){
+            if(empty($data)) return [];
+            $info= [];
+            $columns= ['title'=>'title','status'=>'status','img'=>'img_path','hashtag'=>'hashtag','content'=>'content'];
+            foreach($columns as $name=>$column){
+                if(isset($data[$name])){
+                    $info[$column]= $data[$name]?:null;       
+                }
+            }
+            return $info;
+        }
+
+        public function updateById($data,$id){
+            $info= $this->filterColumns($data);
+            if(empty($info)) return;
+            $columns= implode('=?,',array_keys($info)).'=?';
+            $statusChange= false;
+            if(isset($data['launchedTime']) && $data['launchedTime']==='CURRENT_TIMESTAMP'){
+                $columns.= ',launched_time=CURRENT_TIMESTAMP,removed_time=NULL';
+                $statusChange= true;
+            }else if(isset($data['removedTime']) && $data['removedTime']==='CURRENT_TIMESTAMP'){
+                $columns.= ',removed_time=CURRENT_TIMESTAMP,launched_time=NULL';
+                $statusChange= true;
+            }
+            if($statusChange) $columns.= ',updated_time=CURRENT_TIMESTAMP';
+            $sql= "UPDATE news SET $columns WHERE id=?";
+            return ($this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$id]))===1);
+        }
+
+        // private function countById($id){
+        //     $sql= "SELECT COUNT(id) AS total FROM product_main {$query['whereSql']}";
+        //     $result= $this->dblink->selectOne($sql,'i',$id)['total'];
+        //     return $result;
+        // }
+
         public function save($id,$product){
             return $success;
         }

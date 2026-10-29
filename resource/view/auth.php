@@ -24,7 +24,7 @@
                             <div class="col-12 inputField">
                                 <label for="pwdL" class="form-label">密碼</label>
                                 <div class="position-relative">
-                                    <input type="password" class="form-control" id="pwdL" name="password" autocomplete="current-password" placeholder="區分大小寫" required>
+                                    <input type="password" class="form-control" id="pwdL" name="password" autocomplete="off" placeholder="區分大小寫" required>
                                     <!--密碼顯示切換鍵-->
                                     <div class="togglePwd position-absolute" data-action="togglePwd">
                                         <button type="button" class="btn showPwd hide" aria-label="顯示密碼值">

@@ -1,12 +1,15 @@
 <?php
     namespace Controller\Action;
     
+    use Support\Util;
+
     use Core\Database;
     use Http\Cookie;
     use Http\Session;
     use Repository\MemberRepository;
     use Repository\ProductRepository;
     use Repository\NewsRepository;
+    require_once BASE_PATH.'/app/models/NewsEnum.php';
 
     class ManagerActionController{
         private MemberRepository $mr;
@@ -90,8 +93,57 @@
 
         }
         public function editOption($param){ echo json_encode(['status'=>false]); }
-        public function editNews($param){ echo json_encode(['status'=>false]); }
 
+        public function editNews(){
+            $data= [];
+            foreach(['title','status','hashtag','content'] as $n){
+                if(isset($_POST[$n])) $data[$n]= $_POST[$n];
+            }
+            if(!empty($_FILES['img']) && $_FILES['img']['error']!==UPLOAD_ERR_NO_FILE){
+                //檢查: 檔案是否存在、是否傳送成功
+                if(!isset($_FILES['img']) || $_FILES['img']['error']!==UPLOAD_ERR_OK){
+                    echo json_encode(['status'=>false,'type'=>'圖片上傳失敗']);
+                    exit();
+                }
+                //檢查: 是否為合法檔案
+                $allowedFileType= ['image/jpeg','image/png'];
+                $finfo= new \finfo(FILEINFO_MIME_TYPE);
+                $mimeType= $finfo->file($_FILES['img']['tmp_name']);
+                if(!in_array($mimeType,$allowedFileType)){
+                    echo json_encode(['status'=>false,'type'=>'上傳非法檔案']);
+                    exit();
+                }
+                //副檔名
+                $extension= pathinfo($_FILES['img']['name'],PATHINFO_EXTENSION);
+                //產生隨機檔名(避免重複)
+                $fileName= bin2hex(random_bytes(16)).'.'.$extension;
+                if(!move_uploaded_file($_FILES['img']['tmp_name'],SAVE_NEWS_IMG_PATH.$fileName)){
+                    echo json_encode(['status'=>false,'type'=>'圖片保存失敗']);
+                    exit();
+                }
+                // echo '上傳成功!';
+
+                $data['img']= $fileName;
+            }
+            $data= $this->checkNewsStatusChange($data);
+            $result= $this->nr->updateById($data,$_POST['id']);
+            echo json_encode(['status'=>$result]);
+            // echo 'img= ';
+            // var_dump($_FILES['img']);
+        }
+
+        private function checkNewsStatusChange($conditions){
+            $status= \Models\NewsStatus::from($_POST['status'])->name;
+            //若狀態改為下架需新增下架時間、改為上架需新增上架時間
+            if(empty($_POST['removedTime']) && ($status!=='HOME_AND_NEWS_PAGE' && $status!=='NEWS_PAGE')){
+                $conditions['removedTime']= 'CURRENT_TIMESTAMP';
+                $conditions['updatedTime']= 'CURRENT_TIMESTAMP';
+            }else if(empty($_POST['launchedTime']) && ($status==='HOME_AND_NEWS_PAGE' || $status==='NEWS_PAGE')){
+                $conditions['launchedTime']= 'CURRENT_TIMESTAMP';
+                $conditions['updatedTime']= 'CURRENT_TIMESTAMP';
+            }
+            return $conditions;
+        } 
 
         // public function manageProductInfo($param){
         //     $action= $param['action'];

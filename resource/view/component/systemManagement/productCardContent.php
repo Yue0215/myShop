@@ -57,13 +57,13 @@ HTML;
                             foreach(${PRODUCT_INFO[$k]} as $img){
                                 $path= PRODUCT_IMG_PATH .$img;
                                 echo <<<HTML
-                                <div class="position-relative p-1">
-                                    <button type="button" class="btn position-absolute top-0 end-0 p-1 hide" data-action="delImg">
+                                <div class="position-relative p-1 unitImg">
+                                    <button type="button" class="btn position-absolute top-0 end-0 py-1 px-2 hide" data-action="delImg">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="color-mix(in srgb,red 50%,pink)" class="bi bi-x-circle-fill" viewBox="0 0 16 16">
                                             <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/>
                                         </svg>
                                     </button>
-                                    <img src="$path" alt="$k" class="rounded-2">
+                                    <img src="$path" alt="$k" id="" class="rounded-2">
                                 </div>
 HTML;
                             }
@@ -114,10 +114,10 @@ HTML;
             </tbody>    
         </table>
         <div class="w-100 text-center my-2">
-            <button type="button" class="btn btn-secondary fs-5 fw-bold" data-action="editInfo" data-productid=<?=$id?>>編輯</button>
+            <button type="button" class="btn btn-secondary fs-5 fw-bold editInfo" data-action="editProductInfo" data-productid=<?=$id?>>編輯</button>
             <div class="hide editOption">
-                <button type="button" class="btn btn-secondary me-2" data-action="cancleEditOption">取消</button>
-                <button type="button" class="btn btn-primary" data-action="confirmEditOption" data-optionid="<?=$id?>">確定</button>
+                <button type="button" class="btn btn-secondary me-2" data-action="cancleEditProduct">取消</button>
+                <button type="button" class="btn btn-primary" data-action="confirmEditProduct" data-optionid="<?=$id?>">確定</button>
             </div>
         </div>
     </form>

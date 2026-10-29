@@ -18,7 +18,13 @@
         public static function check(){
             if(Session::get('status')===true){
                 //超過登入時效 或 管理者1小時/會員12小時內沒有任何動作即登出
-                if(Session::get('timeout')<=time() || ((Session::get('role')==='member' && time()-Session::get('last_activity')>43200) || (Session::get('role')==='manager' && time()-Session::get('last_activity')>3600))){ 
+                $now= time();
+                if(Session::get('timeout')<=$now || ((Session::get('role')==='member' && $now-Session::get('last_activity')>43200) || (Session::get('role')==='manager' && $now-Session::get('last_activity')>3600))){ 
+                    if(Session::get('role')==='manager'){
+                        $diff= $now-Session::get('last_activity');
+                        $format= floor($diff/3600).' 小時 '.floor(($diff%3600)/60).' 分'.($diff%60).' 秒';
+                        Util::record('system_log','目前時間: '.$now.'，最後活動時間: '.Session::get('last_activity').'，間隔 '.$format.' ，管理員超過 1 小時未動作，登出帳號');
+                    }
                     self::logout();
                     return false;
                 }else{

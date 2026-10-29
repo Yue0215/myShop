@@ -178,20 +178,29 @@ async function clickInManager(action, target){
         case 'filterProducts':
             Manager.filterProducts(target);
             break;
+        case 'editProductInfo':
+            Manager.editProductInfo(target.closest('form'));
+            break;
+        case 'cancleEditProduct':
+            Manager.cancleEditProduct(target.closest('form'));
+            break;
         case 'addNewOption':
             Manager.addNewOption((target.closest('.modal-body')).querySelector('.row'));
-            break;
-        case 'editInfo':
-            Manager.editInfo(target.closest('form'));
             break;
         case 'editOptionInfo':
             Manager.editOptionInfo(target.closest('form'));
             break;
+        case 'delImg':
+            Manager.delImg(target);
+            break;
         case 'cancleEditOption':
             Manager.cancleEditOption(target.closest('form'));
             break;
-        case 'confirmEditOption':
-            Manager.confirmEditOption(target.closest('form'));
+        case 'editNewsInfo':
+            Manager.editNewsInfo(target.closest('form'));
+            break;
+        case 'cancleEditNews':
+            Manager.cancleEditNews(target.closest('form'));
             break;
         case 'confirmEditNews':
             Manager.confirmEditNews(target.closest('form'));

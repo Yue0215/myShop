@@ -90,6 +90,23 @@ document.getElementById("productsSearch")?.addEventListener("submit",function(e)
     }
 });
 
+//系統管理照片上傳
+document.getElementById('newsInfoDetail')?.addEventListener('change',function(e){
+    this.querySelector('button[data-action="confirmEditNews"]').disabled= false;
+    // console.log(e.target);
+    e.target.classList.add('border','border-warning');
+    if(e.target.tagName!=='INPUT' || e.target.getAttribute('type')!=='file') return;
+    const file= e.target.files[0];
+    if(file.type!=='image/jpeg' && file.type!=='image/png'){
+        e.target.value= '';
+        this.querySelector('.unitImg~.inputField .prompt').textContent= '請上傳合法檔案';
+        return;
+    }
+    const url= URL.createObjectURL(file);
+    const img= e.target.closest('form').querySelector('img');
+    if(img.getAttribute('src')) URL.revokeObjectURL(img.getAttribute('src'));
+    img.setAttribute('src',url);
+});
 
 //頁面離開事件
 

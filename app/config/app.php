@@ -5,8 +5,10 @@
     
     //圖片路徑設定
     const MEMBER_IMG_PATH= ASSETS_BASE_PATH.'img/member/';
+    const SAVE_MEMBER_IMG_PATH= 'C:/xampp/htdocs/myShop/public/assets/img/member/';
     const PRODUCT_IMG_PATH= ASSETS_BASE_PATH.'img/all_items/';
     const NEWS_IMG_PATH= ASSETS_BASE_PATH.'img/news/';
+    const SAVE_NEWS_IMG_PATH= 'C:/xampp/htdocs/myShop/public/assets/img/news/';
 
 
     //權限相關設定

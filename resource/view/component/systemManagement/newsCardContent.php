@@ -2,7 +2,7 @@
     $id= $news->get('id');
     $img= (!empty($news->get('img'))? NEWS_IMG_PATH.$news->get('img') : '');
     $status= $news->get('status');
-    $allStatus= $news->getAllStatus();
+    $allStatus= $news->getAllAvailableStatus($status);
     $title= $news->get('title');
     $hashtag= $news->get('hashtag');
     $content= $news->get('content');
@@ -27,7 +27,7 @@
                             </th>
                             <td class='text-start ps-5'>";
                     if($k==='標題' || $k==='標籤'){
-                        $value= ${NEWS_INFO[$k]}??'';
+                        $value= ${$v}??'';
                         echo <<<HTML
                         <div class="inputField">
                             <textarea class="form-control-plaintext w-100" id="$v" name="$v" rows="3" required readonly>$value</textarea>
@@ -35,7 +35,7 @@
                         </div>
 HTML;
                     }else if($k==='內容'){
-                        $value= ${NEWS_INFO[$k]}??'';
+                        $value= ${$v}??'';
                         echo <<<HTML
                         <div class="inputField">
                             <textarea class="form-control-plaintext w-100" id="$v" name="$v" rows="12" required readonly>$value</textarea>
@@ -44,13 +44,13 @@ HTML;
 HTML;
                     }else if($k==='照片'){
                         echo "<div class='d-flex flex-wrap'>";
-                        if(empty(${NEWS_INFO[$k]})){
+                        if(empty(${$v})){
                             echo '暫無資料';
                         }else{
-                            $path= ${NEWS_INFO[$k]};
+                            $path= ${$v};
                             echo <<<HTML
-                            <div class="position-relative p-1 newsImg">
-                                <button type="button" class="btn position-absolute top-0 end-0 p-1 hide" data-action="delImg">
+                            <div class="position-relative py-1 px-2 unitImg">
+                                <button type="button" class="btn position-absolute top-0 end-0 py-1 px-2 hide" data-action="delImg">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="color-mix(in srgb,red 50%,pink)" class="bi bi-x-circle-fill" viewBox="0 0 16 16">
                                         <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/>
                                     </svg>
@@ -60,22 +60,22 @@ HTML;
 HTML;
                         }
                         echo "<div class='inputField'>
-                                <input type='file' class='form-control hide'>
+                                <input type='file' name='$v' id='$v' class='form-control hide' accept='image/jpeg,image/png'>
                                 <div class='text-end prompt'></div>
                             </div>
                         </div>";
                     }else if($k==='狀態'){
                         echo "<div class='inputField'>
-                                <select class='form-select' aria-label='option status' required disabled>";
+                                <select class='form-select' name='$v' id='$v' aria-label='option status' required disabled>";
                         foreach($allStatus as $s){
-                            $selected= ($s===${NEWS_INFO[$k]}?'selected':'');
-                            echo "<option $selected>$s</option>";
+                            $selected= ($s===${$v}?'selected':'');
+                            echo "<option value='$s' $selected>$s</option>";
                         }
                         echo "</select>
                             <div class='text-end prompt'></div>
                         </div>";
                     }else{
-                        echo ${NEWS_INFO[$k]}??'暫無資料';
+                        echo "<div id='$v'>".(${$v}??'暫無資料')."</div>";
                     }
                     echo "</td>
                         </tr>";        
@@ -84,10 +84,10 @@ HTML;
             </tbody>    
         </table>
         <div class="w-100 text-center my-2">
-            <button type="button" class="btn btn-secondary fs-5 fw-bold" data-action="editInfo" data-newsid=<?=$id?>>編輯</button>
+            <button type="button" class="btn btn-secondary fs-5 fw-bold editInfo" data-action="editNewsInfo" data-newsid=<?=$id?>>編輯</button>
             <div class="hide editOption">
-                <button type="button" class="btn btn-secondary me-2" data-action="cancleEditOption">取消</button>
-                <button type="button" class="btn btn-primary" data-action="confirmEditNews" data-newsid="<?=$id?>">確定</button>
+                <button type="button" class="btn btn-secondary me-2" data-action="cancleEditNews">取消</button>
+                <button type="button" class="btn btn-primary" data-action="confirmEditNews" data-newsid="<?=$id?>" disabled>確定</button>
             </div>
         </div>
     </form>

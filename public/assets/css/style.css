@@ -804,3 +804,6 @@ button[data-action="delSearchWord"] {
   top: 50%;
   left: -1rem;
 }
+/* button[data-action="delImg"] {
+  background-color: color-mix(in srgb, currentColor 30%, white 70%);
+} */
