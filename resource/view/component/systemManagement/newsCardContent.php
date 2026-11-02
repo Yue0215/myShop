@@ -84,10 +84,10 @@ HTML;
             </tbody>    
         </table>
         <div class="w-100 text-center my-2">
-            <button type="button" class="btn btn-secondary fs-5 fw-bold editInfo" data-action="editNewsInfo" data-newsid=<?=$id?>>編輯</button>
+            <button type="button" class="btn btn-secondary fs-5 fw-bold editInfo" data-manager="news" data-manager="news" data-action="editNewsInfo" data-newsid=<?=$id?>>編輯</button>
             <div class="hide editOption">
-                <button type="button" class="btn btn-secondary me-2" data-action="cancleEditNews">取消</button>
-                <button type="button" class="btn btn-primary" data-action="confirmEditNews" data-newsid="<?=$id?>" disabled>確定</button>
+                <button type="button" class="btn btn-secondary me-2" data-manager="news" data-manager="news" data-action="cancleEditNews">取消</button>
+                <button type="button" class="btn btn-primary" data-manager="news" data-manager="news" data-action="confirmEditNews" data-newsid="<?=$id?>" disabled>確定</button>
             </div>
         </div>
     </form>

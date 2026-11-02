@@ -93,7 +93,6 @@ document.getElementById("productsSearch")?.addEventListener("submit",function(e)
 //系統管理照片上傳
 document.getElementById('newsInfoDetail')?.addEventListener('change',function(e){
     this.querySelector('button[data-action="confirmEditNews"]').disabled= false;
-    // console.log(e.target);
     e.target.classList.add('border','border-warning');
     if(e.target.tagName!=='INPUT' || e.target.getAttribute('type')!=='file') return;
     const file= e.target.files[0];

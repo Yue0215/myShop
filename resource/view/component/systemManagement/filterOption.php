@@ -144,23 +144,23 @@ HTML;
                     <p class="fs-5 mb-0">公告狀態</p>
                     <form class="d-flex justify-content-around align-items-center">
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="NOTYET" value="NOT_YET">
+                            <input class="form-check-input" type="checkbox" id="NOTYET" name="NOTYET" value="NOT_YET" checked>
                             <label class="form-check-label" for="NOT_YET">尚未發布</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="HOME_AND_NEWS_PAGE" value="HOME_AND_NEWS_PAGE">
+                            <input class="form-check-input" type="checkbox" id="HOME_AND_NEWS_PAGE" name="HOME_AND_NEWS_PAGE" value="HOME_AND_NEWS_PAGE" checked>
                             <label class="form-check-label" for="HOME_AND_NEWS_PAGE">首頁與專頁顯示</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="NEWS_PAGE" value="NEWS_PAGE">
+                            <input class="form-check-input" type="checkbox" id="NEWS_PAGE" name="NEWS_PAGE" value="NEWS_PAGE" checked>
                             <label class="form-check-label" for="NEWS_PAGE">專頁顯示</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="TEM_OFF" value="TEM_OFF">
+                            <input class="form-check-input" type="checkbox" id="TEM_OFF" name="TEM_OFF" value="TEM_OFF" checked>
                             <label class="form-check-label" for="TEM_OFF">臨時下架</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="OFF" value="OFF">
+                            <input class="form-check-input" type="checkbox" id="OFF" name="OFF" value="OFF" checked>
                             <label class="form-check-label" for="OFF">永久下架</label>
                         </div>
                         <button type="button" class="btn btn-secondary ms-1" data-action="filterProducts" data-filter="priceRange">

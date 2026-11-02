@@ -1,6 +1,6 @@
 import * as UI from "./ui.js";
 import * as Product from './product.js';
-import * as Manager from './manager.js';
+import * as Shared from './system_management/shared.js';
 
 //modal關閉中事件: 若內部存在焦點則移除
 document.addEventListener('hide.bs.modal', function (e) {
@@ -22,7 +22,7 @@ document.getElementById('memberInfoDetail')?.addEventListener('show.bs.modal',as
     }
     const memberId= e.relatedTarget.dataset.memberid;
     const modalContent= document.querySelector("#memberInfoDetail .modal-content");
-    const result= await Manager.showInfo('member',memberId);
+    const result= await Shared.showInfo('member',memberId);
     if(result===null){
         e.preventDefault();
         return;
@@ -51,7 +51,7 @@ document.getElementById('productInfoDetail')?.addEventListener('show.bs.modal',a
     }
     const productId= e.relatedTarget?.dataset.productid;
     const modalContent= document.querySelector("#productInfoDetail .modal-content");
-    const result= await Manager.showInfo('product',productId);
+    const result= await Shared.showInfo('product',productId);
     if(result===null){
         e.preventDefault();
         return;
@@ -84,7 +84,7 @@ document.getElementById('newsInfoDetail')?.addEventListener('show.bs.modal',asyn
     }
     const newsId= e.relatedTarget.dataset.newsid;
     const modalContent= document.querySelector("#newsInfoDetail .modal-content");
-    const result= await Manager.showInfo('news',newsId);
+    const result= await Shared.showInfo('news',newsId);
     if(result===null){
         e.preventDefault();
         return;

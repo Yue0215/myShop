@@ -74,6 +74,7 @@
             $order= '';
             if(isset($conditions['sortby'])){
                 $order= match($conditions['sortby']){
+                    'utimeNto'=> 'ORDER BY updated_time DESC',
                     'ctimeNto'=> 'ORDER BY created_time DESC',
                     'ctimeOtn'=> 'ORDER BY created_time',
                     'ltimeNto'=> 'ORDER BY launched_time DESC',

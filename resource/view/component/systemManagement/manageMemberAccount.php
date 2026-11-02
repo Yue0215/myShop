@@ -2,6 +2,10 @@
 <div class="modal fade" id="memberInfoDetail" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 p-2">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+            </svg>
         </div>
     </div>
 </div>
@@ -19,7 +23,7 @@
                     </div>
                 </div>
                 <div class="text-center border-0 modal-footer">
-                    <button class="btn btn-primary me-4 py-2 px-4" data-action='activateMember' data-memberid="">確認啟用</a>
+                    <button class="btn btn-primary me-4 py-2 px-4" data-manager="member" data-action='activateMember' data-memberid="">確認啟用</a>
                     <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#memberInfoDetail" data-memberid="">取消</button>
                 </div>
             </form>
@@ -47,7 +51,7 @@
                     </div>
                 </div>
                 <div class="text-center border-0 modal-footer">
-                    <button class="btn btn-primary me-4 py-2 px-4" data-action="deleteMember" data-memberid="">確認刪除</a>
+                    <button class="btn btn-primary me-4 py-2 px-4" data-manager="member" data-action="deleteMember" data-memberid="">確認刪除</a>
                     <button type="button" class="btn btn-secondary py-2 px-4" data-bs-dismiss="modal">取消</button>
                 </div>
             </form>
@@ -75,7 +79,7 @@
                     </div>
                 </div>
                 <div class="text-center border-0 modal-footer">
-                    <button class="btn btn-primary me-4 py-2 px-4" data-action="suspendMember" data-memberid="">確認停權</button>
+                    <button class="btn btn-primary me-4 py-2 px-4" data-manager="member" data-action="suspendMember" data-memberid="">確認停權</button>
                     <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#memberInfoDetail" data-memberid="">取消</a>
                 </div>
             </form>
@@ -104,7 +108,7 @@
                     </div>
                 </div>
                 <div class="text-center border-0 modal-footer">
-                    <button class="btn btn-primary me-4 py-2 px-4" data-action="resetMemberPassword" data-memberid="">確認重設並通知使用者</button>
+                    <button class="btn btn-primary me-4 py-2 px-4" data-manager="member" data-action="resetMemberPassword" data-memberid="">確認重設並通知使用者</button>
                     <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#memberInfoDetail" data-memberid="">取消</a>
                 </div>
             </form>

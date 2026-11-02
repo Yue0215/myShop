@@ -1,0 +1,172 @@
+import * as Auth from "../auth.js";
+
+//會員相關操作
+//會員詳細資訊
+// export async function showMemberInfo(memberId){
+//     try{
+//         const request= await fetch("/myShop/index?request=manager",{
+//             method: "POST",
+//             headers:{
+//                 "Content-Type": "application/json"
+//             },
+//             body: JSON.stringify({
+//                 type: 'fillInfo',
+//                 id: memberId
+//             })
+//         });
+//         if(!request.ok) throw new Error();
+//         const response= await request.text();
+//         return response;
+//     }catch(e){
+//         UI.error(e.stack);
+//         return '';
+//     }
+// }
+
+//編輯會員備註
+export function editNote(noteField){
+    toggleNoteView(noteField,true);
+}
+//取消
+export function cancleEditNote(noteField){
+    noteField.reset();
+    toggleNoteView(noteField,false);
+}
+function toggleNoteView(noteField,editable){
+    noteField.querySelectorAll('button[data-action="confirmEditNote"],button[data-action="cancleEditNote"]').forEach((btn)=>btn.classList.toggle("hide",!editable));
+    noteField.querySelector('button[data-action="editNote"]').classList.toggle("hide",editable);
+    const note= noteField.querySelector('textarea#note');
+    note.readOnly= !editable;
+    if(editable){
+        note.classList.replace('form-control-plaintext','form-control');
+        note.focus();
+    }else{
+        note.classList.replace('form-control','form-control-plaintext');
+    }
+}
+
+//確認
+export async function confirmEditNote(noteField){
+    const form= new FormData(noteField);
+    const memberId= noteField.querySelector('button[data-action="confirmEditNote"]').dataset.memberid;
+    form.append('member',memberId);
+    form.append('type','editNote');
+    try{
+        const request= await fetch('/myShop/index?request=manager',{
+            method: "POST",
+            headers: {
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify(Object.fromEntries(form.entries()))
+        });
+        if(request.ok){
+            const response= await request.json();
+            // const response= await request.text();
+            // console.log(response);
+            if(response.status===true){
+                toggleNoteView(noteField,false);
+                const note= noteField.querySelector('textarea#note');
+                note.defaultValue= note.value;
+            }else{
+                throw new Error();
+            }
+        }
+    }catch(e){
+        UI.error(e.stack);
+    }
+}
+
+//停權會員帳號
+export async function suspendMember(managerInfo){
+    await manageMemberAccount(managerInfo,'suspendMember','已將會員停權');
+}
+//啟用會員帳號
+export async function activateMember(managerInfo){
+    await manageMemberAccount(managerInfo,'activateMember','已啟用會員帳號');
+}
+
+//刪除會員帳號
+export async function deleteMember(managerInfo){
+    await manageMemberAccount(managerInfo,'deleteMember','已註銷會員帳號');
+}
+
+//重設會員密碼
+export async function resetMemberPassword(managerInfo){
+    await manageMemberAccount(managerInfo,'resetMemberPassword','已重設會員密碼');
+}
+
+
+//會員帳號操作
+async function manageMemberAccount(managerInfo,action,promptTitle){
+    const validity= Auth.inputCheck( managerInfo.querySelectorAll("input,textarea") );
+    if(!validity) return;
+    const form= new FormData(managerInfo);
+    const memberId= managerInfo.querySelector(`button[data-action="${action}"]`).dataset.memberid;
+    form.append('member',memberId);
+    form.append('type','manageMemberAccount');
+    form.append('action',action);    
+    try{
+        const request= await fetch('/myShop/index?request=manager',{
+            method: "POST",
+            headers: {
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify(Object.fromEntries(form.entries()))
+        });
+        if(request.ok){
+            const response= await request.json();
+            // const response= await request.text();
+            // console.log(response);
+            
+            if(response.status===true){
+                bootstrap.Modal.getOrCreateInstance(managerInfo.closest('.modal')).hide();
+                Swal.fire({
+                    title: promptTitle,
+                    icon: "success",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+
+                switch(action){
+                    case 'suspendMember':
+                        document.querySelector(`.memberInfo[data-memberid="${memberId}"] .border-primary`).classList.replace('border-primary','border-secondary');
+                        break;
+                    case 'activateMember':
+                        document.querySelector(`.memberInfo[data-memberid="${memberId}"] .border-secondary`).classList.replace('border-secondary','border-primary');
+                        break;
+                    case 'deleteMember':
+                        break;
+                }
+            }else{
+                (managerInfo.querySelectorAll('input[id^="managerPassword"]')).forEach((input)=> input.value='');
+                if(response.type==='wrongPwd'){
+                    Auth.prompt(managerInfo.querySelector('input[id^=managerPassword]'),'密碼錯誤');
+                }else{
+                    throw new Error();
+                }
+            }
+        }
+    }catch(e){
+        UI.error(e.stack);
+    }
+}
+
+export async function filterMembers(target){
+    const filter= target.closest("[data-action]").dataset.filter;
+    if(!filter) return;
+    const params= new URLSearchParams(window.location.search);
+    switch(filter){
+        case 'status':
+            const form= target.closest('form');
+            const statusOptions= new FormData(form);
+            // console.log(statusOptions.getAll('status[]'));
+            if(statusOptions.getAll('status[]').length===0) return;
+            params.set('status',(statusOptions.getAll('status[]')).join(','));
+            
+            break;
+        default:
+    }
+    const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
+    // console.log(`url= ${url}`);
+    await UI.fetchAndUpdate(url,".content");
+}

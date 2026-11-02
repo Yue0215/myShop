@@ -24,7 +24,7 @@
                     </div>
                 </div>
                 <div class="text-center border-0 modal-footer">
-                    <button class="btn btn-primary me-4 py-2 px-4" data-action="deleteProduct" data-productid="<?=$id?>">確認刪除</a>
+                    <button class="btn btn-primary me-4 py-2 px-4" data-manager="product" data-action="deleteProduct" data-productid="<?=$id?>">確認刪除</a>
                     <button type="button" class="btn btn-secondary py-2 px-4" data-bs-dismiss="modal">取消</button>
                 </div>
             </form>

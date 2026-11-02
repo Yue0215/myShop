@@ -5,6 +5,7 @@ import * as Product from "./product.js";
 import * as Auth from "./auth.js";
 import * as Member from "./member.js";
 import * as Manager from "./manager.js";
+import * as SMRouter from "./systemManagementRouter.js";
 
 //導覽列點擊事件路由
 export function clickInNav(target){
@@ -147,64 +148,6 @@ async function clickInMember(action, target){
 async function clickInManager(action, target){
     // Auth.checkStatus(); //檢查登入時效
     switch(action){
-        case 'sort':
-            Manager.sort(target);
-            break;
-        case 'filterMembers':
-            Manager.filterMembers(target);
-            break;
-        case 'deleteMember':
-            Manager.deleteMember(target.closest('form'));
-            break;
-        case 'suspendMember':
-            // console.log('dsafdsa');
-            Manager.suspendMember(target.closest('form'));
-            break;
-        case 'activateMember':
-            Manager.activateMember(target.closest('form'));
-            break;
-        case 'resetMemberPassword':
-            Manager.resetMemberPassword(target.closest('form'));
-            break;
-        case 'editNote':
-            Manager.editNote(target.closest('form'));
-            break;
-        case 'cancleEditNote':
-            Manager.cancleEditNote(target.closest('form'));
-            break;
-        case 'confirmEditNote':
-            Manager.confirmEditNote(target.closest('form'));
-            break;
-        case 'filterProducts':
-            Manager.filterProducts(target);
-            break;
-        case 'editProductInfo':
-            Manager.editProductInfo(target.closest('form'));
-            break;
-        case 'cancleEditProduct':
-            Manager.cancleEditProduct(target.closest('form'));
-            break;
-        case 'addNewOption':
-            Manager.addNewOption((target.closest('.modal-body')).querySelector('.row'));
-            break;
-        case 'editOptionInfo':
-            Manager.editOptionInfo(target.closest('form'));
-            break;
-        case 'delImg':
-            Manager.delImg(target);
-            break;
-        case 'cancleEditOption':
-            Manager.cancleEditOption(target.closest('form'));
-            break;
-        case 'editNewsInfo':
-            Manager.editNewsInfo(target.closest('form'));
-            break;
-        case 'cancleEditNews':
-            Manager.cancleEditNews(target.closest('form'));
-            break;
-        case 'confirmEditNews':
-            Manager.confirmEditNews(target.closest('form'));
-            break;
         case 'logout':
             localStorage.clear();
             Member.logout();
@@ -236,8 +179,10 @@ export async function clickAction(action, target){
             await clickInMember(action, target);
             break;
         case 'manager':
-        case 'system_management':
             await clickInManager(action, target);
+            break;
+        case 'system_management':
+            await SMRouter.clickInSystemManagement(action, target);
             break;
         default:
 

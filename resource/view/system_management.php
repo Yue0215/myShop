@@ -37,9 +37,9 @@
                     <div>
                     <?php
                         if($editPart==='product'){
-                            echo "<button type='button' class='btn btn-secondary fs-5 fw-bold'>新增商品</button>";
+                            echo "<button type='button' class='btn btn-secondary fs-5 fw-bold' data-bs-toggle='modal' data-bs-target='#addProduct'>新增商品</button>";
                         }else if($editPart==='news'){
-                            echo "<button type='button' class='btn btn-secondary fs-5 fw-bold'>新增公告</button>";
+                            echo "<button type='button' class='btn btn-secondary fs-5 fw-bold' data-bs-toggle='modal' data-bs-target='#addNews'>新增公告</button>";
                         }
                     ?>
                     </div>
@@ -57,7 +57,7 @@
                                     $sortBy= match($editPart){
                                         'member'=> ['timeNto'=>'時間-最近註冊','timeOtn'=>'時間-較早註冊'],
                                         'product'=> PRODUCTS_SORT_BY,
-                                        'news'=> ['ctimeNto'=>'時間-最近建立','ctimeOtn'=>'時間-較早建立','ltimeNto'=>'時間-最近發布','ltimeOtn'=>'時間-較早發布'],
+                                        'news'=> ['utimeNto'=>'時間-最近修改','ctimeNto'=>'時間-最近建立','ctimeOtn'=>'時間-較早建立','ltimeNto'=>'時間-最近發布','ltimeOtn'=>'時間-較早發布'],
                                         'order'=> []
                                     };
                                     // $sortAction= match($editPart){

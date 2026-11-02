@@ -47,5 +47,8 @@
             return array_values($allStatus);
             // return [];
         }
+        public static function getAllStatus(){
+            return array_column(NewsStatus::cases(),'value','name');
+        }
     }
 ?>
