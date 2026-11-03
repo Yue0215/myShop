@@ -258,17 +258,28 @@
         
         private function filterFirstByOption($conditions){
             $productIds= [];
-            $where= '';
+            $whereCond= [];
+            $whereSql= '';
             $type= '';
             $params= [];
-            if(isset($conditions['priceRange']) && count($conditions['priceRange'])==2){
-                $where= 'WHERE price>? AND price<?';
-                $type.='ii';
-                $params= [min($conditions['priceRange']),max($conditions['priceRange'])];
-            }else if(isset($conditions['priceRange']) && count($conditions['priceRange'])==1){
-                $where= 'WHERE price>?';
+            // if(isset($conditions['priceRange']) && count($conditions['priceRange'])==2){
+            //     $where= 'WHERE price>? AND price<?';
+            //     $type.='ii';
+            //     $params= [min($conditions['priceRange']),max($conditions['priceRange'])];
+            // }else if(isset($conditions['priceRange']) && count($conditions['priceRange'])==1){
+            //     $where= 'WHERE price>?';
+            //     $type.='i';
+            //     $params= [$conditions['priceRange']];
+            // }
+            if(isset($conditions['minPrice'])){
+                $whereCond[]= 'price>?';
                 $type.='i';
-                $params= [$conditions['priceRange']];
+                $params[]= (int)$conditions['minPrice'];
+            }
+            if(isset($conditions['maxPrice'])){
+                $whereCond[]= 'price<?';
+                $type.='i';
+                $params[]= (int)$conditions['maxPrice'];
             }
             $column= '';
             $order= '';
@@ -293,7 +304,8 @@
                     default:
                 }
             }
-            $sql= "SELECT product_id".(!empty($column)?",$column":'')." FROM product_option $where GROUP BY product_id $order";
+            if(!empty($whereCond)) $whereSql= 'WHERE '.implode(' AND ',$whereCond);
+            $sql= "SELECT product_id".(!empty($column)?",$column":'')." FROM product_option $whereSql GROUP BY product_id $order";
             $productIds= array_column($this->dblink->selectPlural($sql,$type,$params),'product_id');
             return $productIds;
         }
@@ -303,7 +315,7 @@
             $query= $this->buildProductCondition($conditions);
             $result= [];
             
-            if(isset($conditions['priceRange']) || isset($conditions['sortby'])){
+            if(isset($conditions['minPrice']) || isset($conditions['maxPrice']) || isset($conditions['sortby'])){
                 $productIds= $this->filterFirstByOption($conditions);
                 if(empty($productIds)) return [];
                 $placeholder= implode(',',array_fill(0,count($productIds),'?'));
@@ -348,7 +360,7 @@
             $query= $this->buildProductCondition($conditions);
             $result= 0;
             
-            if(isset($conditions['priceRange'])){
+            if(isset($conditions['minPrice']) || isset($conditions['maxPrice'])){
                 $productIds= $this->filterFirstByOption($conditions);
                 if(empty($productIds)) return 0;
                 $placeholder= implode(',',array_fill(0,count($productIds),'?'));

@@ -22,13 +22,15 @@ export async function showInfo(type,id){
     }
 }
 //排序
-export async function sort(target){    
+export async function sort(target){
+    target.closest(".dropdown-menu").querySelectorAll('button[data-action="sort"]').forEach((b)=>{b.classList.remove('active')});
+    target.closest("[data-action]").classList.add('active');
     const sort= target.closest("[data-action]").dataset.sortby;
     if(!sort) return;
     const params= new URLSearchParams(window.location.search);
     params.set('sortby',sort);
     const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
-    console.log(url);
+    // console.log(url);
     await UI.fetchAndUpdate(url,".content");
 }
 
@@ -70,4 +72,17 @@ export function delImg(target){
     const unitImg= target.closest('.unitImg');
     unitImg.classList.add('d-none');
     unitImg.querySelector('img').removeAttribute('src');
+}
+
+export function clearOptions(form){
+    form.querySelectorAll('input').forEach((i)=>{
+        const type= i.type;
+        // console.log(i.type);
+        if(type==='checkbox'){
+            i.checked= false;
+        }else if(type==='date'){
+            i.value= '';
+        }
+    });
+    // form.querySelector('button[data-filter]').disabled= true;
 }

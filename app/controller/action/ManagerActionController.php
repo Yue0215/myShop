@@ -61,6 +61,7 @@
         //     // if(!empty($data)) extract($data,EXTR_SKIP);
         //     require_once BASE_PATH.'/resource/view/component/systemManagement/productCardContent.php';
         // }
+        //更改會員備註
         public function editNote($param){
             $result= $this->mr->updateInfoById($param['member'],['managerNote'=>$param['note']]);
             echo json_encode(['status'=>($result?true:false)]);
@@ -94,6 +95,7 @@
         }
         public function editOption($param){ echo json_encode(['status'=>false]); }
 
+        //更改公告內容
         public function editNews(){
             $data= [];
             foreach(['title','status','hashtag','content'] as $n){

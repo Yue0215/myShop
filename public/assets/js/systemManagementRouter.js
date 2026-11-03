@@ -5,7 +5,7 @@ import * as Shared from "./system_management/shared.js";
 
 
 export async function clickInSystemManagement(action, target){
-    const page= target.closest("[data-manager]").dataset.manager;
+    const page= target.closest("[data-manager]")?.dataset.manager??'';
     console.log(`manage part=${page}`);
     switch(page){
         case 'member':
@@ -30,7 +30,6 @@ async function clickInMember(action, target){
             Member.deleteMember(target.closest('form'));
             break;
         case 'suspendMember':
-            // console.log('dsafdsa');
             Member.suspendMember(target.closest('form'));
             break;
         case 'activateMember':
@@ -43,7 +42,6 @@ async function clickInMember(action, target){
             Member.editNote(target.closest('form'));
             break;
         case 'cancleEditNote':
-            console.log(423412);
             Member.cancleEditNote(target.closest('form'));
             break;
         case 'confirmEditNote':
@@ -77,6 +75,9 @@ async function clickInProduct(action, target){
 }
 async function clickInNews(action, target){
     switch(action){
+        case 'filterNews':
+            News.filterNews(target);
+            break;
         case 'editNewsInfo':
             News.editNewsInfo(target.closest('form'));
             break;
@@ -85,6 +86,9 @@ async function clickInNews(action, target){
             break;
         case 'confirmEditNews':
             News.confirmEditNews(target.closest('form'));
+            break;
+        case 'addNews':
+            News.addNews(target.closest('form'));
             break;
         default:
     }
@@ -96,6 +100,9 @@ async function clickInShared(action, target){
             break;
         case 'delImg':
             Shared.delImg(target);
+            break;
+        case 'clearOptions':
+            Shared.clearOptions(target.closest('form'));
             break;
         default:
     }

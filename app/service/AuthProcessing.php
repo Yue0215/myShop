@@ -23,7 +23,7 @@
                     if(Session::get('role')==='manager'){
                         $diff= $now-Session::get('last_activity');
                         $format= floor($diff/3600).' 小時 '.floor(($diff%3600)/60).' 分'.($diff%60).' 秒';
-                        Util::record('system_log','目前時間: '.$now.'，最後活動時間: '.Session::get('last_activity').'，間隔 '.$format.' ，管理員超過 1 小時未動作，登出帳號');
+                        Util::record('system_log','目前時間: '.date('Y/m/d H:i:s',$now).'，最後活動時間: '.date('Y/m/d H:i:s',Session::get('last_activity')).'，間隔 '.$format.' ，管理員超過 1 小時未動作，登出帳號');
                     }
                     self::logout();
                     return false;

@@ -13,10 +13,12 @@
 
     use Controller\Page\HomePageController;
     use Controller\Page\AuthPageController;
+    use Controller\Page\systemManagementPageController;
     use Controller\Page\ProductPageController;
     use Controller\Page\CartPageController;
     use Controller\Page\NewsPageController;
     use Controller\Page\StaticPageController;
+    
 
     preg_match("/\/myShop(\/\w+?)((\/|\?).+?)?$/",$_SERVER['REQUEST_URI'],$matches);
     // echo "url= {$_SERVER['REQUEST_URI']}";
@@ -30,7 +32,7 @@
         '/auth' => ['controller'=>AuthPageController::class, 'method'=>'auth', 'needAuth'=>false],
         '/member' => ['controller'=>AuthPageController::class, 'method'=>'member', 'needAuth'=>true],
         '/manager' => ['controller'=>AuthPageController::class, 'method'=>'manager', 'needAuth'=>true],
-        '/system_management' => ['controller'=>AuthPageController::class, 'method'=>'systemManagement', 'needAuth'=>true],
+        '/system_management' => ['controller'=>systemManagementPageController::class, 'method'=>'systemManagement', 'needAuth'=>true],
         '/cart' => ['controller'=>CartPageController::class, 'method'=>'index', 'needAuth'=>false],
         '/order_check' => ['controller'=>CartPageController::class, 'method'=>'orderCheck', 'needAuth'=>true],
         '/news' => ['controller'=>NewsPageController::class, 'method'=>'index', 'needAuth'=>false],

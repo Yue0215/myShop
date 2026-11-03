@@ -41,6 +41,7 @@
             return $newsList[$id]??null;
         }
         private function buildNewsConditions($conditions){
+            Util::record('test',"cond= ".json_encode($conditions));
             if(empty($conditions)) return ['conditionSql'=>'', 'type'=>'', 'params'=>[]];
             $whereCond= [];
             $conditionSql= '';
@@ -51,13 +52,25 @@
                     $num= count($conditions['status']);
                     $whereCond[]= 'status IN ('. implode(',',array_fill(0,$num,'?')) .')';
                     $type.= str_repeat('s',$num);
-                    $params= array_merge($params,$conditions['status']);
+                    $status= array_map(fn($name)=>constant( \Models\NewsStatus::class.'::'.strtoupper($name) )->value, $conditions['status']);
+                    $params= array_merge($params,$status);
+                    // $params= array_merge($params,$conditions['status']);
                 }else{
                     $whereCond[]= 'status=?';
                     $type.= 's';
-                    $params[]= $conditions['status'];
+                    $params[]= constant( \Models\NewsStatus::class.'::'.strtoupper($conditions['status']) )->value;
+                    // $params[]= $conditions['status'];
                 }
-                
+            }
+            if(isset($conditions['minDate'])){
+                $whereCond[]= 'launched_time>?';
+                $type.= 's';
+                $params[]= $conditions['minDate'];
+            }
+            if(isset($conditions['maxDate'])){
+                $whereCond[]= 'launched_time<?';
+                $type.= 's';
+                $params[]= $conditions['maxDate'];
             }
             
             // if(isset($conditions['search'])){
@@ -99,6 +112,7 @@
 
             if(!empty($whereCond)) $conditionSql= 'WHERE '.implode(' AND ',$whereCond);
             $conditionSql.= ' '.$order.' '.$limit;
+            Util::record('test',"sql= $conditionSql");
             return ['conditionSql'=>$conditionSql, 'type'=>$type, 'params'=>$params];
         }
         public function getNewsByConditions($conditions){

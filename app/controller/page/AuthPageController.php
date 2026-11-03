@@ -39,11 +39,5 @@
             // Util::view($page,$data,lite_navbar:true);
             Util::view($page,$data);
         }
-        public function systemManagement(){
-            $page= 'system_management';
-            $data= ManagerViewData::systemManagement($_GET['editPart']??'member',$this->mr,$this->pr,$this->nr);
-            // Util::view($page,$data,lite_navbar:true);
-            Util::view($page,$data,lite_navbar:true);
-        }
     }
 ?>

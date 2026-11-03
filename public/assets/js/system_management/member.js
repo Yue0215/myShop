@@ -1,4 +1,5 @@
 import * as Auth from "../auth.js";
+import * as UI from "../ui.js";
 
 //會員相關操作
 //會員詳細資訊
@@ -152,21 +153,16 @@ async function manageMemberAccount(managerInfo,action,promptTitle){
 }
 
 export async function filterMembers(target){
-    const filter= target.closest("[data-action]").dataset.filter;
-    if(!filter) return;
+    // const filter= target.closest("[data-action]").dataset.filter;
+    // if(!filter) return;
     const params= new URLSearchParams(window.location.search);
-    switch(filter){
-        case 'status':
-            const form= target.closest('form');
-            const statusOptions= new FormData(form);
-            // console.log(statusOptions.getAll('status[]'));
-            if(statusOptions.getAll('status[]').length===0) return;
-            params.set('status',(statusOptions.getAll('status[]')).join(','));
-            
-            break;
-        default:
+    const form= target.closest('form');
+    const options= new FormData(form);
+    if(options.getAll('status[]').length!==0){
+        params.set('status',(options.getAll('status[]')).join(','));
     }
     const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
     // console.log(`url= ${url}`);
     await UI.fetchAndUpdate(url,".content");
+    bootstrap.Dropdown.getOrCreateInstance(target.closest('.dropdown-menu')).hide();
 }

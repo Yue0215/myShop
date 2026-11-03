@@ -1,5 +1,6 @@
 import * as Shared from "./shared.js";
 import * as Auth from "../auth.js";
+import * as UI from "../ui.js";
 
 let originalProductImgs= [];
 let originalOptionImgs= [];
@@ -7,16 +8,16 @@ let originalOptionImgs= [];
 //商品相關操作
 //商品篩選
 export async function filterProducts(target){
-    const filter= target.closest("[data-action]").dataset.filter;
-    if(!filter) return;
+    // const filter= target.closest("[data-action]").dataset.filter;
+    // if(!filter) return;
     const params= new URLSearchParams(window.location.search);
     switch(filter){
         case 'priceRange':
             const form= target.closest('form');
             const priceRange= new FormData(form);
             if(priceRange.get('minPrice')=='' && priceRange.get('maxPrice')=='') return;
-            if(priceRange.get('minPrice')!=='') params.set('min',priceRange.get('minPrice'));
-            if(priceRange.get('maxPrice')!=='') params.set('max',priceRange.get('maxPrice'));
+            if(priceRange.get('minPrice')!=='') params.set('minPrice',priceRange.get('minPrice'));
+            if(priceRange.get('maxPrice')!=='') params.set('maxPrice',priceRange.get('maxPrice'));
             form.reset();
             break;
         default:

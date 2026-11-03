@@ -37,10 +37,11 @@
             if(isset($_GET['shippingType'])){
                 $conditions['shippingType']= $_GET['shippingType'];
             }
-            if(isset($_GET['min']) || isset($_GET['max'])){
-                $priceRange= [($_GET['min']??0)];
-                if(isset($_GET['max'])) $priceRange[]= $_GET['max'];
-                $conditions['priceRange']= $priceRange;
+            if(isset($_GET['minPrice']) && is_numeric($_GET['minPrice'])){
+                $conditions['minPrice']= $_GET['minPrice'];
+            }
+            if(isset($_GET['maxPrice']) && is_numeric($_GET['maxPrice'])){
+                $conditions['maxPrice']= $_GET['maxPrice'];
             }
             if(isset($_GET['sortby'])){
                 $conditions['sortby']= $_GET['sortby'];

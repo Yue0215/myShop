@@ -492,10 +492,10 @@ time{
   content: " (缺貨中)";
   font-weight: bold;
 }
-.dropdown-item.filter:hover, .dropdown-item.filter:active {
+/* .dropdown-item.filter:hover, .dropdown-item.filter:active {
   background-color: #fff;
   color: var(--primaryColor);
-}
+} */
 
 /*購物車頁面*/
 .titleAnimation.cartTitle.active {
@@ -807,3 +807,6 @@ button[data-action="delSearchWord"] {
 /* button[data-action="delImg"] {
   background-color: color-mix(in srgb, currentColor 30%, white 70%);
 } */
+form.itemFilter {
+  min-width: 450px;
+}

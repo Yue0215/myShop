@@ -227,20 +227,28 @@ export async function sortProducts(target){
 }
 //商品篩選
 export async function filterProducts(target){
-    const filter= target.closest("[data-action]").dataset.filter;
-    if(!filter) return;
+    // const filter= target.closest("[data-action]").dataset.filter;
+    // if(!filter) return;
     const params= new URLSearchParams(window.location.search);
-    switch(filter){
-        case 'priceRange':
+    // switch(filter){
+    //     case 'priceRange':
             const form= target.closest('form');
             const priceRange= new FormData(form);
-            if(priceRange.get('minPrice')=='' && priceRange.get('maxPrice')=='') return;
-            if(priceRange.get('minPrice')!=='') params.set('min',priceRange.get('minPrice'));
-            if(priceRange.get('maxPrice')!=='') params.set('max',priceRange.get('maxPrice'));
-            form.reset();
-            break;
-        default:
-    }
+            // if(priceRange.get('minPrice')=='' && priceRange.get('maxPrice')=='') return;
+            if(priceRange.get('minPrice')!==''){
+                params.set('minPrice',priceRange.get('minPrice'));
+            }else{
+                params.delete('minPrice');
+            }
+            if(priceRange.get('maxPrice')!==''){
+                params.set('maxPrice',priceRange.get('maxPrice'));
+            }else{
+                params.delete('maxPrice');
+            }
+        //     form.reset();
+        //     break;
+        // default:
+    // }
     params.delete('page');
     const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
     await UI.fetchAndUpdate(url,"main.container .row");

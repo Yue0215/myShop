@@ -51,13 +51,34 @@
                     </div>
                     <!--篩選-->
                     <div class="dropdown">
-                        <button class="btn dropdown-toggle px-1" type="button" id="itemFilter" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn dropdown-toggle px-1" type="button" id="itemFilter" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="color-mix(in srgb,var(--primaryColor) 80%,gray 20%)" class="bi bi-funnel-fill" viewBox="0 0 16 16">
                             <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5z"/>
                             </svg>
                         </button>
-                        <ul class="dropdown-menu" aria-labelledby="itemFilter">
-                            <!-- 指定價格區間 -->
+                        <div class="dropdown-menu">
+                            <?php
+                                $minPrice= $_GET['minPrice']??'';
+                                $maxPrice= $_GET['maxPrice']??'';
+                            ?>
+                            <form class="itemFilter">
+                                <div>
+                                    <p class="fs-5 mb-1 ps-3 priText">指定價格區間</p>
+                                    <div class="input-group px-4 mb-3">
+                                        <span class="input-group-text"> $ </span>
+                                        <input type="number" id="minPrice" class="form-control" name="minPrice" min="0" value="<?=$minPrice?>">
+                                        <span class="input-group-text"> ~  $ </span>
+                                        <input type="number" id="maxPrice" class="form-control" name="maxPrice" value="<?=$maxPrice?>">
+                                    </div>
+                                </div>
+                                <div class="w-100 px-2 text-end">
+                                    <button type="button" class="btn btn-primary ms-1" data-action="filterProducts" data-filter="priceRange" disabled>
+                                        go
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- <ul class="dropdown-menu" aria-labelledby="itemFilter">
                             <li class="p-0">
                                 <div class="dropdown-item filter">
                                     <p class="fs-5 mb-0">指定價格區間</p>
@@ -70,7 +91,7 @@
                                     </form>
                                 </div>
                             </li>
-                        </ul>
+                        </ul> -->
                     </div>
                     <!--搜尋-->
                     <div id="productsSearchCollapse" class="collapse collapse-horizontal<?=(isset($_GET['search'])?' show':'')?>">

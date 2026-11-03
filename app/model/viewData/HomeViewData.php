@@ -31,7 +31,7 @@
             //     $id= $p['id'];
             //     $group[$id][]= $p;
             // }
-            $newsList= $nr->getListByConditions(['status'=>'首頁與專頁顯示']);
+            $newsList= $nr->getListByConditions(['status'=>'HOME_AND_NEWS_PAGE']);
             $productCards= $pr->getListByNewest(12);
             $savedItems= SavedItemProcessing::showSavedItems();
             // return array_merge(['nItems'=>$nItems,'pItems'=>$pItems,'savedItems'=>$savedItems],$pInfo);

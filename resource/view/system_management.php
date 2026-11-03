@@ -31,7 +31,7 @@
                 ?>
                 </ul>
             </div>
-            <div class="mt-3 px-3 content">
+            <div class="mt-3 px-3">
                 <!--搜尋、篩選-->
                 <div class="my-3 w-100 d-flex justify-content-between">
                     <div>
@@ -54,7 +54,7 @@
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="itemSortter">
                                 <?php
-                                    $sortBy= match($editPart){
+                                    $sortBy= match($editPart??'member'){
                                         'member'=> ['timeNto'=>'時間-最近註冊','timeOtn'=>'時間-較早註冊'],
                                         'product'=> PRODUCTS_SORT_BY,
                                         'news'=> ['utimeNto'=>'時間-最近修改','ctimeNto'=>'時間-最近建立','ctimeOtn'=>'時間-較早建立','ltimeNto'=>'時間-最近發布','ltimeOtn'=>'時間-較早發布'],
@@ -81,15 +81,16 @@
                         </div>
                         <!--篩選-->
                         <div class="dropdown">
-                            <button class="btn dropdown-toggle px-1" type="button" id="itemFilter" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button class="btn dropdown-toggle px-1" type="button" id="itemFilter" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="color-mix(in srgb,var(--primaryColor) 80%,gray 20%)" class="bi bi-funnel-fill" viewBox="0 0 16 16">
                                 <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5z"/>
                                 </svg>
                             </button>
-                            <ul class="dropdown-menu" aria-labelledby="itemFilter">
+
+                            
                                 <!-- 指定價格區間 -->
                                 <?php require_once BASE_PATH.'/resource/view/component/systemManagement/filterOption.php'; ?>
-                            </ul>
+                            <!-- </form> -->
                         </div>
                     </div>
                 </div>
@@ -97,7 +98,7 @@
                 <?php
                     $columnNum= ($editPart==='news'?"row-cols-1 row-cols-lg-3":"row-cols-2 row-cols-lg-4");
                 ?>
-                <div class="row <?=$columnNum?> g-2">
+                <div class="row <?=$columnNum?> g-2 content">
                 <?php 
                     if($editPart==='member'){
                         foreach($pageContent as $member){

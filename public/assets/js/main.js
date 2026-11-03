@@ -5,6 +5,7 @@ import * as Router from './router.js';
 import * as Cart from './cart.js';
 import * as Product from './product.js';
 import './bootstrapEvent.js';
+import './formEvent.js';
 
 const titleAnimation= document.querySelector(".titleAnimation");
 const cartNum= document.getElementById("cartNum")?.querySelector("data");
@@ -60,52 +61,6 @@ document.addEventListener("click",async function(e){
 });
 
 
-//輸入事件
-document.addEventListener("input",function(e){
-    const target= e.target;
-    //輸入商品數量
-    if(target.matches(".quantity")){
-        if(document.body.id=="cart"){
-            Cart.inputItemNum(target);
-        }else{
-            Product.inputItemNum(target);
-        }
-    }
-});
-
-
-//監聽搜尋商品表單提交
-document.getElementById("productsSearchPop")?.addEventListener("submit",function(e){
-    e.preventDefault();
-    if(document.forms.productsSearchPop.search.value.trim()!==""){
-        const param= encodeURIComponent((document.forms.productsSearchPop.search.value).replace(/[\/ ]/g,""));
-        window.location.href= `/myShop/products?search=${param}`;
-    }
-});
-document.getElementById("productsSearch")?.addEventListener("submit",function(e){
-    e.preventDefault();
-    if(document.forms.productsSearch.search.value.trim()!==""){
-        const param= encodeURIComponent((document.forms.productsSearch.search.value).replace(/[\/ ]/g,""));
-        window.location.href= `/myShop/products?search=${param}`;
-    }
-});
-
-//系統管理照片上傳
-document.getElementById('newsInfoDetail')?.addEventListener('change',function(e){
-    this.querySelector('button[data-action="confirmEditNews"]').disabled= false;
-    e.target.classList.add('border','border-warning');
-    if(e.target.tagName!=='INPUT' || e.target.getAttribute('type')!=='file') return;
-    const file= e.target.files[0];
-    if(file.type!=='image/jpeg' && file.type!=='image/png'){
-        e.target.value= '';
-        this.querySelector('.unitImg~.inputField .prompt').textContent= '請上傳合法檔案';
-        return;
-    }
-    const url= URL.createObjectURL(file);
-    const img= e.target.closest('form').querySelector('img');
-    if(img.getAttribute('src')) URL.revokeObjectURL(img.getAttribute('src'));
-    img.setAttribute('src',url);
-});
 
 //頁面離開事件
 

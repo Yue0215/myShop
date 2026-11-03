@@ -83,8 +83,10 @@ export async function fetchAndUpdate(url,position){
         }
         if(request.ok){
             const response= await request.text();
+            
             const newHTML= new DOMParser().parseFromString(response,'text/html');
             const c= newHTML.querySelector(position).innerHTML??'wrong';
+            // console.log(c);
             document.querySelector(position).innerHTML= c;
             window.scrollTo(0,0);
             history.pushState(null,"",url);

@@ -125,6 +125,8 @@
             // }
 
             if(isset($conditions['status'])){
+                // echo "status: ";
+                // var_dump($conditions['status']);
                 $num= count($conditions['status']);
                 $whereCond[]= 'status IN ('. implode(',',array_fill(0,$num,'?')) .')';
                 $type.= str_repeat('s',$num);
