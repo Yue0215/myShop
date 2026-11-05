@@ -71,7 +71,7 @@
             $product= $pr->getById($pid);
             if($product->get('status')!=='上架中') Util::noPage();
             
-            $relevantProducts= $pr->getListByConditions(['relevant'=>$pid,'status'=>'上架中']);
+            $relevantProducts= $pr->getListByConditions(['relevant'=>$pid,'status'=>'上架中','limit'=>8]);
             $savedItems= SavedItemProcessing::showSavedItems();
             return ['product'=>$product,'relevantProducts'=>$relevantProducts,'savedItems'=>$savedItems];
         }

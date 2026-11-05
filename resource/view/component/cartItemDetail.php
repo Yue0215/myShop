@@ -9,7 +9,7 @@
                 $isHide= ($oid===$option?'':' hide');
                 $aoImg= Util::escape($info['img']);
                 $aoName= Util::escape($info['name']);
-                echo "<img src='".ASSETS_BASE_PATH."{$aoImg}' class='img-fluid w-100 h-100{$isHide}' alt='{$aoName}圖片' data-id='{$oid}'>";
+                echo "<img src='".PRODUCT_IMG_PATH."{$aoImg}' class='img-fluid w-100 h-100{$isHide}' alt='{$aoName}圖片' data-id='{$oid}'>";
             }
         ?>
         </a>

@@ -9,7 +9,7 @@
         }
     
         public static function record($fileName,$content){
-            $file= BASE_PATH."/storage/error_log/$fileName.txt";
+            $file= BASE_PATH."/storage/log/$fileName.txt";
             date_default_timezone_set('Asia/Taipei');
             $time= date('Y-m-d H:i:s A',time());
             file_put_contents($file,$time.PHP_EOL.$content.PHP_EOL,FILE_APPEND);

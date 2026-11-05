@@ -178,9 +178,9 @@
         //     return $this->getListByConditions(['shippingType'=>$shippingType,'limit'=>$limit,'status'=>'上架中']);            
         // }
 
-        // public function getListByNewest($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
-        //     return $this->getListByConditions(['sort'=>'timeNto','limit'=>$limit,'status'=>'上架中']);            
-        // }
+        public function getListByNewest($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE){
+            return $this->getListByConditions(['sort'=>'timeNto','limit'=>$limit,'status'=>'上架中']);            
+        }
 
         // public function getListByPrice($limit=PRODUCTS_NUMBER_PER_OVERVIEW_PAGE,$asc=false){
         //     $sort= ($asc?'priceLth':'priceHtl');
@@ -271,8 +271,8 @@
             if(isset($conditions['sort'])){
                 switch($conditions['sort']){
                     case 'timeNto':
-                        $column= 'MAX(launch_time)';
-                        $order= 'ORDER BY MAX(launch_time) DESC';
+                        $column= 'MAX(launched_time)';
+                        $order= 'ORDER BY MAX(launched_time) DESC';
                         break;
                     case 'priceLth':
                         $column= 'MIN(price)';

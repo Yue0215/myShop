@@ -1,0 +1,8 @@
+# 日誌檔案
+/storage/log/
+
+# 舊 bootstrap5 css, js 檔案
+/old/
+
+# 下載的第三方套件
+/vendor/

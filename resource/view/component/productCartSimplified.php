@@ -23,7 +23,7 @@
                         $isFirst= true;
                         foreach($imgs as $img){
                             echo "<figure class='carousel-item p-1 h-100". ($isFirst?' active':'') ."'>
-                                    <img src='".ASSETS_BASE_PATH."{$img}' class='d-block w-100' alt='{$name}商品照'>
+                                    <img src='".PRODUCT_IMG_PATH."{$img}' class='d-block w-100' alt='{$name}商品照'>
                                 </figure>";
                             $isFirst= false;
                         }
@@ -31,7 +31,7 @@
                             $imgNum+= count($option->get('imgs'));
                             foreach($option->get('imgs') as $img){
                                 echo "<figure class='carousel-item p-1 h-100". ($isFirst?' active':'') ."'>
-                                        <img src='".ASSETS_BASE_PATH."{$img}' class='d-block w-100' alt='{$option->get('name')}規格照'>
+                                        <img src='".PRODUCT_IMG_PATH."{$img}' class='d-block w-100' alt='{$option->get('name')}規格照'>
                                     </figure>";
                                 $isFirst= false;
                             }

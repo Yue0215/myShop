@@ -19,12 +19,12 @@
             echo json_encode(['status'=>true]);
         }
         public function remove($param){
-            if(empty($param['item']) || !ctype_digit($param['item'])){
+            if(empty($param['savedItem']) || !ctype_digit($param['savedItem'])){
                 header('Content-Type: application/json');
                 echo json_encode(['status'=>false]);
                 exit;
             }
-            $this->sip->remove((int)$param['item']);
+            $this->sip->remove((int)$param['savedItem']);
             header('Content-Type: application/json');
             echo json_encode(['status'=>true]);
         }
