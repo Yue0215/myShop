@@ -31,7 +31,7 @@
         public function member(){
             $page= 'member';
             $data= MemberViewData::member(AuthProcessing::getId(),$this->mr,$this->pr,$this->cr);
-            Util::view($page,$data,);
+            Util::view($page,$data);
         }
         public function manager(){
             $page= 'manager';

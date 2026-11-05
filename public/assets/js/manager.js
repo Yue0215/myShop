@@ -56,7 +56,7 @@ export async function confirmEditNote(noteField){
     form.append('type','editNote');
     try{
         const request= await fetch('/myShop/index?request=manager',{
-            method: "POST",
+            method: "PATCH",
             headers: {
                 "Content-Type":"application/json"
             },
@@ -111,7 +111,7 @@ async function manageMemberAccount(managerInfo,action,promptTitle){
     form.append('action',action);    
     try{
         const request= await fetch('/myShop/index?request=manager',{
-            method: "POST",
+            method: "PATCH",
             headers: {
                 "Content-Type":"application/json"
             },
