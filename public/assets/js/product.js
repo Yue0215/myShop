@@ -46,7 +46,7 @@ async function syncHeart(id,type){
     saving= true;
     try{
         const request= await fetch("/myShop/index?request=save",{
-            method: "POST",
+            method: "PATCH",
             headers:{
                 "Content-Type": "application/json"
             },

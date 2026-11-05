@@ -134,7 +134,7 @@ export async function confirmEdit(editForm){
             form.append("type","editInfo");
             try{
                 const request= await fetch('/myShop/index?request=member',{
-                    method: "POST",
+                    method: "PUT",
                     headers: {
                         "Content-Type":"application/json"
                     },
@@ -181,7 +181,7 @@ export async function changePassword(info){
     
     try{
         const request= await fetch('/myShop/index?request=member',{
-            method: "POST",
+            method: "PATCH",
             headers: {
                 "Content-Type":"application/json"
             },
@@ -232,7 +232,7 @@ export function removeSavedItem(target){
             item.classList.add("remove");
             try{
                 const request= await fetch('/myShop/index?request=save',{
-                    method: "POST",
+                    method: "PATCH",
                     headers: {
                         "Content-Type":"application/json"
                     },
