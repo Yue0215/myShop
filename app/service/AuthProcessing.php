@@ -41,9 +41,23 @@
         public static function getId(){
             return Session::get('user_id');
         }
-        public static function getRole(){
-            return Session::get('role');
-        }
+        // public static function getRole(){
+        //     return Session::get('role');
+        // }
+        public static function isManager(){
+            if(Session::get('status')===true && Session::get('role')==='manager'){
+                return true;
+            }else{
+                return false;
+            }
+        } 
+        public static function isMember(){
+            if(Session::get('status')===true && Session::get('role')==='member'){
+                return true;
+            }else{
+                return false;
+            }
+        } 
         //會員登入成功後將資料同步
         private function syncInfo($info){
             //非新註冊帳號需取得資料庫紀錄同步前端

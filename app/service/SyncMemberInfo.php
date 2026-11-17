@@ -16,7 +16,7 @@
             $this->cart($cart);
         }
         public function savedItem($savedItems){
-            if(AuthProcessing::check() && AuthProcessing::getRole()=== 'member'){
+            if(AuthProcessing::check() && AuthProcessing::isMember()){
                 $this->mr->updateInfo(AuthProcessing::getId(),['savedItems'=>json_encode($savedItems)]);
                 AuthProcessing::extendAuth('member');
             }else{
@@ -24,7 +24,7 @@
             }
         } 
         public function cart($cart){
-            if(AuthProcessing::check() && AuthProcessing::getRole()=== 'member'){
+            if(AuthProcessing::check() && AuthProcessing::isMember()){
                 $this->mr->updateInfoById(AuthProcessing::getId(),['cart'=>json_encode($cart)]);
                 AuthProcessing::extendAuth('member');
             }else{

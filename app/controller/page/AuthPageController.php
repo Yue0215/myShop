@@ -24,7 +24,6 @@
             $this->cr= $cr;
         }
         public function auth(){
-            // if(AuthProcessing::check()) $this->{AuthProcessing::getRole()}();
             $page= 'auth';
             Util::view($page,lite_navbar:true);
         }
@@ -35,6 +34,10 @@
         }
         public function manager(){
             $page= 'manager';
+            if(!AuthProcessing::isManager()){
+                http_response_code(403);
+                exit;
+            }
             $data= ManagerViewData::manager($this->mr);
             // Util::view($page,$data,lite_navbar:true);
             Util::view($page,$data);
