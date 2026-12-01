@@ -1,6 +1,7 @@
 import * as UI from "../ui.js";
 //會員、商品、最新消息資料顯示
 export async function showInfo(type,id){
+    console.log(43242);
     try{
         const request= await fetch("/myShop/index?request=manager",{
             method: "POST",

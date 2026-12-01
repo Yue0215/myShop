@@ -95,41 +95,46 @@
                     </div>
                 </div>
 
-                <?php
-                    $columnNum= ($editPart==='news'?"row-cols-1 row-cols-lg-3":"row-cols-2 row-cols-lg-4");
-                ?>
-                <div class="row <?=$columnNum?> g-2 content">
+                
+                    
+                    
                 <?php 
-                    if($editPart==='member'){
-                        foreach($pageContent as $member){
-                            $id= $member->get('id');
-                            $img= (!empty($member->get('img'))? MEMBER_IMG_PATH.$member->get('img') : DEFAULT_MEMBER_IMG);
-                            $account= $member->get('account');
-                            $status= $member->get('status')==='使用中';
-                            $borderColor= ($status)?' border-primary':($member->get('status')==='已停權'?' border-secondary':' border-danger');
-                            // $borderColor= ($status)?' border-primary':' border-secondary';
-                            require BASE_PATH.'/resource/view/component/systemManagement/memberCardCover.php';
-                        }
-                        require_once BASE_PATH.'/resource/view/component/systemManagement/manageMemberAccount.php';
-                    }else if($editPart==='product'){
-                        foreach($pageContent as $productCard){
-                            $id= $productCard->get('id');
-                            $name= $productCard->get('name');
-                            $img= (!empty($productCard->get('imgs'))? PRODUCT_IMG_PATH.$productCard->get('imgs')[0] : NOIMG_IMG_PATH);
-                            $borderColor= ($productCard->get('status')==='上架中'?' border-primary':' border-secondary');
-                            require BASE_PATH.'/resource/view/component/systemManagement/productCardCover.php';
-                        }
-                        require BASE_PATH.'/resource/view/component/systemManagement/manageProduct.php';
-                    }else if($editPart==='news'){
-                        foreach($pageContent as $news){
-                            $id= $news->get('id');
-                            $title= $news->get('title');
-                            $img= (!empty($news->get('img'))? NEWS_IMG_PATH.$news->get('img') : NOIMG_IMG_PATH);
-                            require BASE_PATH.'/resource/view/component/systemManagement/newsCardCover.php';
-                        }
-                        require BASE_PATH.'/resource/view/component/systemManagement/manageNews.php';
-                    }else if($editPart==='order'){
+                    if(empty($pageContent)){
+                        echo "<div class='w-100 fs-4 text-center'>無符合資料</div>";
+                    }else{
+                        $columnNum= ($editPart==='news'?"row-cols-1 row-cols-lg-3":"row-cols-2 row-cols-lg-4");
+                        echo "<div class='row $columnNum g-2 content'>";
+                        if($editPart==='member'){
+                            foreach($pageContent as $member){
+                                $id= $member->get('id');
+                                $img= (!empty($member->get('img'))? MEMBER_IMG_PATH.$member->get('img') : DEFAULT_MEMBER_IMG);
+                                $account= $member->get('account');
+                                $status= $member->get('status')==='使用中';
+                                $borderColor= ($status)?' border-primary':($member->get('status')==='已停權'?' border-secondary':' border-danger');
+                                // $borderColor= ($status)?' border-primary':' border-secondary';
+                                require BASE_PATH.'/resource/view/component/systemManagement/memberCardCover.php';
+                            }
+                            require_once BASE_PATH.'/resource/view/component/systemManagement/manageMemberAccount.php';
+                        }else if($editPart==='product'){
+                            foreach($pageContent as $productCard){
+                                $id= $productCard->get('id');
+                                $name= $productCard->get('name');
+                                $img= (!empty($productCard->get('imgs'))? PRODUCT_IMG_PATH.$productCard->get('imgs')[0] : NOIMG_IMG_PATH);
+                                $borderColor= ($productCard->get('status')==='上架中'?' border-primary':' border-secondary');
+                                require BASE_PATH.'/resource/view/component/systemManagement/productCardCover.php';
+                            }
+                            require BASE_PATH.'/resource/view/component/systemManagement/manageProduct.php';
+                        }else if($editPart==='news'){
+                            foreach($pageContent as $news){
+                                $id= $news->get('id');
+                                $title= $news->get('title');
+                                $img= (!empty($news->get('img'))? NEWS_IMG_PATH.$news->get('img') : NOIMG_IMG_PATH);
+                                require BASE_PATH.'/resource/view/component/systemManagement/newsCardCover.php';
+                            }
+                            require BASE_PATH.'/resource/view/component/systemManagement/manageNews.php';
+                        }else if($editPart==='order'){
 
+                        }
                     }
                 ?>
                 </div>

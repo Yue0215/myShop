@@ -37,6 +37,7 @@
                     }
                     $conditions['limit']= 24;
                     $data= ManagerViewData::memberManagement($this->mr,$conditions);
+                    Util::record('test',json_encode($conditions));
                     break;
                 case 'product':
                     if(isset($_GET['category'])){
@@ -96,6 +97,7 @@
             }
             // $data= ManagerViewData::systemManagement($_GET['editPart']??'member',$this->mr,$this->pr,$this->nr);
             // Util::view($page,$data,lite_navbar:true);
+            // Util::record('test',$data);
             Util::view($page,$data,lite_navbar:true);
         }
     }

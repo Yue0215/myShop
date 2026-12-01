@@ -86,7 +86,6 @@
             }else if(AuthProcessing::isMember()){
                 header("Location: member",true);
             }
-            
             exit;
         }
         Session::close(); //頁面不會更改Session
