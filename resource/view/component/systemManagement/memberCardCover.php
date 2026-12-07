@@ -1,5 +1,5 @@
 
-<article class="memberInfo col align-self-stretch" data-memberid=<?=$id?>>
+<article class="memberInfo col align-self-stretch" data-memberid=<?=$id?> data-membername=<?=$account?>>
     <div class="position-relative text-center py-2 h-100 border border-2 rounded-2<?=$borderColor?>">
         <div class="text-center mb-3 py-1 fw-bold memberID"><?=$id?></div>
         <div class="infoBack position-absolute d-flex flex-column flex-xl-row justify-content-center justify-content-xl-around w-100 h-100 align-items-center px-2">

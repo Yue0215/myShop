@@ -764,7 +764,7 @@ textarea[name='address[]'] {
 #memberInfoDetail img, #productInfoDetail img, #productOptionsInfoDetail img {
   width:7rem;
 }
-#newsInfoDetail img {
+#newsInfoDetail img, #addNews img {
   width:15rem;
 }
 .memberID~img {

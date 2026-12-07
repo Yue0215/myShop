@@ -39,7 +39,11 @@ document.getElementById('memberInfoDetail')?.addEventListener('show.bs.modal',as
 document.querySelectorAll('.manageMemberAccount').forEach(function(element){
         element.addEventListener('show.bs.modal',function(e){
         const memberId= Number(e.relatedTarget.dataset.memberid ?? e.relatedTarget.closest('.memberInfo').dataset.memberid);
-        e.target.querySelectorAll('button[data-memberid]').forEach(function(button){ button.dataset.memberid= memberId });
+            e.target.querySelectorAll('button[data-memberid]').forEach(function(button){ button.dataset.memberid= memberId });
+
+            const memberName= e.relatedTarget.dataset.membername ?? e.relatedTarget.closest('.memberInfo').dataset.membername;
+            const title= e.target.querySelector('form h2');
+            if(!title.textContent.includes(memberName)) title.textContent+= ` (${memberName})`;
     });
 });
 
@@ -60,25 +64,27 @@ document.getElementById('productInfoDetail')?.addEventListener('show.bs.modal',a
 });
 
 
-function closeItem(item){
-    const option= item.querySelector(".itemOption>button:not(:disabled)");
-    //商品照重置
-    ( item.querySelectorAll(".carousel-item") ).forEach((i)=>{
-        i.classList.toggle("active", false);
-    });
-    const slide= Number(option.getAttribute('data-bs-slide-to'))+1;
-    item.querySelector(`.carousel-item:nth-child(${slide})`).classList.toggle('active', true);
-    //商品選項重置
-    ( item.querySelectorAll("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']") ).forEach((i)=>{
-        i.classList.toggle("active", false);
-    });
-    item.querySelector("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']").classList.toggle('active', true);
-    //商品數量、價格重置
-    Product.setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1);
-}
+// function closeItem(item){
+//     const option= item.querySelector(".itemOption>button:not(:disabled)");
+//     //商品照重置
+//     ( item.querySelectorAll(".carousel-item") ).forEach((i)=>{
+//         i.classList.toggle("active", false);
+//     });
+//     const slide= Number(option.getAttribute('data-bs-slide-to'))+1;
+//     item.querySelector(`.carousel-item:nth-child(${slide})`).classList.toggle('active', true);
+//     //商品選項重置
+//     ( item.querySelectorAll("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']") ).forEach((i)=>{
+//         i.classList.toggle("active", false);
+//     });
+//     item.querySelector("[data-bs-target^='#itemCarousel'][data-bs-target$='_2']").classList.toggle('active', true);
+//     //商品數量、價格重置
+//     Product.setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1);
+// }
 
 document.getElementById('newsInfoDetail')?.addEventListener('show.bs.modal',async function(e){
+    console.log('modal event');
     if(!e.relatedTarget?.dataset.newsid){ 
+        console.log('no news id');
         e.preventDefault();
         return;
     }
@@ -86,8 +92,24 @@ document.getElementById('newsInfoDetail')?.addEventListener('show.bs.modal',asyn
     const modalContent= document.querySelector("#newsInfoDetail .modal-content");
     const result= await Shared.showInfo('news',newsId);
     if(result===null){
+        console.log('no content');
         e.preventDefault();
         return;
     }
     modalContent.innerHTML= result;
+});
+document.getElementById('deleteNews')?.addEventListener('show.bs.modal',async function(e){
+    if(!e.relatedTarget?.dataset.newsid){ 
+        e.preventDefault();
+        return;
+    }
+    const newsId= e.relatedTarget.dataset.newsid;
+    e.target.querySelector('button[data-action="deleteNews"]').dataset.newsid= newsId;
+});
+document.getElementById('addNews')?.addEventListener('hidden.bs.modal',function(e){
+    const inputFields= e.target.querySelectorAll('input.wrong,textarea.wrong');
+    inputFields.forEach(function(element){
+        element.classList.remove('wrong');
+        element.parentElement.querySelector('.prompt').textContent= '';
+    });
 });

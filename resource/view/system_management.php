@@ -100,7 +100,7 @@
                     
                 <?php 
                     if(empty($pageContent)){
-                        echo "<div class='w-100 fs-4 text-center'>無符合資料</div>";
+                        echo "<div class='w-100 my-5 text-center fs-4 content'>無符合資料</div>";
                     }else{
                         $columnNum= ($editPart==='news'?"row-cols-1 row-cols-lg-3":"row-cols-2 row-cols-lg-4");
                         echo "<div class='row $columnNum g-2 content'>";
@@ -114,6 +114,7 @@
                                 // $borderColor= ($status)?' border-primary':' border-secondary';
                                 require BASE_PATH.'/resource/view/component/systemManagement/memberCardCover.php';
                             }
+                            echo "</div>";
                             require_once BASE_PATH.'/resource/view/component/systemManagement/manageMemberAccount.php';
                         }else if($editPart==='product'){
                             foreach($pageContent as $productCard){
@@ -123,6 +124,7 @@
                                 $borderColor= ($productCard->get('status')==='上架中'?' border-primary':' border-secondary');
                                 require BASE_PATH.'/resource/view/component/systemManagement/productCardCover.php';
                             }
+                            echo "</div>";
                             require BASE_PATH.'/resource/view/component/systemManagement/manageProduct.php';
                         }else if($editPart==='news'){
                             foreach($pageContent as $news){
@@ -131,13 +133,17 @@
                                 $img= (!empty($news->get('img'))? NEWS_IMG_PATH.$news->get('img') : NOIMG_IMG_PATH);
                                 require BASE_PATH.'/resource/view/component/systemManagement/newsCardCover.php';
                             }
+                            echo "</div>";
                             require BASE_PATH.'/resource/view/component/systemManagement/manageNews.php';
                         }else if($editPart==='order'){
 
                         }
+                        echo "<template>";
+                        require BASE_PATH."/resource/view/component/systemManagement/{$editPart}CardCover.php";
+                        echo "</template>";
                     }
                 ?>
-                </div>
+                
             </div>
         </div>
     </div>

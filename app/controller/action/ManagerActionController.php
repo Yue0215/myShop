@@ -95,48 +95,52 @@
         }
         public function editOption($param){ echo json_encode(['status'=>false]); }
 
-        //更改公告內容
-        public function editNews(){
-            $data= [];
-            foreach(['title','status','hashtag','content'] as $n){
-                if(isset($_POST[$n])) $data[$n]= $_POST[$n];
-            }
+        private function buildConditions(){
+            $conditions= [];
             if(!empty($_FILES['img']) && $_FILES['img']['error']!==UPLOAD_ERR_NO_FILE){
                 //檢查: 檔案是否存在、是否傳送成功
                 if(!isset($_FILES['img']) || $_FILES['img']['error']!==UPLOAD_ERR_OK){
-                    echo json_encode(['status'=>false,'type'=>'圖片上傳失敗']);
-                    exit();
+                    return ['status'=>false,'type'=>'圖片上傳失敗'];
                 }
                 //檢查: 是否為合法檔案
                 $allowedFileType= ['image/jpeg','image/png'];
                 $finfo= new \finfo(FILEINFO_MIME_TYPE);
                 $mimeType= $finfo->file($_FILES['img']['tmp_name']);
                 if(!in_array($mimeType,$allowedFileType)){
-                    echo json_encode(['status'=>false,'type'=>'上傳非法檔案']);
-                    exit();
+                    return ['status'=>false,'type'=>'上傳非法檔案'];
                 }
                 //副檔名
                 $extension= pathinfo($_FILES['img']['name'],PATHINFO_EXTENSION);
                 //產生隨機檔名(避免重複)
                 $fileName= bin2hex(random_bytes(16)).'.'.$extension;
                 if(!move_uploaded_file($_FILES['img']['tmp_name'],SAVE_NEWS_IMG_PATH.$fileName)){
-                    echo json_encode(['status'=>false,'type'=>'圖片保存失敗']);
-                    exit();
+                    return ['status'=>false,'type'=>'圖片保存失敗'];
                 }
                 // echo '上傳成功!';
 
-                $data['img']= $fileName;
+                $conditions['img']= $fileName;
             }
-            $data= $this->checkNewsStatusChange($data);
-            $result= $this->nr->updateById($data,$_POST['id']);
-            echo json_encode(['status'=>$result]);
-            // echo 'img= ';
-            // var_dump($_FILES['img']);
+            foreach(['title','status','hashtag','content'] as $n){
+                if(isset($_POST[$n])) $conditions[$n]= $_POST[$n];
+            }
+            $conditions= $this->checkNewsStatusChange($conditions);
+            return ['status'=>true,'conditions'=>$conditions];
+        }
+        //更改公告內容
+        public function editNews(){
+            $buildResult= $this->buildConditions();
+            if($buildResult['status']){
+                $processResult= $this->nr->updateById($buildResult['conditions'],$_POST['id']);
+                echo json_encode(['status'=>$result]);
+            }else{
+                echo json_encode($buildResult);
+            }          
         }
 
         private function checkNewsStatusChange($conditions){
-            $status= \Models\NewsStatus::from($_POST['status'])->name;
+            $status= \Models\NewsStatus::from($conditions['status'])->name;
             //若狀態改為下架需新增下架時間、改為上架需新增上架時間
+            if(empty($_POST['removedTime']) && empty($_POST['launchedTime'])) return;
             if(empty($_POST['removedTime']) && ($status!=='HOME_AND_NEWS_PAGE' && $status!=='NEWS_PAGE')){
                 $conditions['removedTime']= 'CURRENT_TIMESTAMP';
                 $conditions['updatedTime']= 'CURRENT_TIMESTAMP';
@@ -147,6 +151,32 @@
             return $conditions;
         } 
 
+        public function addNews(){
+            $buildResult= $this->buildConditions();
+            if($buildResult['status']){
+                $processResult= $this->nr->create($buildResult['conditions']);
+                echo json_encode(['status'=>$processResult]);
+            }else{
+                echo json_encode($buildResult);
+            }    
+        } 
+
+        public function deleteNews(){
+            $check= $this->managerCheck($_POST['password']);
+            if($check===true){
+                $news= $_POST['news'];
+                if(empty($news) || !is_numeric($news)){
+                    echo json_encode(['status'=>false]);
+                }else{
+                    $result= $this->nr->deleteById($news);
+                    // $result= true;
+                    echo json_encode(['status'=>$result]);
+                }
+            }else{
+                echo $check;
+            }
+                
+        } 
         // public function manageProductInfo($param){
         //     $action= $param['action'];
         //     $check= $this->managerCheck($param['password']);

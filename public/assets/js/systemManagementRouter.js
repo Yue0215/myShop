@@ -6,7 +6,6 @@ import * as Shared from "./system_management/shared.js";
 
 export async function clickInSystemManagement(action, target){
     const page= target.closest("[data-manager]")?.dataset.manager??'';
-    console.log(`manage part=${page}`);
     switch(page){
         case 'member':
             clickInMember(action, target);
@@ -89,6 +88,9 @@ async function clickInNews(action, target){
             break;
         case 'addNews':
             News.addNews(target.closest('form'));
+            break;
+        case 'deleteNews':
+            News.deleteNews(target.closest('form'));
             break;
         default:
     }

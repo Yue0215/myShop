@@ -73,6 +73,11 @@ export function delImg(target){
     const unitImg= target.closest('.unitImg');
     unitImg.classList.add('d-none');
     unitImg.querySelector('img').removeAttribute('src');
+    const input= document.querySelector('.unitImg~.inputField>input');
+    if(input){
+        input.value='';
+        input.classList.remove('border','border-warning');
+    }
 }
 
 export function clearOptions(form){

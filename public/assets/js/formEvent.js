@@ -1,3 +1,5 @@
+import * as SystemManagementNews from './system_management/news.js';
+
 //輸入事件
 document.addEventListener("input",function(e){
     const target= e.target;
@@ -34,17 +36,33 @@ document.getElementById('newsInfoDetail')?.addEventListener('change',function(e)
     e.target.classList.add('border','border-warning');
     if(e.target.tagName!=='INPUT' || e.target.getAttribute('type')!=='file') return;
     const file= e.target.files[0];
-    if(file.type!=='image/jpeg' && file.type!=='image/png'){
+    if(result.status===true){
+        const img= e.target.closest('form').querySelector('img');
+        if(img.getAttribute('src')) URL.revokeObjectURL(img.getAttribute('src'));
+        img.setAttribute('src',result.url);
+    }else{
         e.target.value= '';
-        this.querySelector('.unitImg~.inputField .prompt').textContent= '請上傳合法檔案';
-        return;
+        this.querySelector('.unitImg~.inputField .prompt').textContent= result.reason;
     }
-    const url= URL.createObjectURL(file);
-    const img= e.target.closest('form').querySelector('img');
-    if(img.getAttribute('src')) URL.revokeObjectURL(img.getAttribute('src'));
-    img.setAttribute('src',url);
 });
-
+document.getElementById('addNews')?.addEventListener('change',function(e){
+    this.querySelector('button[data-action="addNews"]').disabled= false;
+    if(e.target.tagName!=='INPUT' || e.target.getAttribute('type')!=='file') return;
+    const file= e.target.files[0];
+    const result= SystemManagementNews.showImg(file);
+    console.log(result);
+    if(result.status===true){
+        const unitImg= e.target.closest('form').querySelector('.unitImg');
+        unitImg.classList.remove('d-none');
+        unitImg.querySelector('button[data-action="delImg"]').classList.remove('d-none');
+        const img= unitImg.querySelector('img');
+        if(img.getAttribute('src')) URL.revokeObjectURL(img.getAttribute('src'));
+        img.setAttribute('src',result.url);
+    }else{
+        e.target.value= '';
+        this.querySelector('.unitImg~.inputField .prompt').textContent= result.reason;
+    }
+});
 //篩選必填
 document.querySelector('.itemFilter')?.addEventListener('change',function(e){
     console.log('event!');

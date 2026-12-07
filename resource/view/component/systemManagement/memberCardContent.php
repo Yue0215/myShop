@@ -39,8 +39,8 @@
                     $suspendReasonToolTip= (!$status?" data-bs-toggle='popover' title='停權理由' data-bs-content='$statusChangeReason'":'' );
                     
                     echo "<div class='d-flex'>
-                            <button type='button' class='btn $activateBtnAppearance me-2$activateBtnStatus'$activateBtnAction data-memberid='$id'>$activateBtnText</button>
-                            <button type='button' class='btn {$suspendBtnAppearance}{$suspendBtnStatus}'$suspendBtnAction data-memberid='$id'>$suspendBtnText</button>
+                            <button type='button' class='btn $activateBtnAppearance me-2$activateBtnStatus'$activateBtnAction data-memberid='$id' data-membername='$account'>$activateBtnText</button>
+                            <button type='button' class='btn {$suspendBtnAppearance}{$suspendBtnStatus}'$suspendBtnAction data-memberid='$id' data-membername='$account'>$suspendBtnText</button>
                         </div>";
                 }else if($k==='備註'){ //備註編輯按鈕
                     $content= ${MEMBER_INFO[$k]}??'無';
@@ -52,7 +52,7 @@
                         </div>
                         <div class="col-3">
                             <!-- 確認 -->
-                            <button type="button" class="btn p-0 m-1 hide" data-manager="member" data-action="confirmEditNote" data-memberid='$id'>
+                            <button type="button" class="btn p-0 m-1 hide" data-manager="member" data-action="confirmEditNote" data-memberid='$id'  data-membername='$account'>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="#543c26" class="bi bi-check-square-fill" viewBox="0 0 16 16">
                                     <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm10.03 4.97a.75.75 0 0 1 .011 1.05l-3.992 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.75.75 0 0 1 1.08-.022z"/>
                                 </svg>
@@ -83,6 +83,6 @@ HTML;
     </table>
     
     <div class="w-100 text-center my-2">
-        <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#resetMemberPassword" data-memberid=<?=$id?>>重設會員密碼</button>
+        <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#resetMemberPassword" data-memberid=<?=$id?>  data-membername=<?=$account?>>重設會員密碼</button>
     </div>
 </div>

@@ -21,6 +21,20 @@
             <?php
                 // const NEWS_INFO= ['ID'=>'id','標題'=>'title','狀態'=>'status','照片'=>'img','標籤'=>'hashtag','內容'=>'content','發布時間'=>'launchedTime','下架時間'=>'removedTime','建立時間'=>'createdTime','更新時間'=>'updatedTime'];
                 foreach(NEWS_INFO as $k=>$v){
+                    if($k==='ID' || $k==='發布時間' || $k==='下架時間' || $k==='建立時間' || $k==='更新時間'){
+                        $value= ${$v}??'暫無資料';
+                        echo <<<HTML
+                            <tr class='my-4'>
+                                <th class='h-100'>
+                                    <span class='my-auto fs-5 fw-bold priText'>$k</span>
+                                </th>
+                                <td class='text-start ps-5'>
+                                    <span id='$id'>$value</span>
+                                </td>
+                            </tr>
+HTML;
+                    continue;
+                    }
                     echo "<tr class='my-4'>
                             <th class='h-100'>
                                 <label for='$v' class='form-label my-auto fs-5 fw-bold priText'>$k</label>
@@ -74,8 +88,6 @@ HTML;
                         echo "</select>
                             <div class='text-end prompt'></div>
                         </div>";
-                    }else{
-                        echo "<div id='$v'>".(${$v}??'暫無資料')."</div>";
                     }
                     echo "</td>
                         </tr>";        

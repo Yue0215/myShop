@@ -94,7 +94,7 @@
                     'ltimeOtn'=> 'ORDER BY launched_time'
                 };
             }else{
-                $order= 'ORDER BY launched_time DESC';
+                $order= 'ORDER BY updated_time DESC';
             }
 
             $limit= '';
@@ -164,11 +164,35 @@
         //     return $result;
         // }
 
-        public function save($id,$product){
-            return $success;
+        public function create($data){
+            $info= $this->filterColumns($data);
+            if(empty($info)) return;
+            $columns= implode(',',array_keys($info));
+            $statusChange= false;
+            $timeValue= [];
+            if(isset($data['launchedTime']) && $data['launchedTime']==='CURRENT_TIMESTAMP'){
+                $columns.= ',launched_time,removed_time';
+                array_push($timeValue,'CURRENT_TIMESTAMP','NULL');
+                $statusChange= true;
+            }else if(isset($data['removedTime']) && $data['removedTime']==='CURRENT_TIMESTAMP'){
+                $columns.= ',launched_time,removed_time';
+                array_push($timeValue,'NULL','CURRENT_TIMESTAMP');
+                $statusChange= true;
+            }
+            if($statusChange){ 
+                $columns.= ',updated_time';
+                $timeValue[]= 'CURRENT_TIMESTAMP';
+            }
+            $placeholder= implode(',',array_fill(0,count($info),'?'));
+            $timeValue= (!empty($timeValue))?implode(',',$timeValue):'';
+            $sql= "INSERT INTO news ($columns) VALUES ($placeholder,$timeValue)";
+            // Util::record('test',"sql= ".$sql);
+            return ($this->dblink->execute($sql, str_repeat('s',count($info)), array_values($info))===1);
         }
+
         public function deleteById($id){
-            return $success;
+            $sql= 'DELETE FROM news WHERE id=?';
+            return ($this->dblink->execute($sql, 'i', $id)===1);
         }
 
     }
