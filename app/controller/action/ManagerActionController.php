@@ -30,6 +30,7 @@
         }
         public function fillInfo($param){
             $type= $param['contentType'];
+            if(!is_numeric($param['id']??'')) exit;
             $id= (int)$param['id'];
             switch($type){
                 case 'member':
@@ -45,9 +46,6 @@
                     require_once BASE_PATH.'/resource/view/component/systemManagement/NewsCardContent.php';
                     break;
             }
-            
-            // if(!empty($data)) extract($data,EXTR_SKIP);
-            
         }
         // public function fillMemberInfo($param){
         //     $id= (int)$param['member'];
@@ -63,31 +61,38 @@
         // }
         //更改會員備註
         public function editNote($param){
-            $result= $this->mr->updateInfoById($param['member'],['managerNote'=>$param['note']]);
-            echo json_encode(['status'=>($result?true:false)]);
+            if(!is_numeric($param['member']??'')){
+                echo json_encode(['status'=>false]);
+                exit;
+            } 
+            $result= $this->mr->updateInfoById((int)$param['member'],['managerNote'=>$param['note']]);
+            echo json_encode(['status'=>$result]);
         }
         public function manageMemberAccount($param){
             $action= $param['action'];
             $check= $this->managerCheck($param['password']);
             if($check===true){
+                if(!is_numeric($param['member']??'')){
+                    echo json_encode(['status'=>false]);
+                    exit;
+                }
+                $member= (int)$param['member'];
                 switch($action){
                     case 'deleteMember':
-                        // $result= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason']]);
                         //清空收藏、購物車紀錄
-                        $result= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason'],'savedItems'=>null,'cart'=>null]);
+                        $result= $this->mr->updateInfoById($member,['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason'],'savedItems'=>null,'cart'=>null]);
                         break;
                     case 'suspendMember':
-                        $result= $this->mr->updateInfoById($param['member'],['status'=>'已停權','statusChangeReason'=>$param['statusChangeReason']]);
+                        $result= $this->mr->updateInfoById($member,['status'=>'已停權','statusChangeReason'=>$param['statusChangeReason']]);
                         break;
                     case 'activateMember':
-                        $result= $this->mr->updateInfoById($param['member'],['status'=>'使用中','statusChangeReason'=>'']);
+                        $result= $this->mr->updateInfoById($member,['status'=>'使用中','statusChangeReason'=>'']);
                         break;
                     case 'resetMemberPassword':
-                        $result= $this->mr->updateInfoById($param['member'],['password'=>password_hash($param['newMemberPassword'],PASSWORD_BCRYPT)]);
+                        $result= $this->mr->updateInfoById($member,['password'=>password_hash($param['newMemberPassword'],PASSWORD_BCRYPT)]);
                         break;
                 }
-                // $delete= $this->mr->updateInfoById($param['member'],['status'=>'已註銷','statusChangeReason'=>$param['statusChangeReason']]);
-                echo json_encode(['status'=>($result?true:false)]);
+                echo json_encode(['status'=>$result]);
             }else{
                 echo $check;
             }
@@ -130,7 +135,11 @@
         public function editNews(){
             $buildResult= $this->buildConditions();
             if($buildResult['status']){
-                $processResult= $this->nr->updateById($buildResult['conditions'],$_POST['id']);
+                if(!is_numeric($_POST['id']??'')){
+                    echo json_encode(['status'=>false]);
+                    exit;
+                }
+                $processResult= $this->nr->updateById($buildResult['conditions'],(int)$_POST['id']);
                 echo json_encode(['status'=>$result]);
             }else{
                 echo json_encode($buildResult);
@@ -164,14 +173,12 @@
         public function deleteNews(){
             $check= $this->managerCheck($_POST['password']);
             if($check===true){
-                $news= $_POST['news'];
-                if(empty($news) || !is_numeric($news)){
+                if(!is_numeric($_POST['id']??'')){
                     echo json_encode(['status'=>false]);
-                }else{
-                    $result= $this->nr->deleteById($news);
-                    // $result= true;
-                    echo json_encode(['status'=>$result]);
+                    exit;
                 }
+                $result= $this->nr->deleteById((int)$_POST['news']);
+                echo json_encode(['status'=>$result]);
             }else{
                 echo $check;
             }

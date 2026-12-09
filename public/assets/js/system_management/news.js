@@ -77,9 +77,10 @@ export async function confirmEditNews(newsInfo){
         confirmButtonText: "Yes"
     }).then(async (result) => {
         if (result.isConfirmed) {
+            
             const form= new FormData(newsInfo);
             Shared.toggleInfoView(newsInfo,false);
-            const newsId= Number(newsInfo.querySelector('#id').textContent);
+            const newsId= Number(newsInfo.querySelector(`button[data-action]`).dataset.newsid);
             const lTime= newsInfo.querySelector('#launchedTime').textContent;
             const rTime= newsInfo.querySelector('#removedTime').textContent;
             form.append('type','editNews');
@@ -180,7 +181,7 @@ export async function deleteNews(managerInfo){
     // }).then(async (result) => {
     //     if (result.isConfirmed) {
             const form= new FormData(managerInfo);
-            const newsid= managerInfo.querySelector(`button[data-action]`).dataset.newsid;
+            const newsid= Number(managerInfo.querySelector(`button[data-action]`).dataset.newsid);
             form.append('news',newsid);
             form.append('type','deleteNews');
             try{

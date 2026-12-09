@@ -29,7 +29,7 @@
                                     <span class='my-auto fs-5 fw-bold priText'>$k</span>
                                 </th>
                                 <td class='text-start ps-5'>
-                                    <span id='$id'>$value</span>
+                                    <span id='$v'>$value</span>
                                 </td>
                             </tr>
 HTML;

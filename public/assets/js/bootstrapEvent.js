@@ -20,7 +20,7 @@ document.getElementById('memberInfoDetail')?.addEventListener('show.bs.modal',as
         e.preventDefault();
         return;
     }
-    const memberId= e.relatedTarget.dataset.memberid;
+    const memberId= Number(e.relatedTarget.dataset.memberid);
     const modalContent= document.querySelector("#memberInfoDetail .modal-content");
     const result= await Shared.showInfo('member',memberId);
     if(result===null){
@@ -53,7 +53,7 @@ document.getElementById('productInfoDetail')?.addEventListener('show.bs.modal',a
         e.preventDefault();
         return;
     }
-    const productId= e.relatedTarget?.dataset.productid;
+    const productId= Number(e.relatedTarget?.dataset.productid);
     const modalContent= document.querySelector("#productInfoDetail .modal-content");
     const result= await Shared.showInfo('product',productId);
     if(result===null){
@@ -88,7 +88,7 @@ document.getElementById('newsInfoDetail')?.addEventListener('show.bs.modal',asyn
         e.preventDefault();
         return;
     }
-    const newsId= e.relatedTarget.dataset.newsid;
+    const newsId= Number(e.relatedTarget.dataset.newsid);
     const modalContent= document.querySelector("#newsInfoDetail .modal-content");
     const result= await Shared.showInfo('news',newsId);
     if(result===null){

@@ -141,9 +141,9 @@
             return $info;
         }
 
-        public function updateById($data,$id){
+        public function updateById($data,$id):bool{
             $info= $this->filterColumns($data);
-            if(empty($info)) return;
+            if(empty($info)) return false;
             $columns= implode('=?,',array_keys($info)).'=?';
             $statusChange= false;
             if(isset($data['launchedTime']) && $data['launchedTime']==='CURRENT_TIMESTAMP'){
@@ -164,9 +164,9 @@
         //     return $result;
         // }
 
-        public function create($data){
+        public function create($data):bool{
             $info= $this->filterColumns($data);
-            if(empty($info)) return;
+            if(empty($info)) return false;
             $columns= implode(',',array_keys($info));
             $statusChange= false;
             $timeValue= [];
@@ -190,7 +190,7 @@
             return ($this->dblink->execute($sql, str_repeat('s',count($info)), array_values($info))===1);
         }
 
-        public function deleteById($id){
+        public function deleteById($id):bool{
             $sql= 'DELETE FROM news WHERE id=?';
             return ($this->dblink->execute($sql, 'i', $id)===1);
         }

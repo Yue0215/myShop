@@ -49,7 +49,7 @@ function toggleNoteView(noteField,editable){
 //確認
 export async function confirmEditNote(noteField){
     const form= new FormData(noteField);
-    const memberId= noteField.querySelector('button[data-action="confirmEditNote"]').dataset.memberid;
+    const memberId= Number(noteField.querySelector('button[data-action="confirmEditNote"]').dataset.memberid);
     form.append('member',memberId);
     form.append('type','editNote');
     try{
@@ -102,7 +102,7 @@ async function manageMemberAccount(managerInfo,action,promptTitle){
     const validity= Auth.inputCheck( managerInfo.querySelectorAll("input,textarea") );
     if(!validity) return;
     const form= new FormData(managerInfo);
-    const memberId= managerInfo.querySelector(`button[data-action="${action}"]`).dataset.memberid;
+    const memberId= Number(managerInfo.querySelector(`button[data-action="${action}"]`).dataset.memberid);
     form.append('member',memberId);
     form.append('type','manageMemberAccount');
     form.append('action',action);    

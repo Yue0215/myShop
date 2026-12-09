@@ -63,18 +63,18 @@
             return $members[$id]??null;
         }
 
-        public function updateInfoById($memberId,$data){
+        public function updateInfoById($memberId,$data):bool{
             $info= $this->filterColumns($data);
-            if(empty($info)) return;
+            if(empty($info)) return false;
             $columns= implode('=?,',array_keys($info)).'=?';
             $sql= "UPDATE member SET $columns WHERE id=?";
             // echo "sql= $sql";
             return ($this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$memberId]))===1);
 
         }
-        public function addNewMember($data){
+        public function addNewMember($data):bool{
             $info= $this->filterColumns($data);
-            if(empty($info)) return;
+            if(empty($info)) return false;
             $columns= implode(',',array_keys($info));
             $placeholder= implode(',',array_fill(0,count($info),'?'));
             $sql= "INSERT INTO member ($columns) VALUES ($placeholder)";
