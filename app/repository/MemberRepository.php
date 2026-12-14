@@ -69,7 +69,7 @@
             $columns= implode('=?,',array_keys($info)).'=?';
             $sql= "UPDATE member SET $columns WHERE id=?";
             // echo "sql= $sql";
-            return ($this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$memberId]))===1);
+            return $this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$memberId]));
 
         }
         public function addNewMember($data):bool{
@@ -78,7 +78,7 @@
             $columns= implode(',',array_keys($info));
             $placeholder= implode(',',array_fill(0,count($info),'?'));
             $sql= "INSERT INTO member ($columns) VALUES ($placeholder)";
-            return ($this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$memberId]))===1)?true:false;
+            return $this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$memberId]));
         }
 
         private function filterColumns($data){

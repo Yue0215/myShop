@@ -51,8 +51,12 @@
                 }
             }
             // if($paramType && $param) $stmt->bind_param($paramType,...$param);
-            $stmt->execute();
-            return $stmt->affected_rows;
+            $result= $stmt->execute();
+            if(str_contains($sql,'UPDATE')){
+                return $result; 
+            }else{
+                return $stmt->affected_rows===1;
+            }
         }
     }
 ?>

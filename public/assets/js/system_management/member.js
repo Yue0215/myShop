@@ -64,7 +64,7 @@ export async function confirmEditNote(noteField){
         if(request.ok){
             const response= await request.json();
             // const response= await request.text();
-            // console.log(response);
+            console.log(response);
             if(response.status===true){
                 toggleNoteView(noteField,false);
                 const note= noteField.querySelector('textarea#note');

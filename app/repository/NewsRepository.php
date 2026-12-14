@@ -155,7 +155,7 @@
             }
             if($statusChange) $columns.= ',updated_time=CURRENT_TIMESTAMP';
             $sql= "UPDATE news SET $columns WHERE id=?";
-            return ($this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$id]))===1);
+            return $this->dblink->execute($sql, str_repeat('s',count($info)).'i', array_merge(array_values($info),[$id]));
         }
 
         // private function countById($id){
@@ -187,12 +187,12 @@
             $timeValue= (!empty($timeValue))?implode(',',$timeValue):'';
             $sql= "INSERT INTO news ($columns) VALUES ($placeholder,$timeValue)";
             // Util::record('test',"sql= ".$sql);
-            return ($this->dblink->execute($sql, str_repeat('s',count($info)), array_values($info))===1);
+            return $this->dblink->execute($sql, str_repeat('s',count($info)), array_values($info));
         }
 
         public function deleteById($id):bool{
             $sql= 'DELETE FROM news WHERE id=?';
-            return ($this->dblink->execute($sql, 'i', $id)===1);
+            return $this->dblink->execute($sql, 'i', $id);
         }
 
     }
