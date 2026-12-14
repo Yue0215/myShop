@@ -1,7 +1,7 @@
 import * as Shared from "./shared.js";
 import * as Auth from "../auth.js";
 import * as UI from "../ui.js";
-import * as Util from "../util.js";
+import {delay,errorHandler} from "../util.js";
 
 let originalNewsImg= '';
 
@@ -98,7 +98,7 @@ export async function confirmEditNews(newsInfo){
                 const response= await request.json();
                 if(response.status===true){
                     bootstrap.Modal.getOrCreateInstance(newsInfo.closest('.modal')).hide();
-                    await Util.delay(300);
+                    await delay(300);
                     Swal.fire({
                         title: '修改成功',
                         icon: "success",
@@ -112,7 +112,7 @@ export async function confirmEditNews(newsInfo){
                 // console.log(`result= ${response}`);
                 //修改時間紀錄
             }catch(e){
-                UI.error(e.stack);
+                errorHandler(e);
             }
         }
     });
@@ -152,7 +152,7 @@ export async function addNews(newsInfo){
             // console.log(response);
             if(response.status===true){
                 bootstrap.Modal.getOrCreateInstance(newsInfo.closest('.modal')).hide();
-                await Util.delay(300);
+                await delay(300);
                 Swal.fire({
                     title: '新增成功',
                     icon: "success",
@@ -164,7 +164,7 @@ export async function addNews(newsInfo){
             }
         }
     }catch(e){
-        UI.error(e.stack);
+        errorHandler(e);
     }
 }
 export async function deleteNews(managerInfo){
@@ -196,7 +196,7 @@ export async function deleteNews(managerInfo){
                     
                     if(response.status===true){
                         bootstrap.Modal.getOrCreateInstance(managerInfo.closest('.modal')).hide();
-                        await Util.delay(300);
+                        await delay(300);
                         Swal.fire({
                             title: '公告刪除成功',
                             icon: "success",
@@ -214,7 +214,7 @@ export async function deleteNews(managerInfo){
                     }
                 }
             }catch(e){
-                UI.error(e.stack);
+                errorHandler(e);
             }
         // }
     // })

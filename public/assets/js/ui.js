@@ -30,11 +30,11 @@ export function removePageMask(){
 }
 
 //錯誤提示
-export function error(content){
-    // console.log(`content= ${content}`);
-
-    document.querySelector("#errorToast .toast-body").textContent= content??'Something wrong. Please check error log.';
-    if(document.getElementById("errorToast").closest('div.position-fixed').matches('.hide')) bootstrap.Toast.getOrCreateInstance(document.getElementById("errorToast")).show();
+export function error(){
+    if(document.querySelector(".modal.show")) bootstrap.Modal.getOrCreateInstance(document.querySelector(".modal.show")).hide();
+    document.querySelector("#errorToast .toast-body").textContent= '系統暫時無法處理，請稍後再試';
+    document.querySelector("#errorToast small").textContent= new Date().toLocaleString('sv-SE');
+    if(!document.querySelector('#errorToast .toast').matches('.show')) bootstrap.Toast.getOrCreateInstance(document.querySelector('#errorToast .toast')).show();
 }
 
 //購物車動畫

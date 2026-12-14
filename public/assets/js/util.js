@@ -1,3 +1,5 @@
+import {error} from './ui.js';
+
 //延遲函式
 export function delay(ms){
     return new Promise((resolve)=>{
@@ -29,4 +31,9 @@ export function currency(amount){
 //庫存格式
 export function stock(amount){
     return `庫存數量: ${amount}`;
+}
+
+export function errorHandler(err){
+    console.error(err);
+    error();
 }

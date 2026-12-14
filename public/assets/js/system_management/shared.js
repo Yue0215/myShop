@@ -1,7 +1,8 @@
 import * as UI from "../ui.js";
+import { errorHandler } from "../util.js";
+
 //會員、商品、最新消息資料顯示
 export async function showInfo(type,id){
-    console.log(43242);
     try{
         const request= await fetch("/myShop/index?request=manager",{
             method: "POST",
@@ -18,8 +19,8 @@ export async function showInfo(type,id){
         const response= await request.text();
         return response;
     }catch(e){
-        UI.error(e.stack);
-        return '';
+        errorHandler(e);
+        return null;
     }
 }
 //排序

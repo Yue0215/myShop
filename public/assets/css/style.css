@@ -717,7 +717,9 @@ textarea[name='address[]'] {
   transform: scaleX(110);
   transform-origin: left;
 }
-
+#errorToast {
+  z-index: 1081;
+}
 /* .memberInfo {
   border-color: rgb(25, 135, 84);
 }

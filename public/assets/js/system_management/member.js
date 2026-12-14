@@ -1,5 +1,6 @@
-import * as Auth from "../auth.js";
-import * as UI from "../ui.js";
+import * as Auth from '../auth.js';
+import {fetchAndUpdate} from '../ui.js';
+import {errorHandler} from '../util.js';
 
 //會員相關操作
 //會員詳細資訊
@@ -73,7 +74,7 @@ export async function confirmEditNote(noteField){
             }
         }
     }catch(e){
-        UI.error(e.stack);
+        errorHandler(e);
     }
 }
 
@@ -148,7 +149,7 @@ async function manageMemberAccount(managerInfo,action,promptTitle){
             }
         }
     }catch(e){
-        UI.error(e.stack);
+        errorHandler(e);
     }
 }
 
@@ -163,6 +164,6 @@ export async function filterMembers(target){
     }
     const url= `${window.location.href.split('?')[0]}?${params.toString()}`;
     // console.log(`url= ${url}`);
-    await UI.fetchAndUpdate(url,".content");
+    await fetchAndUpdate(url,".content");
     bootstrap.Dropdown.getOrCreateInstance(target.closest('.dropdown-menu')).hide();
 }

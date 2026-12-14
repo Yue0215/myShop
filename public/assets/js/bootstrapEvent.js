@@ -15,18 +15,18 @@ document.querySelectorAll('.itemInfo.popItem')?.forEach((v)=>v.addEventListener(
 //管理者頁面會員操作
 
 //會員資訊詳情(從會員按鈕點擊或從重設密碼/帳號狀態取消)
+let memberInfoExists= false;
 document.getElementById('memberInfoDetail')?.addEventListener('show.bs.modal',async function(e){
-    if(!e.relatedTarget?.dataset.memberid){ 
-        e.preventDefault();
+    if(memberInfoExists){
+        memberInfoExists= false;
         return;
     }
+    e.preventDefault();
+    if(!e.relatedTarget?.dataset.memberid) return;
     const memberId= Number(e.relatedTarget.dataset.memberid);
     const modalContent= document.querySelector("#memberInfoDetail .modal-content");
     const result= await Shared.showInfo('member',memberId);
-    if(result===null){
-        e.preventDefault();
-        return;
-    }
+    if(result===null) return;
     modalContent.innerHTML= result;
     //初始化popover
     modalContent.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (popover) {
@@ -34,7 +34,40 @@ document.getElementById('memberInfoDetail')?.addEventListener('show.bs.modal',as
             container: this
         });
     }, this);
+    memberInfoExists= true;
+    bootstrap.Modal.getOrCreateInstance(this).show();
 });
+// document.getElementById('memberInfoDetail')?.addEventListener('show.bs.modal', async function(e) {
+
+//     console.log('1. show.bs.modal 觸發');
+
+//     e.preventDefault();
+
+//     if (!e.relatedTarget?.dataset.memberid) {
+//         console.log('2. 沒有 memberid');
+//         return;
+//     }
+
+//     const memberId = Number(e.relatedTarget.dataset.memberid);
+
+//     const modalContent = this.querySelector(".modal-content");
+
+//     const result = await Shared.showInfo('member', memberId);
+
+//     console.log('3. AJAX 結果：', result);
+
+//     if (result === null) {
+//         console.log('4. AJAX 失敗');
+//         return;
+//     }
+
+//     modalContent.innerHTML = result;
+
+//     console.log('5. 準備重新開啟 Modal');
+
+//     bootstrap.Modal.getOrCreateInstance(this).show();
+
+// });
 // 註銷/停權/啟用/重設密碼視窗
 document.querySelectorAll('.manageMemberAccount').forEach(function(element){
         element.addEventListener('show.bs.modal',function(e){
@@ -48,19 +81,21 @@ document.querySelectorAll('.manageMemberAccount').forEach(function(element){
 });
 
 //管理者頁面商品資訊
+let productInfoExists= false;
 document.getElementById('productInfoDetail')?.addEventListener('show.bs.modal',async function(e){
-    if(!e.relatedTarget?.dataset.productid){ 
-        e.preventDefault();
+    if(productInfoExists){
+        productInfoExists= false;
         return;
     }
+    e.preventDefault();
+    if(!e.relatedTarget?.dataset.productid) return;
     const productId= Number(e.relatedTarget?.dataset.productid);
     const modalContent= document.querySelector("#productInfoDetail .modal-content");
     const result= await Shared.showInfo('product',productId);
-    if(result===null){
-        e.preventDefault();
-        return;
-    }
+    if(!result) return;
     modalContent.innerHTML= result;
+    productInfoExists= true;
+    bootstrap.Modal.getOrCreateInstance(this).show();
 });
 
 
@@ -80,23 +115,21 @@ document.getElementById('productInfoDetail')?.addEventListener('show.bs.modal',a
 //     //商品數量、價格重置
 //     Product.setOptionData(item.querySelector(".priceAndQuantity"),option.dataset.price,option.dataset.stock,1);
 // }
-
+let newsInfoExists= false;
 document.getElementById('newsInfoDetail')?.addEventListener('show.bs.modal',async function(e){
-    console.log('modal event');
-    if(!e.relatedTarget?.dataset.newsid){ 
-        console.log('no news id');
-        e.preventDefault();
+    if(newsInfoExists){
+        newsInfoExists= false;
         return;
     }
+    e.preventDefault();
+    if(!e.relatedTarget?.dataset.newsid) return;
     const newsId= Number(e.relatedTarget.dataset.newsid);
     const modalContent= document.querySelector("#newsInfoDetail .modal-content");
     const result= await Shared.showInfo('news',newsId);
-    if(result===null){
-        console.log('no content');
-        e.preventDefault();
-        return;
-    }
+    if(!result) return;
     modalContent.innerHTML= result;
+    newsInfoExists= true;
+    bootstrap.Modal.getOrCreateInstance(this).show();
 });
 document.getElementById('deleteNews')?.addEventListener('show.bs.modal',async function(e){
     if(!e.relatedTarget?.dataset.newsid){ 

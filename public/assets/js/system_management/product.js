@@ -87,7 +87,7 @@ export async function confirmEditOption(optionInfo){
         console.log(`result= ${response}`);
         //修改時間紀錄
     }catch(e){
-        UI.error(e.stack);
+        errorHandler(e);
     }
 }
 //新增規格
